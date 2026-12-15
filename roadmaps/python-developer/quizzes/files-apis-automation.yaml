@@ -1,0 +1,53 @@
+- q: "Your script gets a `422` response. What should it do?"
+  kind: scenario
+  options:
+    - ["Wait a second and try again, up to three times", "The server understood you and rejected the content. The same request will be rejected again."]
+    - ["Stop, and log the response body", "Right. 4xx means the request needs fixing, and the body usually says which field."]
+    - ["Treat it as success, because the server replied", "A reply isn't the same as success. That's why `raise_for_status()` exists."]
+  answer: 1
+- q: "A `POST /orders` request times out. Why is an automatic retry risky?"
+  kind: scenario
+  options:
+    - ["The order may have been created even though you never saw the reply", "Right. A second request could create a second order. Send an idempotency key if the API supports one, or check first."]
+    - ["POST requests can't be sent twice on one connection", "They can. The risk is what the server does, not the connection."]
+    - ["Timeouts always mean the request never arrived", "It may have arrived and been processed. You only know that the answer didn't come back."]
+  answer: 0
+- q: "A CSV column holds the numbers 1 to 5. After `csv.DictReader`, what's the type of each value?"
+  kind: concept
+  options:
+    - ["`int`", "The csv module doesn't guess types. Pandas does, and sometimes guesses wrong."]
+    - ["`str`", "Right. CSV is plain text with no types. Convert the values yourself."]
+    - ["`float`", "Nothing is converted at all."]
+  answer: 1
+- q: "You committed an API key, noticed an hour later, and removed the line in a new commit. Is that enough?"
+  kind: scenario
+  options:
+    - ["Yes, the latest version no longer has it", "The old commit still does, and anyone with the repository can read it."]
+    - ["Yes, if the repository is private", "Private repositories get cloned, shared and sometimes made public. The key is still in the history."]
+    - ["No. Cancel the key and create a new one", "Right. Treat it as known by others. Cleaning the history afterwards is optional. Replacing the key isn't."]
+  answer: 2
+- q: "What makes a nightly sync script idempotent?"
+  kind: concept
+  options:
+    - ["Running it a second time with the same data changes nothing", "Right. Usually that's because it remembers, or can check, which records are already done."]
+    - ["It never fails", "Everything fails sometimes. Idempotent means that repeating it after a failure is safe."]
+    - ["It runs at exactly the same time every night", "That's scheduling, which is a separate matter."]
+  answer: 0
+- q: "What's missing from this code?"
+  kind: code
+  code: |
+    response = requests.get("https://api.example.com/users")
+    for user in response.json():
+        print(user["name"])
+  options:
+    - ["A timeout and a status check", "Right. `requests` waits for ever by default, and a 500 error page would fail confusingly in `.json()`."]
+    - ["`response.close()` after every call", "The body has already been read, so the connection is released. It isn't the important gap."]
+    - ["Nothing, if the API is reliable", "No API is reliable every day. One stuck connection would hang this for ever."]
+  answer: 0
+- q: "Why write to `report.tmp` and then rename it to `report.json`?"
+  kind: concept
+  options:
+    - ["Renaming compresses the file", "A rename doesn't touch the contents."]
+    - ["If the script dies while writing, the old `report.json` is still complete", "Right. Readers see either the old file or the new one, never half of one."]
+    - ["JSON can't be written directly to a `.json` file", "It can. The question is what's left if something goes wrong partway."]
+  answer: 1

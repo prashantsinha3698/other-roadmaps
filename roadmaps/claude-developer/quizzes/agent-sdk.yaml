@@ -1,0 +1,45 @@
+- q: "You set only `allowed_tools=[\"Read\"]`. Can the agent still try to use Bash?"
+  kind: code
+  lang: python
+  code: |
+    ClaudeAgentOptions(allowed_tools=["Read"])
+  options:
+    - ["No, only Read exists", "This is the usual misunderstanding. It lists what runs without asking."]
+    - ["Yes. The tool is still there, and the call goes through the other permission checks", "Right. Use `tools=[\"Read\"]` to limit what exists, or `dontAsk` to refuse the rest."]
+    - ["Only with a subagent", "It applies to the main agent too."]
+  answer: 1
+- q: "Your `can_use_tool` callback is never called for Read. Why?"
+  kind: scenario
+  options:
+    - ["Callbacks don't work with files", "They work with any tool."]
+    - ["An earlier step, such as an allow rule, has approved it already", "Right. The callback is the last step. Use a hook to see every call."]
+    - ["The agent isn't reading anything", "Possible, but a log would show that it is."]
+  answer: 1
+- q: "A run ends with `error_max_turns`. What should your program do?"
+  kind: scenario
+  options:
+    - ["Show the last text as the answer", "It's an unfinished thought, and could be wrong."]
+    - ["Mark it as unfinished, keep the session id, and look at where it got stuck", "Right. You can resume it with a higher limit, or make the task smaller."]
+    - ["Remove the limit", "Then the next one that's stuck will run until the budget is gone."]
+  answer: 1
+- q: "Why isn't a hook that blocks `rm` and `curl` enough for security?"
+  kind: concept
+  options:
+    - ["Hooks are only a suggestion to the model", "Hooks are enforced. The list is the problem."]
+    - ["The same effect can be written in countless other ways", "Right. Allow what's needed, and keep valuables out of the container."]
+    - ["Hooks don't run in production", "They run wherever the SDK runs."]
+  answer: 1
+- q: "Invoices always go through the same four steps. Is an agent a good choice?"
+  kind: scenario
+  options:
+    - ["Yes, agents are more reliable", "They're less predictable than fixed code."]
+    - ["No. Write the steps as code, and call the model only where judgement is needed", "Right. It's cheaper, and each step can be tested."]
+    - ["Yes, if the budget is high enough", "More budget doesn't make it the right design."]
+  answer: 1
+- q: "It works on your laptop, but behaves differently on the server. What should you check first?"
+  kind: scenario
+  options:
+    - ["Whether it loads settings from your home folder", "Right. By default the SDK reads the same user, project and local settings as Claude Code. Set `setting_sources` explicitly."]
+    - ["The server's time zone", "It could matter for some tasks, but it isn't the first suspect."]
+    - ["Whether Python is faster there", "That changes the speed, not what it decides."]
+  answer: 0

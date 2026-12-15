@@ -1,0 +1,48 @@
+- q: "Three agents should edit the same file together. What do you think?"
+  kind: scenario
+  options:
+    - ["Good, it'll be three times as fast", "They'd overwrite each other, or have to agree on everything."]
+    - ["It's a bad division. Let one agent do it, or divide by file", "Right. Parallel work needs independent parts."]
+    - ["Give them a shared chat", "Then they spend their tokens on coordination."]
+  answer: 1
+- q: "One of four researchers fails. What should the final report do?"
+  kind: scenario
+  options:
+    - ["Fill the gap with general knowledge", "Then readers can't tell what was researched and what wasn't."]
+    - ["Use the three results, and name the missing part", "Right. A gap that's named is useful information."]
+    - ["Report only an error", "Three good results would be thrown away."]
+  answer: 1
+- q: "What's in `report.cost` after a worker returned claims without sources twice, at 1.0 each?"
+  kind: code
+  lang: python
+  code: |
+    report.cost += result.cost
+    if any(not finding.source for finding in result.findings):
+        reason = "a claim has no source"
+        continue
+  options:
+    - ["0, because the result was refused", "The tokens have been used all the same."]
+    - ["2.0", "Right. Failed attempts count too, or your cost per result looks better than it is."]
+    - ["1.0", "There were two attempts."]
+  answer: 1
+- q: "Why should the reviewer not see the analyst's explanations?"
+  kind: concept
+  options:
+    - ["To save tokens", "It does that too, but it isn't the main reason."]
+    - ["It might be convinced by the same reasoning, and then it isn't an independent check", "Right. It should judge the report and the sources."]
+    - ["Because they're confidential", "They aren't. They'd just influence the judgement."]
+  answer: 1
+- q: "Which reason for two separate agents is about security?"
+  kind: scenario
+  options:
+    - ["One reads web pages, and the other may write to the CRM", "Right. Then instructions hidden in a page can't reach the CRM directly. Check what's passed between them."]
+    - ["Two agents are more intelligent than one", "The number has nothing to do with safety."]
+    - ["They can watch each other", "Two models can make the same mistake. Rights in code are more reliable."]
+  answer: 0
+- q: "A team costs eight times as much as one agent, and its answers are slightly better. What now?"
+  kind: scenario
+  options:
+    - ["Use the team. Quality comes first", "That depends on what “slightly better” is worth."]
+    - ["Calculate what a better answer is worth, and perhaps use the team only for hard questions", "Right. A router in front often gives you most of the benefit."]
+    - ["Give up agents altogether", "One agent did nearly as well, so there's no reason to."]
+  answer: 1

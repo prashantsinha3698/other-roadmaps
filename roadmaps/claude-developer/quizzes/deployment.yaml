@@ -1,0 +1,47 @@
+- q: "Why shouldn't the browser call the Claude API directly?"
+  kind: concept
+  options:
+    - ["Browsers can't make such requests", "Technically they can. That's the problem."]
+    - ["Your API key would be visible to every visitor", "Right. Your server keeps the key, and applies limits and rules."]
+    - ["It would be slower", "The difference is small. This is about security."]
+  answer: 1
+- q: "The model fails after half of the answer has been streamed. What can your endpoint still do?"
+  kind: scenario
+  options:
+    - ["Change the status to 500", "Status 200 was sent at the start. It can't be changed now."]
+    - ["Add a clear message to the stream, and log the details", "Right. The user knows that it's incomplete, and you know why."]
+    - ["Close the connection without a word", "Then the user might take half an answer for a whole one."]
+  answer: 1
+- q: "Your health check asks the model a short question. What happens when the provider is slow?"
+  kind: scenario
+  options:
+    - ["Nothing, it's only a check", "Your platform acts on that check."]
+    - ["The platform restarts healthy containers, and makes it worse", "Right. Check your own process. Watch the provider separately."]
+    - ["The provider gives you priority", "It doesn't know that it's a health check."]
+  answer: 1
+- q: "What does this print?"
+  kind: output
+  lang: python
+  code: |
+    tokens_in, tokens_out = 10_000, 1_000
+    price_in, price_out = 4.00, 20.00      # dollars per million tokens
+    print((tokens_in * price_in + tokens_out * price_out) / 1_000_000)
+  options:
+    - ["0.06", "Right. 0.04 for the input and 0.02 for the output. Six cents per call is 120 dollars a day at 2,000 calls."]
+    - ["0.24", "That would multiply all the tokens by the sum of both prices. Calculate input and output separately."]
+    - ["60000.0", "That's the sum before dividing by a million."]
+  answer: 0
+- q: "The bill doubled this month. Traffic is the same, and a small prompt change went out. What's a likely cause?"
+  kind: scenario
+  options:
+    - ["Something variable was added at the start of the prompt, so the cache stopped working", "Right. A date in the first line changes the start of every prompt. Check the cached tokens in the usage data."]
+    - ["The provider changed its prices without telling anyone", "Check the price list, but it's rarely the reason."]
+    - ["Users write longer questions now", "It's possible, but they'd have to be very much longer."]
+  answer: 0
+- q: "A newer model is out. What's the safest way to switch?"
+  kind: scenario
+  options:
+    - ["Change the name and watch for complaints", "Your users would be your test set."]
+    - ["Run the evaluation, try a small share of traffic, then switch with a way back", "Right. It's a release like any other."]
+    - ["Stay on the old one for ever", "Models are retired, so you'd have to switch later, in a hurry."]
+  answer: 1

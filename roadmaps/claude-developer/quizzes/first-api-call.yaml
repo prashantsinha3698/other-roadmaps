@@ -1,0 +1,42 @@
+- q: "`response.content[0].text` worked yesterday and raises an error today. What's the likely reason?"
+  kind: scenario
+  options:
+    - ["The first block is now a thinking block, which has no `text`", "Right. `content` is a list of different block types. Loop over it and pick the text blocks."]
+    - ["The API returned no content", "That's possible, for example after a refusal, but you'd get an index error for an empty list."]
+    - ["The key expired", "You'd get an authentication error long before reading the content."]
+  answer: 0
+- q: "A user asks your chatbot “What did I just say?” and it has no idea. What did you forget?"
+  kind: scenario
+  options:
+    - ["To switch on memory in the Console", "There's no such switch for the Messages API. Your program keeps the history."]
+    - ["To send the earlier messages with the new one", "Right. Each request stands alone, so the conversation has to be in it."]
+    - ["To use a model with a bigger context window", "The window was nearly empty. The earlier messages just weren't in it."]
+  answer: 1
+- q: "The reply ends in the middle of a sentence. Which field tells you why?"
+  kind: code
+  options:
+    - ["`response.usage`", "It shows how many tokens were used. You could work it out from there, but another field says so directly."]
+    - ["`response.stop_reason`", "Right. It would be `max_tokens`. Show the user that the answer is incomplete."]
+    - ["`response.id`", "That identifies the message. It says nothing about why it ended."]
+  answer: 1
+- q: "Why add to the history only after the request has succeeded?"
+  kind: concept
+  options:
+    - ["So that a failed request doesn't leave a question without an answer in it", "Right. You can simply send the same message again."]
+    - ["It saves memory", "The difference is tiny. The reason is a correct history."]
+    - ["The API refuses two requests with the same history", "It doesn't compare requests."]
+  answer: 0
+- q: "The SDK retries twice by default. You wrap the call in your own loop of 5 attempts. How many requests can one failing call make?"
+  kind: output
+  options:
+    - ["5", "Each of your attempts is itself up to three requests."]
+    - ["7", "The two kinds of retry multiply. They don't add."]
+    - ["15", "Right. Five attempts of three requests each. Choose one place for retries."]
+  answer: 2
+- q: "A 400 error says that a parameter isn't supported. What should your program do?"
+  kind: scenario
+  options:
+    - ["Wait and retry", "The same request will fail in the same way every time."]
+    - ["Stop and show or log the message, because the request itself must change", "Right. 4xx errors other than 429 usually need a fix in your code."]
+    - ["Switch to another model automatically", "Perhaps as a deliberate design, but first find out what you're sending."]
+  answer: 1

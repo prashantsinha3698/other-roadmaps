@@ -1,0 +1,155 @@
+order: 2
+title: Agentic AI & MCP Developer Roadmap
+short: Agentic AI & MCP
+heading: Build agents you can rely on
+description: "Learn to design, build, connect, evaluate and deploy AI agents that can use tools, access external information, manage context, execute workflows and collaborate with other agents."
+lead: "It doesn't belong to one provider. You'll build the basic parts yourself first, and then you can judge every framework. There are six projects, and two or three of them are enough if your time is short."
+storageKey: roadmap_agentic_ai_progress
+difficulty: Beginner to advanced
+weeksNote: 12 weeks of work
+hours: 8 to 12 hours a week
+checked: 2026-12-15
+audience:
+  - Developers who want to build agents and not only use them
+  - Backend engineers who connect AI to existing systems
+  - Salesforce and CRM developers who plan to work with agents
+  - Technical leads who have to choose an architecture
+prerequisites:
+  - "Python with functions, classes, type hints and tests. The first eight chapters of the Python roadmap cover this."
+  - "Some TypeScript helps in chapter 7, but you can also do everything in Python."
+  - "An API account with any provider, for the exercises with a real model. The samples on these pages run without one, except where it says otherwise."
+  - "Basic Git, and Docker for the later projects."
+skills: [Agent loops, Context engineering, Architecture patterns, Tool calling, JSON Schema, LangGraph, Agent SDKs, MCP, MCP servers, OAuth basics, Agent Skills, Memory, Subagents, RAG, Hybrid search, Multi-agent systems, Evals, Tracing, Prompt injection defence, Human approval, Durable jobs, Cost control]
+builds:
+  - { title: Agents with and without a framework, text: "First your own loop, so that you know what a framework does for you." }
+  - { title: MCP servers that ask first, text: "Reading runs straight away. Each change needs a yes from a person, enforced in code." }
+  - { title: Research with real sources, text: "Agents that search again when needed, and quotes that code has checked." }
+  - { title: An assistant for a real CRM, text: "With the user's rights, an evaluation, saved progress and an off switch." }
+session:
+  file: agent run, with one approval
+  lines:
+    - { t: in, s: "Move the Harbour Café deal to won" }
+    - { t: out, s: "search_deals(text=\"harbour\")" }
+    - { t: note, s: "# reads, so it runs straight away" }
+    - { t: out, s: "move_deal(\"D1\", stage=\"won\")" }
+    - { t: note, s: "# writes, so a person is asked" }
+    - { t: in, s: "Move D1 from 'proposal' to 'won'? yes" }
+    - { t: out, s: "D1 is now in 'won'." }
+tracks:
+  - id: beginner
+    title: I'm new to agents
+    text: "Take the chapters in order, and write the small loop in chapter 1 yourself. Everything after that builds on it."
+    start: llms-and-agents
+  - id: developer
+    title: I've built with an LLM API
+    text: "Read about the patterns, and then spend your time on tools, MCP and evaluation. That's where most projects struggle."
+    revise: [llms-and-agents, prompting-agents]
+    start: agent-patterns
+  - id: integration
+    title: I connect company systems
+    text: "Go from tool calling to MCP, then to security and operation. The CRM assistant is your final project."
+    revise: [llms-and-agents, prompting-agents, agent-patterns]
+    start: tool-calling
+phases:
+  - { title: Fundamentals, text: "What an agent is, what it isn't, and what it should have in front of it at each step." }
+  - { title: Building agents, text: "Patterns, safe tools and frameworks, with code that you could also write yourself." }
+  - { title: MCP and agent extensibility, text: "Connect agents to systems through an open standard, and give them know-how, memory and helpers." }
+  - { title: Advanced systems, text: "Knowledge, teams of agents, evaluation, security and operation." }
+guides: [choosing-an-architecture]
+weeks:
+  - title: What makes it an agent
+    phase: 1
+    hours: 6 to 8 hours
+    topics: [LLM basics, Chatbot or agent, Agent loop, Limits]
+    objectives: ["Explain the agent loop with your own code", "Recognise tasks that don't need an agent"]
+    chapters: [llms-and-agents]
+    tasks: ["watch:D7_ipDqhtwk", "read:llms-and-agents", "do:llms-and-agents", "quiz:llms-and-agents"]
+    done: "You've sorted ten real tasks, and can give a reason for each."
+  - title: What the agent should see
+    phase: 1
+    hours: 7 to 9 hours
+    topics: [Instructions, Tool descriptions, Context, Prompt tests]
+    objectives: ["Read a complete context, and find what isn't needed", "Compare two prompts with numbers"]
+    chapters: [prompting-agents]
+    tasks: ["watch:XSZP9GhhuAc", "read:prompting-agents", "do:prompting-agents", "quiz:prompting-agents"]
+    done: "Your smaller context solves at least as many test tasks as the large one."
+  - title: Patterns
+    phase: 2
+    hours: 8 to 10 hours
+    topics: [Chain, Router, Parallel steps, Reflection, Planning]
+    objectives: ["Build one task with three patterns", "Defend the simplest one that works"]
+    chapters: [agent-patterns]
+    tasks: ["watch:uhJJgc-0iTQ", "read:agent-patterns", "do:agent-patterns", "quiz:agent-patterns", "Read the guide “Choosing the right agent architecture”, and fill in its template for one of your own tasks"]
+    done: "You have a table with the quality, time and cost of three designs."
+  - title: Tools that are safe to use
+    phase: 2
+    hours: 9 to 11 hours
+    topics: [Schemas, Validation, Retries, Idempotency, Permissions]
+    objectives: ["Check every call before it runs", "Make writing safe to repeat"]
+    chapters: [tool-calling]
+    tasks: ["watch:h8gMhXYAv1k", "read:tool-calling", "do:tool-calling", "quiz:tool-calling"]
+    done: "Your assistant uses three kinds of tools, and no attack got past your code."
+  - title: Frameworks
+    phase: 2
+    hours: 9 to 12 hours
+    topics: [LangGraph, LangChain, Claude Agent SDK, OpenAI Agents SDK]
+    objectives: ["Build the same agent with and without a framework", "Name the price of your choice"]
+    chapters: [frameworks]
+    tasks: ["watch:uWLJAtMOVT0", "read:frameworks", "do:frameworks", "quiz:frameworks", "project:github-assistant"]
+    done: "You've stopped a run in the middle in both versions, and know what happens."
+  - title: How MCP works
+    phase: 3
+    hours: 6 to 8 hours
+    topics: [Hosts, Messages, Transports, Versions, OAuth]
+    objectives: ["Read MCP messages", "Judge whether a server deserves trust"]
+    chapters: [mcp-fundamentals]
+    tasks: ["watch:f4mI3d-nTrI", "read:mcp-fundamentals", "do:mcp-fundamentals", "quiz:mcp-fundamentals"]
+    done: "You can explain each message between a host and a server."
+  - title: Your own MCP server
+    phase: 3
+    hours: 10 to 14 hours
+    topics: [Python SDK, TypeScript SDK, Confirmation, Inspector, Sign-in]
+    objectives: ["Separate reading from writing", "Test a server without a model"]
+    chapters: [building-mcp-servers]
+    tasks: ["watch:zX3pMXmRaPE", "read:building-mcp-servers", "do:building-mcp-servers", "quiz:building-mcp-servers", "project:python-mcp-server"]
+    done: "An MCP host uses your server, and nothing changes without your yes."
+  - title: Skills, memory and subagents
+    phase: 3
+    hours: 8 to 10 hours
+    topics: [SKILL.md, Memory rules, Hand-overs, Context isolation]
+    objectives: ["Choose the right one of the three", "Write a hand-over that needs no questions"]
+    chapters: [skills-memory-subagents]
+    tasks: ["watch:CEvIs9y1uog", "read:skills-memory-subagents", "do:skills-memory-subagents", "quiz:skills-memory-subagents"]
+    done: "Your agent remembers a corrected fact, and forgets it on request."
+  - title: Agents that know their sources
+    phase: 4
+    hours: 10 to 14 hours
+    topics: [Ingestion, Hybrid search, Reranking, Quotes, Recall]
+    objectives: ["Measure search without a model", "Check quotes with code"]
+    chapters: [rag-agents]
+    tasks: ["watch:XvKiTfd6Xvo", "read:rag-agents", "do:rag-agents", "quiz:rag-agents", "project:knowledge-assistant"]
+    done: "You know how often the right page is found, and no quote is invented."
+  - title: Teams of agents
+    phase: 4
+    hours: 10 to 14 hours
+    topics: [Supervisor, Contracts, Failures, Shared budget]
+    objectives: ["Divide a task into independent parts", "Show whether the team is worth its price"]
+    chapters: [multi-agent-systems]
+    tasks: ["watch:IPu3HwtQb18", "read:multi-agent-systems", "do:multi-agent-systems", "quiz:multi-agent-systems", "project:research-agent"]
+    done: "One researcher fails, and the report names the gap."
+  - title: Evaluation and security
+    phase: 4
+    hours: 10 to 14 hours
+    topics: [Golden set, Traces, Prompt injection, Approval, Audit]
+    objectives: ["Judge results by the state of the system", "Limit what an attack can achieve"]
+    chapters: [evaluation-guardrails]
+    tasks: ["watch:obfPzbapMIM", "read:evaluation-guardrails", "do:evaluation-guardrails", "quiz:evaluation-guardrails", "project:dev-workflow"]
+    done: "An attack that worked last week now fails because of code."
+  - title: Into operation
+    phase: 4
+    hours: 12 to 16 hours
+    topics: [Background jobs, Saved steps, Budgets, Monitoring, Incidents]
+    objectives: ["Survive a crash without doing anything twice", "Stop everything with one switch"]
+    chapters: [deploying-agents]
+    tasks: ["watch:8kMaTybvDUw", "read:deploying-agents", "do:deploying-agents", "quiz:deploying-agents", "project:crm-assistant", "Show your final project to another developer, and note what you couldn't answer"]
+    done: "You've pulled the plug in the middle of a run, and the job was still finished correctly."

@@ -1,0 +1,49 @@
+- q: "Why doesn't `answer` appear in the schema of `move_deal`?"
+  kind: code
+  lang: python
+  code: |
+    def move_deal(
+        deal_id: str,
+        stage: Stage,
+        answer: Annotated[ElicitationResult[Confirmation], Resolve(ask_first)],
+    ) -> str: ...
+  options:
+    - ["It's optional", "It's required, but the SDK supplies it."]
+    - ["The SDK gets it from the user, so the model can't fill it in", "Right. That's what makes it a real confirmation."]
+    - ["Booleans aren't allowed in schemas", "They are. This is about who provides the value."]
+  answer: 1
+- q: "The user says no to a change. What should the tool return?"
+  kind: scenario
+  options:
+    - ["An error, so that the agent tries again", "Then it'd keep asking for something that the user doesn't want."]
+    - ["A clear message that nothing was changed", "Right. A no is a normal result, and the agent should accept it."]
+    - ["“Done”, to keep the conversation friendly", "That's untrue, and the user would rely on it."]
+  answer: 1
+- q: "In TypeScript, `move_deal` sends an email before it returns `inputRequired`. What's wrong?"
+  kind: scenario
+  options:
+    - ["Emails aren't allowed in tools", "They are, but not at this point."]
+    - ["The function runs again with the answer, so the email goes out twice, and even after a no", "Right. Side effects belong after the confirmation."]
+    - ["Nothing", "Remember that the same request arrives a second time."]
+  answer: 1
+- q: "Your stdio server works until you add a `print` for debugging. Why?"
+  kind: scenario
+  options:
+    - ["Standard output carries the protocol messages", "Right. Write to standard error instead."]
+    - ["`print` is too slow", "Speed isn't the problem. The content is."]
+    - ["The Inspector forbids it", "The Inspector just receives a line that isn't valid."]
+  answer: 0
+- q: "Which tool would you offer for a CRM?"
+  kind: scenario
+  options:
+    - ["`update_record(table, id, fields)`", "It can change anything, and nobody can judge a confirmation for it."]
+    - ["`move_deal(deal_id, stage)`", "Right. Narrow, checkable and easy to confirm."]
+    - ["`run_soql(query)`", "That hands over the whole database."]
+  answer: 1
+- q: "A user is signed in and asks for deal D7, which belongs to another team. Where is this stopped?"
+  kind: scenario
+  options:
+    - ["At sign-in", "The sign-in only proves who it is."]
+    - ["In the tool, which checks this user's rights to this record", "Right, in each tool, every time."]
+    - ["In the system prompt", "That's a request to the model, and not a check."]
+  answer: 1

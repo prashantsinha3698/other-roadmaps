@@ -1,0 +1,170 @@
+order: 1
+title: Claude Developer & AI Engineering Roadmap
+short: Claude Developer
+heading: Build real software with Claude
+description: "Learn to build applications with Anthropic's Claude ecosystem, Claude APIs, Claude Code, agent workflows, MCP, reusable Skills, RAG and production AI systems."
+lead: "Start with how these models behave and end with a deployed application that you can test, secure and afford. It follows the current API and SDKs, and the Python samples were run or type-checked before publishing."
+storageKey: roadmap_claude_progress
+difficulty: Beginner to advanced
+weeksNote: 14 weeks of work
+hours: 7 to 10 hours a week
+checked: 2026-12-15
+audience:
+  - Developers who are new to AI
+  - Python and JavaScript developers
+  - Software engineers who want to use Claude Code well
+  - Salesforce developers interested in AI
+  - People preparing for a Claude certification that they're eligible for
+prerequisites:
+  - "You can write a small program in some language. If not, begin with the Python roadmap."
+  - "Basic Python for the API chapters: functions, classes and JSON. Chapters 1 to 7 of the Python roadmap cover more than enough."
+  - "A Claude Console account with a few dollars of credit, from week 3. There's no free tier for the API."
+  - "For Claude Code: a paid Claude plan or a Console account, from week 6."
+skills: [Claude API, Prompting, Context engineering, Structured output, Streaming, Tool use, Prompt caching, FastAPI, Claude Code, CLAUDE.md, Agent Skills, Hooks, Subagents, Claude Agent SDK, MCP, RAG, Evals, AI security, Docker, Cost control]
+builds:
+  - { title: Apps on the Claude API, text: "A chatbot, a support assistant with tools, and a REST service with limits and tests." }
+  - { title: A Claude Code setup for a team, text: "Short instructions, Skills that start at the right moment, and hooks that can't be skipped." }
+  - { title: Servers and agents, text: "An MCP server you can test without a model, and an agent with a budget." }
+  - { title: An assistant you can trust more, text: "Answers with sources, an evaluation that catches regressions, and a plan for attacks." }
+session:
+  file: support assistant, one question
+  lines:
+    - { t: in, s: "Where is order 1042?" }
+    - { t: note, s: "# stop_reason: tool_use" }
+    - { t: out, s: "get_order(order_id=\"1042\")" }
+    - { t: note, s: "# your code runs it, not the model" }
+    - { t: out, s: "{\"status\": \"shipped\"}" }
+    - { t: note, s: "# stop_reason: end_turn" }
+    - { t: out, s: "It shipped, and should arrive Friday." }
+tracks:
+  - id: beginner
+    title: I'm new to AI
+    text: "Take the chapters in order. Don't skip chapter 2, because most problems later on turn out to be prompt or context problems."
+    start: llms-and-claude
+  - id: developer
+    title: I already use an LLM API
+    text: "Take the quizzes for the first three chapters. Chapter 4 covers what changed in 2026, so read that one properly."
+    revise: [llms-and-claude, prompt-context-engineering, first-api-call]
+    start: advanced-api
+  - id: certification
+    title: I'm preparing for an exam
+    text: "First check on the certification page whether you're eligible. Then use the map there, which connects each exam domain to chapters."
+    start: prompt-context-engineering
+phases:
+  - { title: LLM and Claude fundamentals, text: "How the models behave, what they're bad at, and how to ask for what you need." }
+  - { title: Claude API development, text: "From a first request to an application with tools, streaming and tests." }
+  - { title: Claude Code and AI-native development, text: "Use the agent yourself, teach it your project, then run it from your own programs." }
+  - { title: "MCP, RAG and production", text: "Connect it to your systems and documents, prove that it works, and ship it." }
+weeks:
+  - title: How these models work
+    phase: 1
+    hours: 6 to 8 hours
+    topics: [Tokens, Context, Models, Costs, Limits]
+    objectives: ["Explain why a model can sound sure and be wrong", "Choose a model and estimate its cost"]
+    chapters: [llms-and-claude]
+    tasks: ["watch:LPZh9BOjkQs", "read:llms-and-claude", "do:llms-and-claude", "quiz:llms-and-claude"]
+    done: "You can tell a colleague what a token is, and what your idea would cost each month."
+  - title: Prompts and context
+    phase: 1
+    hours: 7 to 9 hours
+    topics: [Instructions, Examples, Structure, Context engineering, Prompt injection]
+    objectives: ["Write a prompt that survives awkward input", "Test a prompt instead of judging it by feel"]
+    chapters: [prompt-context-engineering]
+    tasks: ["watch:G2B0YWuJUgI", "read:prompt-context-engineering", "do:prompt-context-engineering", "quiz:prompt-context-engineering"]
+    done: "Your prompt passes your own set of test inputs, and you know which ones still fail."
+  - title: Your first API calls
+    phase: 2
+    hours: 7 to 9 hours
+    topics: [Sign-in, Messages, Streaming, Errors, Conversation history]
+    objectives: ["Call the API safely from Python", "Handle each kind of stop reason"]
+    chapters: [first-api-call]
+    tasks: ["watch:0v8x7D9hX2Y", "read:first-api-call", "do:first-api-call", "quiz:first-api-call", "project:cli-chatbot"]
+    done: "Your chatbot remembers the conversation, shows what it costs, and has a spending limit."
+  - title: Tools, structure and caching
+    phase: 2
+    hours: 9 to 11 hours
+    topics: [Structured output, Tool use, Files, Caching, Batches]
+    objectives: ["Write the tool loop by hand once", "Cut the cost of a repeated prompt"]
+    chapters: [advanced-api]
+    tasks: ["read:advanced-api", "watch:u57EnkQaUTY", "do:advanced-api", "quiz:advanced-api"]
+    done: "You can show in the usage numbers that your cache is being read."
+  - title: Applications that can be tested
+    phase: 2
+    hours: 9 to 11 hours
+    topics: [FastAPI, Fakes, Streaming to a browser, History, Limits]
+    objectives: ["Test an AI feature without calling a model", "Keep model code away from business rules"]
+    chapters: [python-apps]
+    tasks: ["watch:iukOehU5aF4", "read:python-apps", "do:python-apps", "quiz:python-apps", "project:support-assistant", "project:claude-rest-api"]
+    done: "Your tests run in seconds, offline, without an API key. Pick one of the two projects."
+  - title: Claude Code
+    phase: 3
+    hours: 7 to 9 hours
+    topics: [Exploring, Planning, Permission modes, Checks, Review]
+    objectives: ["Plan before changing code", "Give the agent a check that it can run"]
+    chapters: [claude-code]
+    tasks: ["watch:6bs5b4FltCU", "watch:6eBSHbLKuN0", "read:claude-code", "do:claude-code", "quiz:claude-code"]
+    done: "You've merged a change into your own branch that Claude Code wrote, and you can explain each line."
+  - title: Teaching it your project
+    phase: 3
+    hours: 8 to 10 hours
+    topics: [CLAUDE.md, Rules, Skills, Hooks, Plugins]
+    objectives: ["Put each instruction in the right place", "Enforce one rule with a tested hook"]
+    chapters: [claude-md-skills-hooks]
+    tasks: ["watch:fOxC44g8vig", "read:claude-md-skills-hooks", "do:claude-md-skills-hooks", "quiz:claude-md-skills-hooks", "project:skill-pack"]
+    done: "A new session knows your project's facts, and can't edit the file you protected."
+  - title: Subagents
+    phase: 3
+    hours: 6 to 8 hours
+    topics: [Delegation, Hand-overs, Review agents, Worktrees, Cost]
+    objectives: ["Know when a subagent is worth its cost", "Set up a reviewer that can't edit"]
+    chapters: [subagents]
+    tasks: ["watch:P60LqQg1RH8", "read:subagents", "do:subagents", "quiz:subagents"]
+    done: "Your reviewer found something real, and you know what it cost."
+  - title: The Agent SDK
+    phase: 3
+    hours: 9 to 12 hours
+    topics: [Agent loop, Permissions, Approvals, Sessions, Limits]
+    objectives: ["Run an agent with a turn limit and a budget", "Log each tool call"]
+    chapters: [agent-sdk]
+    tasks: ["watch:TqC1qOfiVcQ", "read:agent-sdk", "do:agent-sdk", "quiz:agent-sdk", "project:research-assistant"]
+    done: "Your agent stops at its limits, and you can replay what it did from the log."
+  - title: Model Context Protocol
+    phase: 4
+    hours: 8 to 10 hours
+    topics: [Hosts and servers, Tools, Transports, Testing, Security]
+    objectives: ["Build and test a server in memory", "Explain what a remote server needs on top"]
+    chapters: [mcp]
+    tasks: ["watch:aZLr962R6Ag", "read:mcp", "do:mcp", "quiz:mcp", "project:docs-mcp-server"]
+    done: "Claude Code uses your server for the right questions, and leaves it alone for others."
+  - title: Retrieval
+    phase: 4
+    hours: 10 to 12 hours
+    topics: [Chunking, Word search, Embeddings, Hybrid search, Citations]
+    objectives: ["Measure retrieval without a model", "Answer with sources, or say “I don't know”"]
+    chapters: [rag]
+    tasks: ["watch:XvKiTfd6Xvo", "read:rag", "do:rag", "quiz:rag"]
+    done: "You have a table that shows how often the right page is found, for two search methods."
+  - title: Evaluation and security
+    phase: 4
+    hours: 9 to 11 hours
+    topics: [Golden datasets, Judges, Prompt injection, Guards, Tracing]
+    objectives: ["Tell a real improvement from chance", "Say what the worst attack would achieve"]
+    chapters: [evaluation-security]
+    tasks: ["watch:a3SMraZWNNs", "watch:5ZA1lTxTH3c", "read:evaluation-security", "do:evaluation-security", "quiz:evaluation-security", "project:docs-assistant"]
+    done: "Your assistant has an evaluation that you can run with one command."
+  - title: Into production
+    phase: 4
+    hours: 8 to 10 hours
+    topics: [Architecture, Streaming APIs, Docker, CI, Cost, Model changes]
+    objectives: ["Deploy with limits and a fallback", "Write a runbook from real failures"]
+    chapters: [deployment]
+    tasks: ["read:deployment", "watch:_iTbNy5aOR0", "do:deployment", "quiz:deployment"]
+    done: "You've broken your own application in five ways, and written down what to do about each."
+  - title: The final project
+    phase: 4
+    hours: 10 to 15 hours
+    topics: [Design, Integration, Evaluation, Presentation]
+    objectives: ["Bring the parts together in one application", "Explain your decisions to another engineer"]
+    chapters: [deployment]
+    tasks: ["project:developer-assistant", "Write the README, with an architecture diagram and your evaluation results", "Show it to another developer, and note each question you couldn't answer"]
+    done: "Someone else can run your project from the README, and you can defend its design."

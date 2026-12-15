@@ -1,0 +1,49 @@
+- q: "What is a virtual environment?"
+  kind: concept
+  options:
+    - ["A folder with its own Python and its own installed packages", "Right. Each project looks in its own folder, so two projects can use different versions of one library."]
+    - ["A virtual machine that runs Python in isolation", "No separate machine or operating system is involved. Your files and network are fully reachable from inside one."]
+    - ["A copy of your source code kept for backups", "It holds packages, not your code. Your code lives next to it."]
+  answer: 0
+- q: "A colleague clones your uv project. Which files do they need so that they get exactly the package versions you have?"
+  kind: scenario
+  options:
+    - ["`.venv`", "It has the packages, but also paths from your machine, so it won't work on theirs. It should never be committed."]
+    - ["`pyproject.toml` only", "That gives ranges such as `>=0.29.0`. They could get a newer version than yours."]
+    - ["`pyproject.toml` and `uv.lock`", "Right. The first says what's acceptable, and the lock file records exactly what was installed."]
+  answer: 2
+- q: "You run `pip install requests` in one terminal. In another, `uv run main.py` says `ModuleNotFoundError: No module named 'requests'`. What's the most likely reason?"
+  kind: scenario
+  options:
+    - ["`requests` needs a restart to take effect", "Packages are available as soon as they're installed. Nothing needs restarting."]
+    - ["pip installed it into a different Python from the one uv is using", "Right. `uv run` uses the project's `.venv`. Run `uv add requests` so it's installed there and recorded."]
+    - ["`requests` doesn't support the latest Python", "That would usually fail at install time or inside the library, not as a missing module."]
+  answer: 1
+- q: "What does this print when another file runs `import report`?"
+  kind: output
+  code: |
+    # report.py
+    def build():
+        return "report ready"
+
+    if __name__ == "__main__":
+        print(build())
+  options:
+    - ["`report ready`", "That's what happens when you run `python report.py` directly. On import, `__name__` is `\"report\"`."]
+    - ["Nothing", "Right. The guarded block only runs when the file is started directly. Importing just makes `build` available."]
+    - ["An error, because `build` was never called", "Defining a function without calling it is fine. No error is raised."]
+  answer: 1
+- q: "Where do you look first in a traceback?"
+  kind: concept
+  options:
+    - ["The top line", "The top is where the program started. In a long traceback it's usually far from the problem."]
+    - ["The last line, then the one above it", "Right. The last line names the error, and the lines just above show the code that raised it."]
+    - ["The line with the highest line number", "Line numbers belong to different files, so comparing them tells you nothing."]
+  answer: 1
+- q: "You save a file as `json.py`, and now `import json` behaves strangely. Why?"
+  kind: scenario
+  options:
+    - ["Python looks in the script's own folder first, so it imports your file", "Right. Your file hides the standard library one. Rename it, and the problem goes away."]
+    - ["`json` is a reserved word in Python", "It isn't reserved. You can use it as a name, which is exactly why the clash is possible."]
+    - ["Files with three or four letter names can't be imported", "There's no such rule."]
+  answer: 0

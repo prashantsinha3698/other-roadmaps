@@ -1,0 +1,57 @@
+- q: "You have 50,000 blocked email addresses and check every incoming message against them. Which container fits?"
+  kind: scenario
+  options:
+    - ["A list", "Each check could walk through all 50,000 addresses, and you do that for every message."]
+    - ["A set", "Right. You only ask \"is it in there?\", and a set answers in about one step whatever its size."]
+    - ["A tuple", "It's searched one item at a time, just like a list."]
+  answer: 1
+- q: "What does this print?"
+  kind: output
+  code: |
+    a = [1, 2, 3]
+    b = a
+    b.append(4)
+    print(len(a))
+  options:
+    - ["`3`", "That would need `b = a.copy()`. Plain assignment doesn't copy."]
+    - ["`4`", "Right. `a` and `b` are two names for one list."]
+    - ["An error", "Nothing here is invalid. It's surprising, not wrong."]
+  answer: 1
+- q: "What's the time complexity of this function?"
+  kind: code
+  code: |
+    def has_duplicate(items):
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                if items[i] == items[j]:
+                    return True
+        return False
+  options:
+    - ["O(n), because it can return early", "Big-O usually describes the worst case. With no duplicates it checks every pair."]
+    - ["O(n²)", "Right. It compares each item with all those after it. `len(set(items)) != len(items)` does it in O(n)."]
+    - ["O(log n), because the inner loop shrinks", "It shrinks by one each time, not by half. The total is still about n²/2."]
+  answer: 1
+- q: "Why use `deque` rather than a list for a queue?"
+  kind: concept
+  options:
+    - ["A list can't remove its first item", "`list.pop(0)` works. It's just slow for long lists."]
+    - ["`deque` removes from the front without shifting everything else", "Right. `popleft()` is O(1), while `list.pop(0)` moves every remaining item along."]
+    - ["`deque` keeps items sorted", "It keeps the order you added them in. For sorted order, look at `heapq`."]
+  answer: 1
+- q: "What does `x` hold after this?"
+  kind: output
+  code: |
+    x = [3, 1, 2]
+    x = x.sort()
+  options:
+    - ["`[1, 2, 3]`", "The list was sorted, but then `x` was pointed at what `sort()` returned."]
+    - ["`None`", "Right. `sort()` changes the list in place and returns nothing. Use `x.sort()` alone, or `x = sorted(x)`."]
+    - ["`[3, 1, 2]`", "The list really was sorted. You've just lost the name that pointed at it."]
+  answer: 1
+- q: "A sorted list has 1,000,000 numbers. Roughly how many comparisons does a binary search need?"
+  kind: concept
+  options:
+    - ["About 20", "Right. Each step halves what's left, and 2 to the power 20 is about a million."]
+    - ["About 1,000", "That's the square root. Halving gets there much faster."]
+    - ["About 500,000", "That's the average for checking one by one."]
+  answer: 0

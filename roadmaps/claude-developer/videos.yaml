@@ -1,0 +1,281 @@
+- id: LPZh9BOjkQs
+  title: "Large Language Models explained briefly"
+  creator: "3Blue1Brown"
+  seconds: 478
+  published: 2024-11-20
+  level: beginner
+  why: "A short, visual explanation of what a language model does. No maths needed."
+  checked: 2026-12-15
+  uses:
+    - { chapter: llms-and-claude, role: primary, note: "Prediction, training and attention, in eight minutes." }
+- id: zjkBMFhNj_g
+  title: "[1hr Talk] Intro to Large Language Models"
+  creator: "Andrej Karpathy"
+  seconds: 3588
+  published: 2023-11-22
+  level: beginner
+  why: "An hour from someone who has built these models. Some product details are from 2023, but the ideas hold."
+  caution: "From 2023. Skip the parts on which model leads."
+  checked: 2026-12-15
+  uses:
+    - { chapter: llms-and-claude, role: deeper, start: "0:20", end: "29:00", note: "How a model is made, why it makes things up, and how it uses tools." }
+- id: G2B0YWuJUgI
+  title: "The prompting playbook"
+  creator: "Claude"
+  seconds: 2029
+  published: 2026-05-22
+  level: beginner
+  why: "Current prompting advice from Anthropic."
+  checked: 2026-12-15
+  uses:
+    - { chapter: prompt-context-engineering, role: primary, note: "How to structure a prompt, and improve it step by step." }
+- id: ysPbXH0LpIE
+  title: "Prompting 101 | Code w/ Claude"
+  creator: "Anthropic"
+  seconds: 1492
+  published: 2025-07-31
+  level: beginner
+  why: "Builds one prompt from a poor first version to a good one, on a real example."
+  caution: "From 2025. Prefilling the answer, shown near the end, no longer works on current models."
+  checked: 2026-12-15
+  uses:
+    - { chapter: prompt-context-engineering, role: deeper, note: "Watch how each change is tested before the next." }
+- id: u57EnkQaUTY
+  title: "What is Prompt Caching? Optimize LLM Latency with AI Transformers"
+  creator: "IBM Technology"
+  seconds: 546
+  published: 2026-02-07
+  level: intermediate
+  why: "Explains what's being cached, and why the order of your prompt matters."
+  checked: 2026-12-15
+  uses:
+    - { chapter: advanced-api, role: primary, note: "The idea behind prompt caching. The syntax is in the chapter." }
+- id: h8gMhXYAv1k
+  title: "What is Tool Calling? Connecting LLMs to Your Data"
+  creator: "IBM Technology"
+  seconds: 296
+  published: 2025-01-13
+  level: beginner
+  why: "Five minutes on who does what in a tool call."
+  checked: 2026-12-15
+  uses:
+    - { chapter: advanced-api, role: deeper, note: "The round trip between the model and your code." }
+- id: "6bs5b4FltCU"
+  title: "How Claude Code Works"
+  creator: "Claude"
+  seconds: 170
+  published: 2026-05-13
+  level: beginner
+  why: "A short official overview."
+  checked: 2026-12-15
+  uses:
+    - { chapter: claude-code, role: deeper, note: "The loop of gathering context, acting and checking." }
+- id: "6eBSHbLKuN0"
+  title: "Mastering Claude Code in 30 minutes"
+  creator: "Anthropic"
+  seconds: 1687
+  published: 2025-05-22
+  level: beginner
+  why: "An official talk about habits rather than features."
+  caution: "From May 2025. Commands and defaults have changed since."
+  checked: 2026-12-15
+  uses:
+    - { chapter: claude-code, role: primary, note: "Asking questions first, planning, and giving it ways to check itself." }
+- id: fOxC44g8vig
+  title: "Claude Agent Skills Explained"
+  creator: "Anthropic"
+  seconds: 194
+  published: 2025-11-26
+  level: beginner
+  why: "Compares Skills with the other options, which is what confuses most people."
+  checked: 2026-12-15
+  uses:
+    - { chapter: claude-md-skills-hooks, role: primary, start: "1:08", note: "Skills next to CLAUDE.md, MCP and subagents." }
+- id: UNzCG3lw6O0
+  title: "Building Great Agent Skills: The Missing Manual"
+  creator: "AI Engineer"
+  seconds: 1243
+  published: 2026-06-29
+  level: intermediate
+  why: "A talk about writing Skills that start when they should."
+  checked: 2026-12-15
+  uses:
+    - { chapter: claude-md-skills-hooks, role: deeper, start: "3:16", note: "Triggers, structure, and keeping Skills small." }
+- id: IkaPHiMDazM
+  title: "Hooks in Claude Code"
+  creator: "Claude"
+  seconds: 201
+  published: 2026-05-06
+  level: intermediate
+  why: "Shows where hooks fit and how to set one up."
+  checked: 2026-12-15
+  uses:
+    - { chapter: claude-md-skills-hooks, role: deeper, note: "When a hook is better than an instruction." }
+- id: P60LqQg1RH8
+  title: "Stop Using Claude Code Like This (Use Sub-Agents Instead)"
+  creator: "Leon van Zyl"
+  seconds: 1864
+  published: 2026-01-14
+  level: intermediate
+  why: "A full walk through a coder and a reviewer working together."
+  caution: "The title oversells it. Use subagents where they help, as the chapter explains."
+  checked: 2026-12-15
+  uses:
+    - { chapter: subagents, role: primary, start: "6:42", note: "Creating agents, then a coder and reviewer pair from 14:36." }
+- id: IPu3HwtQb18
+  title: "How Anthropic Builds Multi-Agent Systems: Patterns and Pitfalls"
+  creator: "Databricks Events"
+  seconds: 1075
+  published: 2026-08-25
+  level: advanced
+  why: "Anthropic on when several agents are worth it, and how it goes wrong."
+  checked: 2026-12-15
+  uses:
+    - { chapter: subagents, role: deeper, start: "3:38", note: "Signs that you need more than one agent, then four patterns." }
+- id: TqC1qOfiVcQ
+  title: "Claude Agent SDK [Full Workshop] — Thariq Shihipar, Anthropic"
+  creator: "AI Engineer"
+  seconds: 6745
+  published: 2026-01-05
+  level: advanced
+  why: "A long workshop by one of the people behind the SDK."
+  caution: "From January 2026. Check option names against the current reference."
+  checked: 2026-12-15
+  uses:
+    - { chapter: agent-sdk, role: primary, start: "5:15", end: "54:00", note: "What a harness is, designing the loop, and safety." }
+- id: bpCoNCabjXI
+  title: "Claude Managed Agents in 14 Minutes"
+  creator: "Developers Digest"
+  seconds: 834
+  published: 2026-12-07
+  level: intermediate
+  why: "Shows the hosted alternative, so that you can compare."
+  caution: "Managed Agents are in beta."
+  checked: 2026-12-15
+  uses:
+    - { chapter: agent-sdk, role: deeper, note: "What Managed Agents take care of, and what's left for you." }
+- id: aZLr962R6Ag
+  title: "Building with MCP and the Claude API"
+  creator: "Anthropic"
+  seconds: 1559
+  published: 2025-10-09
+  level: intermediate
+  why: "Official, and covers both the protocol and the API side."
+  caution: "From 2025, before the 2026-07-28 specification."
+  checked: 2026-12-15
+  uses:
+    - { chapter: mcp, role: primary, start: "0:30", note: "What MCP is, then the connector from 10:40." }
+- id: f4mI3d-nTrI
+  title: "MCP Was Wrong From The Start (They Just Fixed It)"
+  creator: "Better Stack"
+  seconds: 412
+  published: 2026-08-08
+  level: intermediate
+  why: "Seven minutes on what changed in the 2026-07-28 specification."
+  caution: "The title is dramatic. The explanation is fine."
+  checked: 2026-12-15
+  uses:
+    - { chapter: mcp, role: deeper, note: "Why connections no longer need a session." }
+- id: zX3pMXmRaPE
+  title: "Build an MCP Server in Python (SDK v2) – Full Beginner Tutorial"
+  creator: "Back To Code"
+  seconds: 707
+  published: 2026-10-15
+  level: beginner
+  why: "Builds a server with version 2 of the Python SDK, which most videos don't use yet."
+  checked: 2026-12-15
+  uses:
+    - { chapter: mcp, role: deeper, note: "From an empty folder to a working server." }
+- id: XvKiTfd6Xvo
+  title: "The Complete Guide to Hybrid Search in RAG (BM25 + Embeddings + Reranker)"
+  creator: "Dave Ebbelaar"
+  seconds: 3557
+  published: 2026-05-14
+  level: intermediate
+  why: "Builds hybrid search with reranking, and measures each step."
+  checked: 2026-12-15
+  uses:
+    - { chapter: rag, role: primary, start: "10:05", note: "Word search, vectors, combining them, reranking and evaluation." }
+- id: wgfSDrqYMJ4
+  title: "What are Word Embeddings?"
+  creator: "IBM Technology"
+  seconds: 518
+  published: 2024-08-20
+  level: beginner
+  why: "If embeddings are new to you, start here."
+  checked: 2026-12-15
+  uses:
+    - { chapter: rag, role: deeper, note: "What it means for texts to be “close”." }
+- id: a3SMraZWNNs
+  title: "How to Systematically Setup LLM Evals (Metrics, Unit Tests, LLM-as-a-Judge)"
+  creator: "Dave Ebbelaar"
+  seconds: 3302
+  published: 2025-09-04
+  level: intermediate
+  why: "Practical, with code. It also covers checking the judge against your own ratings."
+  checked: 2026-12-15
+  uses:
+    - { chapter: evaluation-security, role: primary, start: "14:01", note: "Unit tests for prompts, aligning a judge, and common mistakes." }
+- id: "5ZA1lTxTH3c"
+  title: "Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks"
+  creator: "IBM Technology"
+  seconds: 607
+  published: 2026-01-10
+  level: intermediate
+  why: "Explains attacks that hide in what the agent reads."
+  checked: 2026-12-15
+  uses:
+    - { chapter: evaluation-security, role: deeper, note: "How hidden instructions reach a model, and layers of defence." }
+- id: FDVdLrloFOw
+  title: "Observability and Evals for AI Agents: A Simple Breakdown"
+  creator: "LangChain"
+  seconds: 884
+  published: 2026-02-17
+  level: intermediate
+  why: "Connects traces and evaluations, which belong together."
+  caution: "Made by a company that sells such a tool. The ideas apply to any."
+  checked: 2026-12-15
+  uses:
+    - { chapter: evaluation-security, role: deeper, note: "From a trace to a test case." }
+- id: "_iTbNy5aOR0"
+  title: "AI Agent Architecture: Where Does Your Agent Actually Run?"
+  creator: "IBM Technology"
+  seconds: 420
+  published: 2026-11-26
+  level: intermediate
+  why: "Short, and answers a question that tutorials skip."
+  checked: 2026-12-15
+  uses:
+    - { chapter: deployment, role: primary, note: "Where AI workloads run, and what each choice means." }
+- id: ZIAzZtKWmbI
+  title: "Demo to Production. Architect a Real Agentic AI System (Step by Step)"
+  creator: "Applied with AI - Sanjay Kumar"
+  seconds: 1380
+  published: 2026-07-26
+  level: advanced
+  why: "Walks through the design of a production system step by step."
+  checked: 2026-12-15
+  uses:
+    - { chapter: deployment, role: deeper, note: "Compare its architecture with the one in the chapter." }
+- id: 0v8x7D9hX2Y
+  title: "Claude API Python Tutorial for Beginners (Part 1)"
+  creator: "TechieTalksAI"
+  seconds: 438
+  published: 2026-11-04
+  level: beginner
+  why: "Short and current. It shows the first call, what it cost, and that the API forgets you between requests."
+  caution: "It goes through the code quickly, and spends little time on the project's setup. Follow the article for that."
+  checked: 2026-12-15
+  uses:
+    - { chapter: first-api-call, role: primary, note: "One request, the usage numbers, and the same question with and without the history." }
+- id: iukOehU5aF4
+  title: "Python FastAPI Tutorial: Full Course for Beginners - Build a Full-Stack Web App"
+  creator: "Corey Schafer"
+  seconds: 51816
+  published: 2026-04-30
+  level: intermediate
+  why: "The web half of this chapter, from an empty file. It's a general FastAPI course and doesn't use Claude."
+  checked: 2026-12-15
+  uses:
+    - { chapter: python-apps, role: primary, start: "0:00", end: "1:59:51", note: "First routes, path parameters and Pydantic. Skip 23:04 to 59:53 if you don't need HTML pages." }
+    - { chapter: python-apps, role: deeper, start: "1:59:51", end: "4:08:58", note: "SQLAlchemy models, then converting the app to async. Useful for the part on storage." }

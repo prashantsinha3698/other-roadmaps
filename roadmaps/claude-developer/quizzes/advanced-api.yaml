@@ -1,0 +1,49 @@
+- q: "Claude replies with a `tool_use` block for `refund`. Has anyone been refunded?"
+  kind: concept
+  options:
+    - ["Yes, Claude ran the function", "The model can't run your code. It can only ask."]
+    - ["No. It's a request, and your code decides", "Right. That gap is where validation and approval belong."]
+    - ["Only if the description allows it", "The description guides the model. It doesn't run anything."]
+  answer: 1
+- q: "Claude asks for three tools in one reply. You run all three but send back only two results. What happens?"
+  kind: code
+  options:
+    - ["The next request fails, because each `tool_use` needs its `tool_result`", "Right. If a tool failed, send a result that says so."]
+    - ["Claude asks for the third one again", "The request is rejected before the model sees it."]
+    - ["The missing result is treated as empty", "The API doesn't fill it in for you."]
+  answer: 0
+- q: "A field `order_id: str` is required in your output model. A message contains no order number. What's the risk?"
+  kind: scenario
+  options:
+    - ["The request fails", "It's more likely to succeed, and that's the problem."]
+    - ["The model has to put something there, and may make one up", "Right. Use `str | None` for anything that may be missing, and describe when to leave it empty."]
+    - ["Pydantic fills in an empty string", "Pydantic checks what arrives. It doesn't invent values for required fields."]
+  answer: 1
+- q: "`cache_read_input_tokens` is 0 on every request, though your 8,000-token system prompt never seems to change. What should you look for?"
+  kind: scenario
+  options:
+    - ["Something near the start that does change, such as a date or a tool list in a different order", "Right. Tools come before the system prompt, so a change there breaks the cache too."]
+    - ["A system prompt that's too long to cache", "Length helps. There's a minimum, and 8,000 is well above it."]
+    - ["A missing beta header", "Caching doesn't need one."]
+  answer: 0
+- q: "You have 40,000 reviews to classify by tomorrow morning. What's the best fit?"
+  kind: scenario
+  options:
+    - ["Send them all at once with async requests", "You'd hit the rate limit and pay full price."]
+    - ["A batch", "Right. Half the price, separate limits, and most finish within an hour. The guarantee is 24 hours, so submit in time."]
+    - ["One request with all the reviews in it", "It may not fit, and one failure would lose everything."]
+  answer: 1
+- q: "Your refund tool is told “never above ₹5,000” in the system prompt. What's missing?"
+  kind: scenario
+  options:
+    - ["An example of a refused refund", "It makes mistakes rarer, not impossible."]
+    - ["The same check inside the function", "Right. Code holds, whatever the model was persuaded to ask for."]
+    - ["A higher effort setting", "Thinking harder isn't a guarantee."]
+  answer: 1
+- q: "The connection drops right after `refund` ran. Your job starts again from the first message. What protects the customer's account?"
+  kind: scenario
+  options:
+    - ["The SDK's automatic retries", "They repeat the API request. They know nothing about your refund."]
+    - ["An idempotency key, so the same refund can't run twice", "Right. Saving progress helps too, but only the key makes a repeat harmless."]
+    - ["A lower `max_tokens`", "That limits the length of the answer."]
+  answer: 1

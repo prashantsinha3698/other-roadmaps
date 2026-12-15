@@ -1,0 +1,45 @@
+- q: "At step 25, your agent forgets a rule from its instructions. What's the likely reason?"
+  kind: scenario
+  options:
+    - ["The model deletes old instructions", "It's still sent, unless your code removes it."]
+    - ["The rule is buried under thousands of lines of tool results", "Right. Return less, clear old results, and enforce the rule in code if it's important."]
+    - ["It should be written in capitals", "Emphasis helps little if the context is overloaded, and it often makes agents overdo a rule."]
+  answer: 1
+- q: "Two tools are called `find_user` and `get_user_info`, and the agent often picks the wrong one. What should you do first?"
+  kind: scenario
+  options:
+    - ["Merge them, or describe clearly when each is right", "Right. If people can't tell them apart, neither can the model."]
+    - ["Use a stronger model", "It may guess better. The unclear choice remains."]
+    - ["Add an example for each user", "That doesn't scale, and it doesn't explain the difference."]
+  answer: 0
+- q: "What does this trimming function keep in full?"
+  kind: code
+  lang: python
+  code: |
+    trim(history, keep_last=2)
+  options:
+    - ["Only the last two messages", "The goal and all the agent's steps stay too."]
+    - ["Everything except long tool results older than the last two", "Right. Those are the largest part, and can be fetched again."]
+    - ["The first two messages", "It's the most recent tool results that are protected."]
+  answer: 1
+- q: "Why does changing an early message at every step cost money?"
+  kind: concept
+  options:
+    - ["Providers charge for edits", "They charge for tokens, not edits."]
+    - ["The cached beginning of the prompt no longer matches", "Right. So trim rarely, and in larger steps."]
+    - ["The model has to apologise for the change", "It doesn't notice. Your bill does."]
+  answer: 1
+- q: "Your agent calls the same tool with the same wrong argument for the third time. What's the best reaction?"
+  kind: scenario
+  options:
+    - ["Let it go on. It'll find the solution", "Nothing has changed, so the result won't either."]
+    - ["Notice the repetition in code, then give a better error message or stop", "Right. A loop needs an exit that doesn't depend on the model's insight."]
+    - ["Raise the step limit", "Then it repeats itself more often."]
+  answer: 1
+- q: "The model returns JSON that fits the schema. Can you use it?"
+  kind: concept
+  options:
+    - ["Yes, the schema guarantees it", "It guarantees the form. The amount can still be wrong."]
+    - ["Check the values as well", "Right. Does the order exist? Is the amount possible? Your code knows the rules."]
+    - ["No, JSON from models is never reliable", "With enforced schemas, the form is very reliable. The content is the open question."]
+  answer: 1

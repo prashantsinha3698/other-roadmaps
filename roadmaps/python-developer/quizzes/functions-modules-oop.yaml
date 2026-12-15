@@ -1,0 +1,57 @@
+- q: "What does the second `print` show?"
+  kind: output
+  code: |
+    def collect(x, seen=[]):
+        seen.append(x)
+        return seen
+
+    print(collect(1))
+    print(collect(2))
+  options:
+    - ["`[2]`", "That's what most people expect. But the default list is created once, not on each call."]
+    - ["`[1, 2]`", "Right. Both calls share one list. Use `seen=None` and create the list inside."]
+    - ["An error, because `seen` wasn't passed", "It has a default, so leaving it out is fine."]
+  answer: 1
+- q: "A function is called like this: `resize(img, 800, 600, True, False)`. What's the most useful improvement?"
+  kind: code
+  options:
+    - ["Add a comment above each call", "Comments get copied, forgotten and go stale. The call can explain itself."]
+    - ["Make the last options keyword-only, so callers must write `keep_ratio=True`", "Right. Put a `*` before them in the definition, and nobody can pass a mystery `True` again."]
+    - ["Use `**kwargs` so any option works", "That hides which options exist, and a misspelt one is silently accepted."]
+  answer: 1
+- q: "`orders.py` imports `customers.py`, which imports `orders.py`. Python reports a circular import. What's the best fix?"
+  kind: scenario
+  options:
+    - ["Move what they share into a third module", "Right. Imports should point one way. The shared part is usually the data classes."]
+    - ["Move the import inside a function", "That can silence the error, and it's sometimes a fair stopgap, but the tangle is still there."]
+    - ["Merge everything into one file", "It works, and you lose the separation you split them for."]
+  answer: 0
+- q: "When is a class a better choice than a few functions?"
+  kind: concept
+  options:
+    - ["Whenever the code is longer than about 50 lines", "Length isn't the test. A module of small functions can be as long as it needs to be."]
+    - ["When several functions need the same data and that data changes over time", "Right. A bank account or an open connection is like that. A tax calculation isn't."]
+    - ["Always, because it's more professional", "Plain functions are normal, idiomatic Python."]
+  answer: 1
+- q: "What happens here?"
+  kind: code
+  code: |
+    @dataclass(frozen=True)
+    class Point:
+        x: int
+        y: int
+
+    p = Point(1, 2)
+    p.x = 5
+  options:
+    - ["`p.x` becomes 5", "Without `frozen=True` it would."]
+    - ["`FrozenInstanceError` is raised", "Right. Frozen dataclasses are read-only. Use `dataclasses.replace(p, x=5)` to get a changed copy."]
+    - ["Nothing. The assignment is ignored", "Python doesn't ignore it silently. It raises an error."]
+  answer: 1
+- q: "A function has the hint `-> str`, but returns `None` for unknown users. What happens when you run it?"
+  kind: concept
+  options:
+    - ["Python raises a `TypeError` when it returns `None`", "Python doesn't check hints at run time."]
+    - ["It runs. A type checker would flag it, and the hint should be `str | None`", "Right. An accurate hint makes callers handle the missing case."]
+    - ["`None` is converted to an empty string", "Hints never convert anything."]
+  answer: 1

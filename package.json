@@ -1,0 +1,42 @@
+{
+  "name": "other-roadmaps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free learning roadmaps for Claude, agentic AI and Python, served at prashantsinha.dev/roadmaps",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test \"tests/*.test.ts\"",
+    "check:links": "node tools/check-links.ts",
+    "check:code": "node tools/check-code.ts",
+    "audit": "node tools/audit.ts",
+    "share": "node tools/share.mjs"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
+    "lucide-react": "^1.92.0",
+    "marked": "^18.4.2",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "typescript": "^5.9.3"
+  }
+}

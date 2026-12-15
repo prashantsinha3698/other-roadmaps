@@ -1,0 +1,51 @@
+- q: "What's wrong with this line?"
+  kind: code
+  code: |
+    db.execute(f"SELECT * FROM user WHERE email = '{email}'")
+  options:
+    - ["`SELECT *` isn't allowed in Python", "It's allowed. Naming columns is better style, but that isn't the danger here."]
+    - ["A crafted email can change the meaning of the query", "Right. That's SQL injection. Pass the value separately: `execute(\"... WHERE email = ?\", (email,))`."]
+    - ["f-strings are too slow for queries", "Speed isn't the problem. Safety is."]
+  answer: 1
+- q: "Three calls each wait 1 second for a network reply. Run together in a `TaskGroup`, roughly how long do they take?"
+  kind: output
+  options:
+    - ["1 second", "Right. They all wait at the same time, so the slowest decides."]
+    - ["3 seconds", "That's how long they take when you `await` them one after another."]
+    - ["A third of a second", "Waiting together doesn't make any single wait shorter."]
+  answer: 0
+- q: "You move image resizing, which is heavy calculation, into an `async def` function. What happens to the server?"
+  kind: scenario
+  options:
+    - ["It resizes images in parallel", "One event loop runs one piece of Python at a time."]
+    - ["It freezes for everyone while an image is being resized", "Right. There's no `await` while it calculates, so nothing else gets a turn. Use a separate process or a job queue."]
+    - ["Nothing changes", "It was probably in a thread before. Now it blocks the event loop, which is worse."]
+  answer: 1
+- q: "A list page shows 200 orders with customer names. The log shows 201 queries. What's the fix?"
+  kind: scenario
+  options:
+    - ["Add an index on the customer name", "That could speed up a search by name. It doesn't reduce the number of queries."]
+    - ["Load the customers along with the orders, for example with `selectinload`", "Right. That's the N+1 problem. Two queries can do the job."]
+    - ["Switch to async queries", "You'd still send 201 queries. They'd just overlap."]
+  answer: 1
+- q: "Alembic generated a migration that drops `full_name` and adds `name`. You only renamed the field. What should you do?"
+  kind: scenario
+  options:
+    - ["Run it. Alembic knows it was a rename", "It can't tell. It sees one column missing and another that's new, and running this deletes the data."]
+    - ["Edit it to rename the column, then run it", "Right. Use `op.alter_column(..., new_column_name=\"name\")`. Always read generated migrations."]
+    - ["Delete the migrations folder and start again", "You'd lose the history that your other databases depend on."]
+  answer: 1
+- q: "Why put `CHECK (balance >= 0)` in the database when the Python code checks it already?"
+  kind: concept
+  options:
+    - ["Other code, scripts and people can write to the database too", "Right. And two requests at the same moment can both pass a check in Python before either has saved."]
+    - ["Database checks are faster than Python", "Perhaps, but that isn't why you'd want one."]
+    - ["It isn't useful. One check is enough", "One check in one program doesn't protect data that outlives that program."]
+  answer: 0
+- q: "An email must be sent after an order is placed, even if the server restarts straight afterwards. What fits best?"
+  kind: scenario
+  options:
+    - ["FastAPI's `BackgroundTasks`", "They live in the memory of that process, so a restart loses them."]
+    - ["Save a job with the order, and let a worker send the email", "Right. The job survives the restart, and can be retried if sending fails."]
+    - ["Send the email before saving the order", "If saving then fails, you've confirmed an order that doesn't exist."]
+  answer: 1

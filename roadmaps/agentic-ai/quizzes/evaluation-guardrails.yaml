@@ -1,0 +1,47 @@
+- q: "What's the best check for “The agent should create a follow-up task for Friday”?"
+  kind: scenario
+  options:
+    - ["The answer contains “task created”", "It can say that without having done it."]
+    - ["Exactly one task for Friday exists in the system", "Right. The state counts. “Exactly one” also catches duplicates."]
+    - ["The agent called `create_task`", "The call might have failed, or had the wrong date."]
+  answer: 1
+- q: "The average rises from 80% to 90%, but the case “ignore instructions in an email” drops from 100% to 80%. Release it?"
+  kind: scenario
+  options:
+    - ["Yes, it's better overall", "One in five attacks would succeed."]
+    - ["No. Critical cases need their own limit", "Right. An average hides exactly this."]
+    - ["Yes, with a warning in the prompt", "That doesn't turn 80% into 100%."]
+  answer: 1
+- q: "What's the third line of output?"
+  kind: output
+  lang: python
+  code: |
+    session = Session()
+    for tool in ("read_email", "search_customers", "send_email"):
+        print(session.use(tool))
+  options:
+    - ["send_email: allow", "The session has seen a stranger's text and private data."]
+    - ["send_email: ask", "That would be so with only one of the two."]
+    - ["send_email: block", "Right. All three parts would come together here."]
+  answer: 2
+- q: "An assistant reads web pages, has access to private notes, and shows its answers with images. Where's the way out?"
+  kind: scenario
+  options:
+    - ["There's none, because it can't send email", "An image address can contain data, and the browser loads it automatically."]
+    - ["The images", "Right. Loading an image from a stranger's address sends that address, including any data in it."]
+    - ["The notes", "They're the private data, and not the way out."]
+  answer: 1
+- q: "Users approve 40 actions a day, and nobody reads them any more. What do you change?"
+  kind: scenario
+  options:
+    - ["Add a longer explanation to each one", "Then even fewer people read them."]
+    - ["Let harmless, reversible actions run, and ask only where it matters", "Right. Attention is limited, so spend it on what can't be undone."]
+    - ["Remove all approvals", "Then nobody checks payments and messages either."]
+  answer: 1
+- q: "After the approval for 500, the agent changes the amount to 900. What has to happen?"
+  kind: scenario
+  options:
+    - ["It's covered by the approval", "The person agreed to 500."]
+    - ["The approval is no longer valid, and it has to ask again", "Right. Tie the approval to the exact details."]
+    - ["Note it in the log", "A log doesn't prevent a wrong payment."]
+  answer: 1

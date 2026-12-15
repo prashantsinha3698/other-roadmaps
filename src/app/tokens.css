@@ -1,0 +1,66 @@
+/* ============================================================
+   prashantsinha.dev — design tokens
+   Mirrors the portfolio (portfolio/src/app/globals.css): warm paper,
+   burnt crimson, forest green, Jersey 25 display, IBM Plex text,
+   hard 0-blur "tactile" shadows. Dark by default, like the portfolio.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  --bg-canvas: #f5f0e8;
+  --bg-surface: #fffdf8;
+  --bg-subtle: #e8e1d7;
+
+  --ink: #17151a;
+  --ink-2: #524e48;
+  --ink-3: #55514b;
+
+  --accent: #c0391e;
+  --accent-ink: #ffffff;
+  --accent-wash: rgba(192, 57, 30, 0.08);
+  --green: #2e6b5b;
+  --green-wash: #dce8e0;
+
+  --line: #17151a;
+  --line-soft: #cbc4b8;
+
+  --shadow-sm: 2px 2px 0 var(--line);
+  --shadow: 3px 3px 0 var(--line);
+  --shadow-lg: 4px 4px 0 var(--line);
+
+  --font-display: var(--font-jersey), "Jersey 25", system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  --measure: 44rem;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem); /* same as the portfolio's .container */
+  --header-h: 62px;
+  --ease: cubic-bezier(0, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0e1012;
+  --bg-surface: #16181c;
+  --bg-subtle: #202328;
+
+  --ink: #f0eeea;
+  --ink-2: #a5a199;
+  --ink-3: #9e988f;
+
+  --accent: #ff5e3d;
+  --accent-ink: #0e1012;
+  --accent-wash: rgba(255, 94, 61, 0.12);
+  --green: #3d8b77;
+  --green-wash: rgba(61, 139, 119, 0.16);
+
+  --line: #2b2f36;
+  --line-soft: #1f2228;
+
+  --shadow-sm: 2px 2px 0 #000;
+  --shadow: 3px 3px 0 #000;
+  --shadow-lg: 4px 4px 0 #000;
+}

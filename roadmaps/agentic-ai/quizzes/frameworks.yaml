@@ -1,0 +1,48 @@
+- q: "Your process has three fixed steps and finishes in two seconds. Which framework do you need?"
+  kind: scenario
+  options:
+    - ["LangGraph, so that it can grow later", "You'd pay now for a need that may never come."]
+    - ["Probably none", "Right. Plain code is easier to read, test and debug here."]
+    - ["The one with the most stars", "Popularity says nothing about your needs."]
+  answer: 1
+- q: "What's the relationship between LangGraph and LangChain?"
+  kind: concept
+  options:
+    - ["LangGraph replaced LangChain", "Both exist, and they do different jobs."]
+    - ["LangGraph is the lower-level runtime. LangChain's agents are built on it", "Right. You can use LangGraph without LangChain."]
+    - ["They come from competing companies", "Both come from the same one."]
+  answer: 1
+- q: "A LangGraph step sends an email and then calls `interrupt`. What happens after the answer?"
+  kind: code
+  lang: python
+  code: |
+    def approve(state):
+        send_email(state["manager"])
+        answer = interrupt("OK?")
+        return {"approved": answer == "yes"}
+  options:
+    - ["It continues after `interrupt`, so one email is sent", "The whole step starts again from its beginning."]
+    - ["The email is sent a second time", "Right. Put side effects in their own step, or make them safe to repeat."]
+    - ["The email is cancelled", "An email that has been sent can't be taken back."]
+  answer: 1
+- q: "Your graph uses `InMemorySaver`, and the server restarts while it's waiting for approval. What's left?"
+  kind: scenario
+  options:
+    - ["Everything, because it has a checkpointer", "This one keeps the state only in the process's memory."]
+    - ["Nothing. Real use needs a checkpointer with a database", "Right. Try a restart before you rely on it."]
+    - ["The last message", "Nothing was written to disk."]
+  answer: 1
+- q: "Which habit makes it easiest to change the framework later?"
+  kind: scenario
+  options:
+    - ["Writing tools as ordinary functions, and keeping prompts and tests as files", "Right. Then only the connecting code has to be rewritten."]
+    - ["Building your own layer over every framework", "That becomes a framework too, and you'd have to maintain it."]
+    - ["Using two frameworks from the start", "Then you have twice the dependencies."]
+  answer: 0
+- q: "A run gives a strange answer. What does the framework have to let you see?"
+  kind: concept
+  options:
+    - ["The exact messages and tool results that were sent to the model", "Right. Without them, you're guessing."]
+    - ["The model's source code", "Nobody has that, and you don't need it."]
+    - ["The number of users", "Useful, but it doesn't explain the answer."]
+  answer: 0

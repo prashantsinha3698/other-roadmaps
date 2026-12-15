@@ -1,0 +1,220 @@
+- id: K5KVEU3aaeQ
+  title: "Python Full Course for Beginners"
+  creator: "Programming with Mosh"
+  seconds: 7340
+  published: 2025-02-12
+  level: beginner
+  why: A calm, recent introduction that covers the editor as well as the language.
+  checked: 2026-12-15
+  uses:
+    - { chapter: getting-started, role: primary, start: "0:56", end: "31:17", note: "What Python is, installing it, VS Code, linting and running code." }
+    - { chapter: fundamentals, role: primary, start: "31:44", note: "Variables, strings, conditions, loops and functions." }
+- id: AMdG7IjgSPM
+  title: "Python Tutorial: UV - A Faster, All-in-One Package Manager to Replace Pip and Venv"
+  creator: "Corey Schafer"
+  seconds: 1621
+  published: 2025-04-30
+  level: beginner
+  why: Shows the uv commands used throughout this roadmap, compared with pip and venv.
+  checked: 2026-12-15
+  uses: [{ chapter: getting-started, role: deeper, note: "Projects, dependencies, lock files and tools with uv." }]
+- id: D2cwvpJSBX4
+  title: "Getting Started with Python in VS Code (Official Video)"
+  creator: "Visual Studio Code"
+  seconds: 619
+  published: 2024-08-12
+  level: beginner
+  why: The editor setup, from the team that makes the editor.
+  checked: 2026-12-15
+  uses: [{ chapter: getting-started, role: deeper, note: "The Python extension, choosing an interpreter, running and debugging." }]
+- id: rfscVS0vtbw
+  title: "Learn Python - Full Course for Beginners [Tutorial]"
+  creator: "freeCodeCamp.org"
+  seconds: 16012
+  published: 2018-07-11
+  level: beginner
+  why: A slower second explanation with small programs to build, if the first video went too fast.
+  caution: "From 2018. The language basics still hold, but skip its setup section and use uv instead."
+  checked: 2026-12-15
+  uses: [{ chapter: fundamentals, role: deeper, start: "15:06", end: "3:04:17", note: "Variables through loops, with a calculator and a guessing game." }]
+- id: BgLTDT03QtU
+  title: "Big-O Notation - For Coding Interviews"
+  creator: "NeetCode"
+  seconds: 1237
+  published: 2022-10-10
+  level: beginner
+  why: Every common complexity class, each with a short code example.
+  checked: 2026-12-15
+  uses: [{ chapter: data-structures, role: primary, start: "0:43", note: "From O(1) to O(n!), with code for each." }]
+- id: ybe6EGe_wjo
+  title: "Learn Data Structures and Algorithms in Python with Visualizations"
+  creator: "freeCodeCamp.org"
+  seconds: 8740
+  published: 2026-11-18
+  level: intermediate
+  why: Animations make it clear what happens inside each structure.
+  checked: 2026-12-15
+  uses: [{ chapter: data-structures, role: deeper, note: "Use the creator's chapter list to pick the structures you find hard." }]
+- id: ZDa-Z5JzLYM
+  title: "Python OOP Tutorial 1: Classes and Instances"
+  creator: "Corey Schafer"
+  seconds: 924
+  published: 2016-06-20
+  level: beginner
+  why: Builds one small class step by step and explains what self is.
+  caution: "From 2016. Classes haven't changed, but it doesn't use type hints or dataclasses, which came later."
+  checked: 2026-12-15
+  uses: [{ chapter: functions-modules-oop, role: primary, note: "Classes, instances and __init__." }]
+- id: RwH2UzC2rIo
+  title: "Python Tutorial: Type Hints - From Basic Annotations to Advanced Generics"
+  creator: "Corey Schafer"
+  seconds: 2458
+  published: 2025-07-17
+  level: intermediate
+  why: Covers type hints as they're written today, with a type checker running.
+  checked: 2026-12-15
+  uses: [{ chapter: functions-modules-oop, role: deeper, note: "Start here if type hints are new to you. Leave the generics part for later." }]
+- id: vBH6GRJ1REM
+  title: "Python dataclasses will save you HOURS, also featuring attrs"
+  creator: "mCoding"
+  seconds: 529
+  published: 2021-04-04
+  level: intermediate
+  why: Nine minutes on what dataclasses write for you.
+  checked: 2026-12-15
+  uses: [{ chapter: functions-modules-oop, role: deeper, note: "Dataclass options, including frozen." }]
+- id: Xnbef8F_Yfc
+  title: "Master Python Requests In 15 Minutes. Call Any API"
+  creator: "Tech With Tim"
+  seconds: 1012
+  published: 2025-12-22
+  level: beginner
+  why: A quick tour of calling APIs. It uses Requests, and nearly all of it applies to httpx.
+  checked: 2026-12-15
+  uses: [{ chapter: files-apis-automation, role: primary, note: "GET and POST requests, headers and authentication." }]
+- id: yxa-DJuuTBI
+  title: "Python Tutorial: Pathlib - The Modern Way to Handle File Paths"
+  creator: "Corey Schafer"
+  seconds: 2091
+  published: 2024-09-23
+  level: beginner
+  why: Replaces the older os.path style you'll still see in many tutorials.
+  checked: 2026-12-15
+  uses: [{ chapter: files-apis-automation, role: deeper, note: "Paths, folders, reading and writing." }]
+- id: 9N6a-VLBa2I
+  title: "Python Tutorial: Working with JSON Data using the json Module"
+  creator: "Corey Schafer"
+  seconds: 1233
+  published: 2017-11-20
+  level: beginner
+  why: Takes a real API response apart step by step.
+  caution: "From 2017. The json module works the same today."
+  checked: 2026-12-15
+  uses: [{ chapter: files-apis-automation, role: deeper, note: "Loading, changing and saving JSON." }]
+- id: EgpLj86ZHFQ
+  title: "Please Learn How To Write Tests in Python… • Pytest Tutorial"
+  creator: "Tech With Tim"
+  seconds: 1989
+  published: 2025-02-25
+  level: intermediate
+  why: Fixtures, parametrised tests and mocking in about half an hour.
+  checked: 2026-12-15
+  uses: [{ chapter: testing-quality, role: primary, note: "Writing tests, fixtures and mocking." }]
+- id: 828S-DMQog8
+  title: "Python Tutorial: Ruff - A Fast Linter & Formatter to Replace Multiple Tools and Improve Code Quality"
+  creator: "Corey Schafer"
+  seconds: 2147
+  published: 2025-05-19
+  level: beginner
+  why: Sets up the linter and formatter that this roadmap uses.
+  checked: 2026-12-15
+  uses: [{ chapter: testing-quality, role: deeper, note: "Rules, automatic fixes and editor setup." }]
+- id: HVsySz-h9r4
+  title: "Git Tutorial for Beginners: Command-Line Fundamentals"
+  creator: "Corey Schafer"
+  seconds: 1833
+  published: 2015-08-03
+  level: beginner
+  why: Enough Git to follow the rest of the roadmap.
+  caution: "From 2015. The commands still work. New repositories now usually start with main instead of master."
+  checked: 2026-12-15
+  uses: [{ chapter: testing-quality, role: deeper, note: "Commits, branches and remotes." }]
+- id: iukOehU5aF4
+  title: "Python FastAPI Tutorial: Full Course for Beginners - Build a Full-Stack Web App"
+  creator: "Corey Schafer"
+  seconds: 51816
+  published: 2026-04-30
+  level: intermediate
+  why: One project built from an empty file to a deployed app. Watch it in parts, next to the chapters.
+  checked: 2026-12-15
+  uses:
+    - { chapter: fastapi, role: primary, start: "0:00", end: "1:59:51", note: "First routes, path parameters and Pydantic. Skip 23:04 to 59:53 if you don't need HTML pages." }
+    - { chapter: fastapi, role: deeper, start: "4:56:21", end: "6:30:32", note: "Sign-in with JWT, and checking who owns what." }
+    - { chapter: databases-async, role: primary, start: "1:59:51", end: "4:08:58", note: "SQLAlchemy models, finishing CRUD, then converting the app to async." }
+    - { chapter: databases-async, role: deeper, start: "8:38:03", end: "9:25:04", note: "PostgreSQL and Alembic migrations." }
+- id: M81pfi64eeM
+  title: "Python Pydantic Tutorial: Complete Data Validation Course (Used by FastAPI)"
+  creator: "Corey Schafer"
+  seconds: 5365
+  published: 2025-10-27
+  level: intermediate
+  why: Pydantic on its own, which makes FastAPI much less mysterious.
+  checked: 2026-12-15
+  uses: [{ chapter: fastapi, role: deeper, note: "Models, field limits, custom validators and settings." }]
+- id: oAkLSJNr5zY
+  title: "Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations"
+  creator: "Corey Schafer"
+  seconds: 6161
+  published: 2025-08-20
+  level: advanced
+  why: Animations show what the event loop is doing at each await.
+  checked: 2026-12-15
+  uses: [{ chapter: databases-async, role: deeper, note: "Coroutines, tasks, TaskGroup and where threads fit in." }]
+- id: bi0cKgmRuiA
+  title: "Docker Tutorial For Beginners - How To Containerize Python Applications"
+  creator: "Patrick Loeber"
+  seconds: 1337
+  published: 2020-11-14
+  level: beginner
+  why: A short first look at images and containers, using a Python app.
+  caution: "From 2020. The Docker ideas are the same, but use the Dockerfile in this chapter, which installs with uv and doesn't run as root."
+  checked: 2026-12-15
+  uses: [{ chapter: packaging-deployment, role: primary, note: "Images, containers and a first Dockerfile." }]
+- id: R8_veQiYBjI
+  title: "GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker"
+  creator: "TechWorld with Nana"
+  seconds: 1950
+  published: 2020-10-08
+  level: intermediate
+  why: Explains events, jobs and steps clearly before writing any YAML.
+  caution: "From 2020, so its action versions are old. The versions in this chapter's workflow are current."
+  checked: 2026-12-15
+  uses: [{ chapter: packaging-deployment, role: deeper, note: "How workflows, jobs and steps fit together." }]
+- id: 5KEObONUkik
+  title: "How to Package and Publish Python Code the Right Way"
+  creator: "ArjanCodes"
+  seconds: 1228
+  published: 2023-03-03
+  level: intermediate
+  why: What a package is made of, and how it gets to PyPI.
+  caution: "From 2023, before uv could build and publish packages."
+  checked: 2026-12-15
+  uses: [{ chapter: packaging-deployment, role: deeper, note: "Useful if you want to publish a library instead of deploying an app." }]
+- id: zX3pMXmRaPE
+  title: "Build an MCP Server in Python (SDK v2) – Full Beginner Tutorial"
+  creator: "Back To Code"
+  seconds: 707
+  published: 2026-10-15
+  level: intermediate
+  why: Builds and tests a small server with version 2 of the Python SDK, the one this chapter uses.
+  checked: 2026-12-15
+  uses: [{ chapter: ai-automation, role: primary, start: "0:56", note: "How MCP works, then a first server with tools, resources and prompts." }]
+- id: wgfSDrqYMJ4
+  title: "What are Word Embeddings?"
+  creator: "IBM Technology"
+  seconds: 518
+  published: 2024-08-20
+  level: beginner
+  why: Explains how a computer can tell that notebook and laptop are related.
+  checked: 2026-12-15
+  uses: [{ chapter: ai-automation, role: deeper, note: "Turning words into numbers that can be compared." }]

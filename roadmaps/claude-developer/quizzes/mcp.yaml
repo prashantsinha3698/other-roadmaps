@@ -1,0 +1,49 @@
+- q: "In MCP, who decides whether a tool call is allowed to go ahead?"
+  kind: concept
+  options:
+    - ["The host, which can ask the user", "Right. And your server still checks rights for itself. Both matter."]
+    - ["The model", "The model asks for the call. It doesn't grant permission."]
+    - ["The protocol", "It defines the messages, not your rules."]
+  answer: 0
+- q: "Your stdio server worked, until you added `print(\"got request\")`. What happened?"
+  kind: code
+  lang: python
+  code: |
+    @mcp.tool()
+    def add(a: int, b: int) -> int:
+        """Add two numbers."""
+        print("got request")
+        return a + b
+  options:
+    - ["Standard output carries the protocol, and the text corrupted it", "Right. Log to standard error instead."]
+    - ["Tools can't have side effects", "They can. This one interferes with the connection."]
+    - ["`print` makes the tool too slow", "It takes almost no time."]
+  answer: 0
+- q: "You have an internal REST API with 60 endpoints. What's the best start for an MCP server?"
+  kind: scenario
+  options:
+    - ["One tool for each endpoint", "Sixty similar tools fill the context and confuse the choice."]
+    - ["A few tools for tasks that people really have", "Right. Each can call several endpoints behind the scenes."]
+    - ["One tool that takes any URL", "That gives the model, and anyone who misleads it, the whole API."]
+  answer: 1
+- q: "A tool marked `read_only_hint=True` comes from a server that you don't know. Can you allow it without asking?"
+  kind: scenario
+  options:
+    - ["Yes, the SDK enforces it", "It's a hint from the author. Nothing enforces it."]
+    - ["No. It's a claim, and it's only as trustworthy as the server", "Right. Decide by how much you trust whoever runs it."]
+    - ["Yes, if the connection uses HTTPS", "That protects the transport. It says nothing about what the server does."]
+  answer: 1
+- q: "Your remote server gets a valid token. Which check is still missing?"
+  kind: scenario
+  options:
+    - ["Whether this user may access this particular record", "Right. Being signed in isn't the same as being allowed. Also check that the token was issued for your server."]
+    - ["None, OAuth covers it", "It tells you who's calling. What they may see is up to you."]
+    - ["Whether the model is recent enough", "Your server doesn't know or care which model is used."]
+  answer: 0
+- q: "You find a tutorial that starts with `from mcp.server.fastmcp import FastMCP` and an SSE transport. What should you think?"
+  kind: code
+  options:
+    - ["It's written for version 1 of the SDK, so compare with the current docs", "Right. Version 2 uses `MCPServer`, and the separate SSE transport is deprecated."]
+    - ["It uses the faster server", "The name doesn't mean that. The class was renamed in version 2."]
+    - ["It's wrong and was never valid", "It was right at the time. This field moves fast."]
+  answer: 0

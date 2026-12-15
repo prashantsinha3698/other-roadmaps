@@ -1,0 +1,173 @@
+- q: "What's the difference between a list and a tuple, and when does it matter?"
+  group: beginner
+  chapter: data-structures
+  answer: "Both keep items in order. A list can change, and a tuple can't. It matters when you need a dictionary key or a set member, because those must be unchangeable, and when you return a small fixed group of values that nobody should edit."
+  why: "Many people stop at “tuples are immutable”. Saying what that lets you do shows that you've used it."
+  follow: "Can a tuple contain a list? Can you then use it as a dictionary key? (Yes, and no.)"
+- q: "What does `if __name__ == \"__main__\":` do?"
+  group: beginner
+  chapter: getting-started
+  answer: "It runs the block only when the file is started directly. When another file imports it, `__name__` is the module's name, so the block is skipped. That lets one file be both a script and something you can import and test."
+  why: "It links the syntax to the reason for it, which is being able to reuse and test the code."
+  follow: "What would happen if the code that deletes old files wasn't inside that block?"
+- q: "Why do Python projects use virtual environments?"
+  group: beginner
+  chapter: getting-started
+  answer: "So that each project has its own packages. Without one, everything shares one set of installed versions: upgrading a library for project A can break project B, and installing into the system Python can break tools that belong to the operating system."
+  why: "It names two separate problems, and shows that you know about the system Python."
+  follow: "How does a colleague get exactly the versions you have?"
+- q: "Why is a bare `except:` a bad idea?"
+  group: beginner
+  chapter: fundamentals
+  answer: "It catches everything, including your own typos, running out of memory and Ctrl+C. The program carries on in an unknown state and the real cause is hidden. Catch the exception you expect, around the smallest piece of code that can raise it."
+  why: "It explains the harm, then gives the replacement."
+  follow: "When is catching `Exception` reasonable? (At the top of a job or request, if you log it fully.)"
+- q: "What's the difference between `is` and `==`?"
+  group: beginner
+  chapter: fundamentals
+  answer: "`==` asks whether two values are equal. `is` asks whether they're the very same object. Use `is` for `None`, as in `if x is None`, and `==` for nearly everything else."
+  why: "It gives the rule and the one everyday use of `is`."
+  code: |
+    a, b = [1, 2], [1, 2]
+    print(a == b, a is b)   # True False
+  follow: "Why does `a is b` sometimes give `True` for small numbers? (Python reuses them. Don't rely on it.)"
+- q: "How does a dictionary find a key so quickly?"
+  group: intermediate
+  chapter: data-structures
+  answer: "It hashes the key to a number, and the number says which slot to check. That takes about the same time for ten entries or ten million. If two keys land on the same slot, it compares them with `==` and looks further. That's why keys must be hashable, and their hash must never change."
+  why: "It covers the normal case, collisions, and why the rule about keys exists."
+  follow: "What goes wrong if you define `__eq__` on a class without `__hash__`?"
+- q: "A colleague's function has `def add(item, items=[])`. What would you say in the review?"
+  group: intermediate
+  chapter: functions-modules-oop
+  answer: "The default list is created once, when the function is defined, so every call that leaves out `items` shares it. Items from one call appear in the next. Use `items=None`, and create a new list inside the function."
+  why: "It names the moment the default is created, which is the actual cause."
+  code: |
+    def add(item, items=None):
+        items = [] if items is None else items
+        items.append(item)
+        return items
+  follow: "Why not write `items = items or []`? (An empty list passed in on purpose would be replaced.)"
+- q: "When would you use a dataclass, a Pydantic model, or a plain dictionary?"
+  group: intermediate
+  chapter: fastapi
+  answer: "A Pydantic model where data comes from outside, because it checks and converts it. A dataclass for data inside the program, where you already trust the values and want names and type hints. A dictionary when the keys really aren't known in advance, such as counts per word."
+  why: "It decides by where the data comes from, instead of by taste."
+  follow: "What does validation cost, and where would you notice it?"
+- q: "What's a generator, and what problem does it solve?"
+  group: intermediate
+  chapter: ai-automation
+  answer: "A function with `yield` in it. It produces one value at a time and pauses in between, so you can work through data that's larger than memory, or stop early without having computed the rest. You can only go through it once."
+  why: "It includes the limit that catches people out, which is single use."
+  code: |
+    def big_rows(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if len(line) > 1000:
+                    yield line
+  follow: "When does the file get closed if the caller stops halfway?"
+- q: "How do you decide what to mock in a test?"
+  group: intermediate
+  chapter: testing-quality
+  answer: "I replace what's slow, costs money or isn't under my control: the network, the clock, a payment provider. I keep my own code real, because faking it would test the fake. Where I can, I pass the dependency in as an argument instead of patching it."
+  why: "It gives a rule and names the risk of going too far."
+  follow: "Your fake and the real API have drifted apart. How would you notice?"
+- q: "Explain `async` and `await` to someone who knows ordinary Python."
+  group: advanced
+  chapter: databases-async
+  answer: "One thread runs an event loop. When a coroutine reaches an `await` on something slow, such as a network reply, it hands control back, and the loop runs something else until the reply is there. So it helps when a program mostly waits. It doesn't make calculation faster, and a blocking call without `await` stops everything."
+  why: "It says when it helps and when it does harm, not only what the words mean."
+  follow: "Your async endpoint has to resize an image. What would you do?"
+- q: "What's the GIL, and does it still matter?"
+  group: advanced
+  chapter: databases-async
+  answer: "The global interpreter lock lets only one thread run Python code at a time in the standard build. Threads still help with waiting, because the lock is released during I/O, but not with pure Python calculation. For that you use several processes, or libraries that do the work in C. Since Python 3.13 there's also a separate free-threaded build without the lock. Not every library supports it yet, so check before relying on it."
+  why: "It separates waiting from calculating, and it doesn't oversell the newer builds."
+  follow: "How would you find out whether your program is held back by waiting or by calculating?"
+- q: "How would you add a required column to a table with millions of rows while the app is running?"
+  group: advanced
+  chapter: databases-async
+  answer: "In steps. Add it as optional, which is quick. Deploy code that writes it for new rows. Fill in the old rows in small batches. Then make it required, and deploy the code that depends on it. Each step works with both the old and the new version of the app."
+  why: "It shows that you've thought about old and new code running at the same time."
+  follow: "Which step would you find hardest to undo?"
+- q: "A FastAPI service gets slow under load, but CPU use is low. Where do you look?"
+  group: advanced
+  chapter: databases-async
+  answer: "Low CPU means it's waiting. I'd check for a blocking call inside an `async def` route, then for an exhausted database connection pool, then slow queries, then a slow outside API. Timing one request from start to finish usually shows which."
+  why: "It reasons from the symptom to a short list, in a sensible order."
+  follow: "How would you prove that it's the connection pool?"
+- q: "An import job failed at row 40,000 of 100,000. Support wants it run again now. What do you do?"
+  group: scenario
+  chapter: files-apis-automation
+  answer: "First find out whether running it again is safe. If each row is recorded when it's done, or is written with a unique key, I run it again and it skips the first part. If not, I compare the target with the file to see what got in, and load only the rest. Afterwards I'd make the job repeatable, and look at row 40,000 to see why it failed."
+  why: "It checks for duplicates before acting, and fixes the cause as well as the symptom."
+  follow: "How would you design it so that one bad row doesn't stop the job?"
+- q: "Users report seeing each other's data for a few minutes after a deploy. What do you do?"
+  group: scenario
+  chapter: fastapi
+  answer: "Treat it as a security incident. Roll back at once, and tell whoever handles data protection. Then look for state shared between requests: a global variable, a cache key without the user id, or a session reused between requests. Finally, add a test with two users that would have caught it."
+  why: "The order matters: stop it, report it, find it, prevent it."
+  follow: "How would you find out whose data was seen?"
+- q: "You inherit a 1,500-line script with no tests, and need to change one rule in it. How do you start?"
+  group: scenario
+  chapter: testing-quality
+  answer: "Save the output for a few real inputs, and write a test that compares against them. That captures what it does today, right or wrong. Then pull the rule out into its own function, test that properly, and change it. I'd leave the rest alone for now."
+  why: "It makes the change safe without pretending there's time for a rewrite."
+  follow: "One of the saved outputs turns out to be wrong. What do you do?"
+- q: "Write a function that returns the first character in a string that isn't repeated."
+  group: coding
+  chapter: data-structures
+  answer: "Count all the characters, then go through the string again and return the first with a count of one. That's two passes, so O(n)."
+  why: "The second pass goes over the string and not the counts, which keeps the original order."
+  code: |
+    from collections import Counter
+
+    def first_unique(text: str) -> str | None:
+        counts = Counter(text)
+        return next((c for c in text if counts[c] == 1), None)
+
+    print(first_unique("swiss"), first_unique("aabb"))   # w None
+  follow: "What if the text arrives as a stream, and you can't go over it twice?"
+- q: "Merge overlapping meeting times, such as `[(9, 10), (9.5, 11), (13, 14)]`."
+  group: coding
+  chapter: data-structures
+  answer: "Sort by start time. Then go through them: if a meeting starts before the last one ends, extend the last one, otherwise add a new one. Sorting makes it O(n log n)."
+  why: "Sorting first means that you only ever compare with the previous meeting."
+  code: |
+    def merge(meetings):
+        merged = []
+        for start, end in sorted(meetings):
+            if merged and start <= merged[-1][1]:
+                merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+            else:
+                merged.append((start, end))
+        return merged
+
+    print(merge([(9, 10), (9.5, 11), (13, 14)]))   # [(9, 11), (13, 14)]
+  follow: "Why is `max` needed there? Give an input that breaks without it."
+- q: "Write a decorator that retries a function up to three times when it raises a given exception."
+  group: coding
+  chapter: functions-modules-oop
+  answer: "A decorator with options is a function that returns a decorator. The inner function tries, waits, and raises the last error if every attempt fails."
+  why: "It catches only the named exceptions, waits between attempts, and lets the final error through."
+  code: |
+    import functools
+    import time
+
+    def retry(*errors: type[Exception], attempts: int = 3, wait: float = 0.5):
+        def decorate(func):
+            @functools.wraps(func)
+            def wrapper(*args, **kwargs):
+                for attempt in range(1, attempts + 1):
+                    try:
+                        return func(*args, **kwargs)
+                    except errors:
+                        if attempt == attempts:
+                            raise
+                        time.sleep(wait * 2 ** (attempt - 1))
+            return wrapper
+        return decorate
+
+    @retry(TimeoutError, attempts=3)
+    def fetch(): ...
+  follow: "Which functions would be dangerous to put this on?"

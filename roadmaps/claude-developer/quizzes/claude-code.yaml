@@ -1,0 +1,42 @@
+- q: "You install a current version of Claude Code and start it in a terminal. Does it ask before editing a file?"
+  kind: concept
+  options:
+    - ["Yes, it always asks by default", "That was true for earlier versions, and many articles still say so."]
+    - ["Not necessarily. New terminal sessions start in auto mode", "Right. A separate model checks actions instead of you. Start with `--permission-mode default` if you want to be asked."]
+    - ["No, and it can't be made to ask", "You can switch at any time with Shift+Tab, or set the mode when you start it."]
+  answer: 1
+- q: "It reports “all tests pass”, but the feature is broken. What would have helped most?"
+  kind: scenario
+  options:
+    - ["Asking it to double-check", "It would look at the same incomplete evidence again."]
+    - ["A test for that behaviour, and seeing the real output", "Right. A check that covers the feature lets it find the problem itself."]
+    - ["A larger model", "It may help a little. It still needs something to check against."]
+  answer: 1
+- q: "`.env` must never be read in this project. Where does that rule go?"
+  kind: scenario
+  options:
+    - ["In the prompt", "It's usually followed. “Usually” isn't “never”."]
+    - ["In a deny rule in the settings", "Right. The program enforces it. Also keep production secrets off the machine."]
+    - ["In a comment at the top of `.env`", "It would have to read the file to see the comment."]
+  answer: 1
+- q: "You've corrected the same mistake twice, and it's back again. What's the best next step?"
+  kind: scenario
+  options:
+    - ["Correct it a third time, in capitals", "The conversation already holds two failed attempts, and you'd be adding to them."]
+    - ["Clear the conversation, and write one prompt that includes what you've learned", "Right. A fresh start with better instructions usually beats a third correction."]
+    - ["Switch to bypass mode", "That changes what it's allowed to do, not what it understands."]
+  answer: 1
+- q: "`/rewind` brought your files back, but a database change made by a script is still there. Why?"
+  kind: concept
+  options:
+    - ["Rewind covers edits made with its file tools, not what shell commands did", "Right. Use Git and a disposable database for anything that commands can change."]
+    - ["Rewind works only once per session", "You can use it many times."]
+    - ["The script ran in plan mode", "Plan mode wouldn't have run a script that changes data."]
+  answer: 0
+- q: "You want to change the storage layer, which has no tests. What should the first request be?"
+  kind: scenario
+  options:
+    - ["“Refactor the storage layer”", "Nothing would tell you, or the agent, whether the behaviour stayed the same."]
+    - ["“Write tests that capture what it does today, and don't change the code”", "Right. Then refactor in small steps that keep them passing."]
+    - ["“Rewrite it from scratch with tests”", "You'd lose behaviour that nobody wrote down."]
+  answer: 1

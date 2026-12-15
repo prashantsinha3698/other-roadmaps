@@ -1,0 +1,45 @@
+- q: "A system sorts an email, searches for an answer and drafts a reply. The order is always the same, and each step calls a model. What is it?"
+  kind: concept
+  options:
+    - ["An agent, because it uses AI several times", "The number of calls doesn't decide it. Who chooses the steps does."]
+    - ["A workflow", "Right. Your code sets the order. That makes it easier to test and cheaper to run."]
+    - ["A chatbot", "A chatbot is a conversation. This runs by itself."]
+  answer: 1
+- q: "Who runs the tool when an agent “calls” one?"
+  kind: concept
+  options:
+    - ["The model", "The model only produces a request, as text."]
+    - ["Your program", "Right. That's why you can check, refuse or change the request."]
+    - ["The tool runs by itself", "Something has to call it, and that's your code."]
+  answer: 1
+- q: "Each step of an agent succeeds 90% of the time, and errors go unnoticed. How often are five steps in a row all right?"
+  kind: output
+  lang: python
+  code: |
+    print(f"{0.9 ** 5:.0%}")
+  options:
+    - ["90%", "That's one step. The chances multiply."]
+    - ["59%", "Right. So check in between, and keep the path short."]
+    - ["50%", "That would be subtracting 10% for each step. They multiply instead."]
+  answer: 1
+- q: "A company wants an agent to calculate sales tax. The rules are complete, and fit in a table. What do you suggest?"
+  kind: scenario
+  options:
+    - ["An agent with a calculator tool", "It adds cost and errors to something that code does perfectly."]
+    - ["Ordinary code", "Right. It's exact, fast, free to run and easy to audit."]
+    - ["A larger model", "It would still be a guess, where an exact answer exists."]
+  answer: 1
+- q: "In the chapter's example, why couldn't the second tool call be written in advance?"
+  kind: code
+  options:
+    - ["The parcel number was in the result of the first call", "Right. The next step depended on what had just been found."]
+    - ["Tools can't be called twice", "They can be called as often as needed."]
+    - ["The model chose it at random", "It followed from the history."]
+  answer: 0
+- q: "An agent reports: “I've cancelled the subscription.” How do you know that it's true?"
+  kind: scenario
+  options:
+    - ["Agents report what they did", "They produce likely text. A failed call can still be followed by a cheerful message."]
+    - ["Check the subscription in the system", "Right. The state of the system is the truth."]
+    - ["Ask the agent whether it's sure", "You'd get more text from the same source."]
+  answer: 1

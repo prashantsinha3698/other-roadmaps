@@ -1,0 +1,175 @@
+- q: "Why can a language model state something false with complete confidence?"
+  group: beginner
+  chapter: llms-and-claude
+  answer: "It predicts likely text. It has no built-in check on whether a sentence is true, and the tone comes from the same process as the content. So confidence in the wording tells you nothing. Give it sources, ask for quotes, and check what matters."
+  why: "It explains the cause, and then says what to do about it."
+  follow: "How would you find out how often it happens in your own application?"
+- q: "The API doesn't remember anything between requests. How does a chatbot remember the conversation?"
+  group: beginner
+  chapter: first-api-call
+  answer: "Your program sends the whole conversation each time. That's why long chats cost more per message, and why you have to shorten, summarise or cache at some point."
+  why: "It shows that you know where the state lives, and that it has a price."
+  follow: "What do you do when the conversation gets too long?"
+- q: "What's `stop_reason`, and why should you look at it?"
+  group: beginner
+  chapter: first-api-call
+  answer: "It says why the model stopped: finished, out of tokens, wants a tool, or declined. Without checking, you might show half an answer as if it were complete, or miss a tool request."
+  why: "It gives real consequences instead of a definition."
+  follow: "What would your code do for `max_tokens` in a long report?"
+- q: "You get a vague answer. What do you change in the prompt first?"
+  group: beginner
+  chapter: prompt-context-engineering
+  answer: "I'd check whether I said who it's for, what it's based on, what the result should look like and what counts as good. Most vague answers come from a vague request. Then I'd add one or two examples, and test with several inputs instead of one."
+  why: "It starts with the request rather than with tricks, and it mentions testing."
+  follow: "When do examples make things worse?"
+- q: "How do you keep control when an agent writes code for you?"
+  group: beginner
+  chapter: claude-code
+  answer: "Start from a clean Git state, agree on a plan, give it a test to run, and read the whole diff. Choose its permissions on purpose, and leave merging to a person."
+  why: "It lists habits that can be checked, and not just “I review it”."
+  follow: "What do you look for in a diff that an agent wrote?"
+- q: "Describe what happens in a tool call, step by step."
+  group: intermediate
+  chapter: advanced-api
+  answer: "You send the tools' descriptions with the request. The model answers with a tool_use block that has a name, arguments and an id. Your code checks the arguments, runs the function, and sends back a tool_result with the same id. Then the model continues. It never runs anything itself."
+  why: "The last sentence is the point that many people get wrong."
+  follow: "What do you send back if the tool fails?"
+- q: "How does prompt caching work, and how would you arrange a prompt for it?"
+  group: intermediate
+  chapter: advanced-api
+  answer: "The beginning of the prompt is stored, and later requests that begin in exactly the same way read it at a much lower price. So put what never changes first, such as tools, instructions and documents, and put the question last. Check cached tokens in the usage data, because a small change at the start makes it useless without any error."
+  why: "It connects the mechanism to the layout of the prompt, and to a way to check it."
+  follow: "When does caching cost more than it saves?"
+- q: "When would you use a hook instead of a line in CLAUDE.md?"
+  group: intermediate
+  chapter: claude-md-skills-hooks
+  answer: "When it has to happen every time. CLAUDE.md is guidance that the model reads and usually follows. A hook is run by the program. Formatting preferences can be guidance. “Never edit generated files” should be a hook."
+  why: "Guidance or guarantee is the distinction that matters."
+  follow: "What should a hook do if it can't read its input?"
+- q: "Why use MCP when you could just write a function as a tool?"
+  group: intermediate
+  chapter: mcp
+  answer: "For one application, a function is simpler. MCP is worth it when several applications need the same access, or when somebody else builds the application. You write and test it once, and it can be given its own access control."
+  why: "It names the case where MCP isn't needed, which shows judgement."
+  follow: "What has to change when a local server becomes a remote one?"
+- q: "Your RAG application gives a wrong answer. How do you find the reason?"
+  group: intermediate
+  chapter: rag
+  answer: "First look at which passages were sent. If the right one is missing, the problem is in splitting, search or ranking, and the prompt doesn't matter. If it's there, look at how the model used it: too many passages, contradictions, or an unclear instruction."
+  why: "It separates the two halves before changing anything."
+  follow: "How would you measure the first half without a model?"
+- q: "What's the difference between the API's tool runner and the Claude Agent SDK?"
+  group: intermediate
+  chapter: agent-sdk
+  answer: "The tool runner is a small helper in the API library. It loops over tools that you've written. The Agent SDK is Claude Code's whole engine as a library, with file and shell tools, permissions, sessions and subagents. For three functions of my own, I'd use the first. For an agent that works in a repository, the second."
+  why: "It ends with a choice for a given situation."
+  follow: "What limits would you set before letting either run unattended?"
+- q: "How do you defend an agent against prompt injection?"
+  group: advanced
+  chapter: evaluation-security
+  answer: "I assume that it'll work sometimes, and limit the damage. The agent shouldn't have private data, text from outsiders and a way to send data out, all at once. Rights are checked in the tools against the signed-in user. Actions with consequences need a person's approval of the exact details. Better prompts and filters come on top, but I don't rely on them."
+  why: "It admits that no filter solves the problem, and moves the defence into code."
+  follow: "An assistant reads email and can create calendar entries. What could go wrong?"
+- q: "How do you know that a new prompt is better than the old one?"
+  group: advanced
+  chapter: evaluation-security
+  answer: "Run both on the same set of cases, several times each, so that I know how much the score varies by chance. Then read the cases that changed, and not only the total. A better average can hide that one important group got worse."
+  why: "It mentions the variation, which many answers leave out."
+  follow: "When would you trust a model as the judge?"
+- q: "Your feature costs three times as much as planned. What do you do, in which order?"
+  group: advanced
+  chapter: deployment
+  answer: "Measure first: which feature, which part of the prompt, input or output. Then take the savings that don't affect quality: caching, shorter history, fewer passages, batches for work that can wait. Then try a smaller model or lower effort for simple steps, and check with the evaluation. And set limits for each user, in case it's misuse."
+  why: "It measures before it acts, and starts with what's free."
+  follow: "How would you notice this on the first day, and not at the end of the month?"
+- q: "When do several agents do worse than one?"
+  group: advanced
+  chapter: subagents
+  answer: "When the steps depend on each other, when they change the same files, or when the hand-over costs more than the work. Each agent starts without the background, and only a summary comes back, so details get lost. I'd use several for independent research or an independent review."
+  why: "It explains the mechanism behind the failure, which is lost context."
+  follow: "How would you show that the second agent is worth its cost?"
+- q: "An assistant told a customer that they'd get a refund that your policy doesn't allow. What do you do today, and what this month?"
+  group: scenario
+  chapter: evaluation-security
+  answer: "Today: find out from the log what it saw and said, help the customer, and check whether others are affected. If it can happen again, switch off that topic or send it to a person. This month: add the case to the evaluation, give the model the policy text with a requirement to name the rule, and make sure that promises about money come only from a tool that applies the rules."
+  why: "It separates the immediate problem from the cause, and ends in code and tests."
+  follow: "Who should be told about it?"
+- q: "Your team wants to use Claude Code, but a colleague worries about quality. How do you introduce it?"
+  group: scenario
+  chapter: claude-code
+  answer: "Start small: two or three people, one repository with good tests, and clear rules such as a person reviews every change. Write a short CLAUDE.md together. After a month, look at the facts: review time, bugs that got through, and what people stopped using it for. The worry is reasonable, so let the colleague help to set the rules."
+  why: "It takes the objection seriously, and says how the question will be settled."
+  follow: "What would make you stop the trial?"
+- q: "Anthropic announces that your model will be retired in three months. What's your plan?"
+  group: scenario
+  chapter: deployment
+  answer: "Run the evaluation with the replacement this week, to see how big the job is. Fix or simplify prompts that get worse. Then send a small share of real traffic to it, compare quality, speed and cost, and switch well before the date, with the old one as a way back for as long as it exists."
+  why: "It starts with a measurement, and doesn't wait for the deadline."
+  follow: "What if the new model is better, but twice as slow?"
+- q: "Write the core of a tool loop. What are the three things that beginners forget?"
+  group: coding
+  chapter: advanced-api
+  code: |-
+    def run(client, messages, tools, functions, max_rounds=8):
+        for _ in range(max_rounds):
+            reply = client.messages.create(
+                model="claude-opus-5-5", max_tokens=4000, tools=tools, messages=messages
+            )
+            messages.append({"role": "assistant", "content": reply.content})
+            if reply.stop_reason != "tool_use":
+                return reply
+            results = []
+            for block in reply.content:
+                if block.type != "tool_use":
+                    continue
+                try:
+                    text, failed = str(functions[block.name](**block.input)), False
+                except Exception as error:
+                    text, failed = f"Tool failed: {type(error).__name__}", True
+                results.append(
+                    {"type": "tool_result", "tool_use_id": block.id, "content": text, "is_error": failed}
+                )
+            messages.append({"role": "user", "content": results})
+        raise RuntimeError("Too many rounds")
+  lang: python
+  answer: "A limit on the number of rounds, sending back the assistant's whole message and not only its text, and answering every tool call in one message, including those that failed."
+  why: "The code is short, but each of the three mistakes leads to a real failure: an endless loop, an API error, or a model that waits for an answer."
+  follow: "Two tools were requested, and both are slow. How would you run them at the same time?"
+- q: "Write a function that combines two search rankings without using their scores."
+  group: coding
+  chapter: rag
+  code: |-
+    def fuse(*rankings, k=60):
+        scores = {}
+        for ranking in rankings:
+            for position, item in enumerate(ranking, start=1):
+                scores[item] = scores.get(item, 0) + 1 / (k + position)
+        return sorted(scores, key=scores.get, reverse=True)
+
+
+    print(fuse(["a", "b", "c"], ["b", "d"]))   # ['b', 'a', 'd', 'c']
+  lang: python
+  answer: "Reciprocal rank fusion. Each item gets 1 / (k + position) from every list in which it appears. Items that both methods find rise to the top."
+  why: "It explains why positions are used: word scores and vector similarities have different scales, and can't simply be added."
+  follow: "A weak match is first in one list. What happens, and what could you do about it?"
+- q: "This tool is available to a chatbot for customers. What's wrong, and how do you fix it?"
+  group: coding
+  chapter: evaluation-security
+  code: |-
+    # before
+    def cancel_order(customer_id: str, order_id: str) -> str:
+        db.execute("UPDATE orders SET status = 'cancelled' WHERE id = ?", order_id)
+        return "cancelled"
+
+    # after: `session` comes from the server, and the model only gives order_id
+    def cancel_order(session: Session, order_id: str) -> str:
+        changed = db.execute(
+            "UPDATE orders SET status = 'cancelled' "
+            "WHERE id = ? AND customer_id = ? AND status = 'open'",
+            order_id, session.customer_id,
+        )
+        return "cancelled" if changed else "No open order with that id."
+  lang: python
+  answer: "The model supplies the customer's id, the function ignores it anyway, and orders that have already shipped can be cancelled. Take the customer from the session, put the ownership and the status into the query, and give the same answer for “doesn't exist” and “isn't yours”."
+  why: "It finds the design problem, which is who supplies the identity, and not only the missing condition."
+  follow: "Should the customer confirm before it's cancelled? Where does that belong?"

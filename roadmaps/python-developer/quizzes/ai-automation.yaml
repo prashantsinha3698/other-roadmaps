@@ -1,0 +1,42 @@
+- q: "A model returns a valid `Ticket` object with `category=\"billing\"`. What do you know for certain?"
+  kind: concept
+  options:
+    - ["The message is about billing", "The model thinks so. It can be wrong, and it won't tell you."]
+    - ["The answer has the shape you asked for", "Right. Structured output guarantees the fields and types. Whether the category is correct is something you have to measure."]
+    - ["The model is confident", "There's nothing about confidence in the object, and a confident tone isn't evidence either."]
+  answer: 1
+- q: "In the search example, why did \"When can I get a new notebook?\" rank the leave policy above the laptop policy?"
+  kind: concept
+  options:
+    - ["The passage was too long", "It's two short sentences."]
+    - ["It compares words, and \"notebook\" never appears there", "Right. Embeddings compare meaning, so they can connect notebook with laptop."]
+    - ["`k=2` was too small", "Both passages came back. The wrong one was simply ranked first."]
+  answer: 1
+- q: "You need the total of one column in a 20 GB CSV, on a laptop with 16 GB of memory. What's the simplest approach that works?"
+  kind: scenario
+  options:
+    - ["Read the file with `f.read()` and split it", "That loads all 20 GB at once and will fail."]
+    - ["Go through the rows one at a time and keep a running total", "Right. Memory use stays flat, whatever the size of the file."]
+    - ["Rent a server with more memory", "It'd work, and you'd be paying for something a loop can do."]
+  answer: 1
+- q: "Why should an MCP tool reply \"Unknown item 'pens'. Known items: notebook, pen\" rather than just \"Error\"?"
+  kind: scenario
+  options:
+    - ["The model can read it and try again with a valid name", "Right. Write error messages for whoever has to recover from them, and here that's the model."]
+    - ["MCP requires a message of at least 20 characters", "There's no such rule."]
+    - ["It hides the real error from the user", "It does the opposite. It says exactly what went wrong."]
+  answer: 0
+- q: "A backtest buys at each day's opening price if that day's closing price is higher. It shows huge profits. What's wrong?"
+  kind: scenario
+  options:
+    - ["Nothing. That's a good strategy", "At the open, nobody knows the close."]
+    - ["It uses information that wasn't available at the time", "Right. That's look-ahead bias, and it makes almost any rule look good."]
+    - ["It should use more years of data", "More data would just repeat the same mistake for longer."]
+  answer: 1
+- q: "A job that runs every 5 minutes sometimes takes 7. What's the main risk?"
+  kind: scenario
+  options:
+    - ["Two copies run at once and handle the same records", "Right. Take a lock, or skip a run when the previous one is still going."]
+    - ["The scheduler stops after a late run", "Most schedulers simply start the next one on time. That's the problem."]
+    - ["The job will speed up to fit", "Nothing makes it faster."]
+  answer: 0

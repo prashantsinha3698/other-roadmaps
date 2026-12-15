@@ -1,0 +1,216 @@
+intro: "Anthropic runs five proctored exams. They're separate credentials for different jobs, and not a ladder that you have to climb. This page is independent study help. It isn't made or approved by Anthropic, its questions aren't from any exam, and finishing it doesn't give you a certificate."
+eligibility:
+  - "At the time of checking, only people who work for an organisation in the Claude Partner Network can register. If you don't, you can't book an exam yet."
+  - "You sign up with a company email address on your organisation's partner domain. Personal addresses don't work."
+  - "You have to be at least 18, and show a government-issued ID."
+  - "Exams are taken through Pearson VUE, online or at a test centre."
+  - "The free Claude Academy courses are open to everyone. Their completion certificates aren't these certifications."
+sources:
+  - { title: Partner certifications, url: "https://anthropic-partners.skilljar.com/page/partner-certifications" }
+  - { title: Who can register, url: "https://anthropic-partners.skilljar.com/page/certification-eligibility" }
+  - { title: Pearson VUE page for Anthropic, url: "https://www.pearsonvue.com/us/en/anthropic.html" }
+  - { title: Claude Partner Network, url: "https://claude.com/partners" }
+checked: 2026-12-15
+exams:
+  - id: associate-foundations
+    name: Claude Certified Associate – Foundations
+    code: CCAO-F
+    role: People who use Claude at work
+    status: "Available to partner organisations"
+    price: "99 USD"
+    format: "70 questions, of which 60 count, in 120 minutes. Pass mark 720 on a scale of 100 to 1,000. Valid for 12 months"
+    guide: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    register: "https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification"
+    who: "Analysts, project managers, consultants and team leads who use the Claude apps, Projects and connectors every day. It isn't a programming exam, so most of this roadmap goes further than it needs."
+    prerequisites: "None. Anthropic recommends regular use of Claude at work."
+    objectives:
+      - "Turn a business goal into a clear request, and find out why a prompt disappoints"
+      - "Judge an answer before you use it, and know when an expert has to look at it"
+      - "Choose a suitable feature and model, and set up Projects that others can use"
+      - "Handle confidential and personal data in line with policy"
+    domains:
+      - { name: Task Definition and Prompting, weight: 15, chapters: [prompt-context-engineering], note: "Building, splitting and repairing prompts." }
+      - { name: Output Evaluation and Quality Control, weight: 20, chapters: [llms-and-claude, evaluation-security], note: "Spotting invented facts, and deciding how closely to check." }
+      - { name: "Capability, Model, and Context Selection", weight: 15, chapters: [llms-and-claude], note: "Choosing a model, an effort level and what to include." }
+      - { name: Workflow Design and Integration, weight: 18, chapters: [prompt-context-engineering], note: "Repeatable workflows. Practise this in the Claude apps, because the roadmap covers it from a developer's view." }
+      - { name: Configuration and Knowledge Management, weight: 15, chapters: [claude-md-skills-hooks], note: "Projects, connectors and lasting instructions. The chapter covers the same ideas in Claude Code." }
+      - { name: "Responsible Use, Data Protection, and Governance", weight: 17, chapters: [evaluation-security], note: "What not to share, and who's responsible. Also read Anthropic's usage policy." }
+    videos: [LPZh9BOjkQs, G2B0YWuJUgI]
+    practice:
+      - "Take three tasks from your week. Write a request for each, with the audience, limits and format. Improve each one once, and note what changed."
+      - "Ask for a summary of a document you know well. Mark each sentence as right, wrong or not in the source."
+      - "Set up a Project with instructions and two documents. Let a colleague use it without any explanation."
+      - "Write down which of your files you may share with an AI tool, and where that rule comes from."
+    checks:
+      - { q: "A summary contains a figure that isn't in your document. What do you do?", a: "Don't use it. Ask for the place in the source, check it yourself, and look at the other figures too. If sources matter, ask for quotes from the start." }
+      - { q: "You've adjusted a prompt four times, and it's still not right. Continue or start again?", a: "Start again, with one clear request that includes what you've learned. The long conversation still contains all the earlier attempts." }
+      - { q: "A colleague pastes a customer's health data into a chat to have it tidied up. What's the issue?", a: "Whether your organisation's policy and the law allow it. Stop first, then find out which tools and data are approved." }
+      - { q: "Who's responsible for a mistake in a report that Claude drafted?", a: "The person who uses it. Checking the result is part of the work." }
+    revision:
+      - "I can name the parts of a good request without looking them up"
+      - "I can say when a stronger model is worth it, and when it isn't"
+      - "I know how to check a claim, and when to ask an expert"
+      - "I know my organisation's rules on data"
+      - "I've read the official exam guide from start to finish"
+  - id: developer-foundations
+    name: Claude Certified Developer – Foundations
+    code: CCDV-F
+    role: Developers who build with Claude
+    status: "Available to partner organisations"
+    price: "125 USD"
+    format: "70 questions, of which 60 count, in 120 minutes. Pass mark 720 on a scale of 100 to 1,000. Valid for 12 months"
+    guide: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    register: "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification"
+    who: "Software engineers who integrate Claude into applications. The guide describes someone with one to five years of experience, and at least six months of work with Claude. It's the closest match to this roadmap."
+    prerequisites: "None."
+    objectives:
+      - "Choose between a workflow and an agent, and build either"
+      - "Use the Messages API with tools, streaming and structured output"
+      - "Find out why something fails, and whether a change helped"
+      - "Keep keys, permissions and inputs safe"
+    domains:
+      - { name: Agents and Workflows, weight: 17, chapters: [subagents, agent-sdk], note: "Which architecture, SDK hooks, and what's wrong with a given design." }
+      - { name: Applications and Integration, weight: 20, chapters: [first-api-call, advanced-api, python-apps, deployment], note: "How the Messages API works, and how to handle failure. The largest domain." }
+      - { name: Claude Code, weight: 8, chapters: [claude-code, claude-md-skills-hooks], note: "Daily use and customisation." }
+      - { name: "Eval, Testing, and Debugging", weight: 10, chapters: [evaluation-security], note: "Designing an evaluation and diagnosing failures." }
+      - { name: Model Selection and Optimization, weight: 12, chapters: [llms-and-claude, advanced-api, deployment], note: "Models, effort, caching, batches and cost." }
+      - { name: Prompt and Context Engineering, weight: 15, chapters: [prompt-context-engineering, advanced-api, rag], note: "Long sessions, structured output, and answers with sources." }
+      - { name: Security and Safety, weight: 8, chapters: [evaluation-security], note: "Prompt injection, least privilege and keys." }
+      - { name: Tools and MCP, weight: 10, chapters: [advanced-api, mcp], note: "Tool design, servers, and choosing between tools, Skills and MCP." }
+    videos: [u57EnkQaUTY, aZLr962R6Ag, TqC1qOfiVcQ, a3SMraZWNNs]
+    practice:
+      - "Write the tool loop from memory, with parallel tool calls, errors and a maximum number of rounds."
+      - "Take a working request, and reduce its cost by half without making your evaluation worse. Write down each step."
+      - "Build the same feature once as a fixed workflow and once as an agent. Compare cost, time and failures."
+      - "Explain each stop reason, and what your code does about it."
+    checks:
+      - { q: "The model asks for two tools in one answer. What has to be in your next message?", a: "The assistant's message exactly as it was, then one user message with both results, each with the right tool_use_id. If one failed, send its result as an error." }
+      - { q: "A JSON answer is cut off halfway. What do you check first?", a: "stop_reason. If it's max_tokens, the limit was too low. A stricter schema wouldn't help." }
+      - { q: "A refund must never happen before the customer has been verified. Where do you enforce this?", a: "In code: the refund tool, or a hook, refuses until verification has been recorded. An instruction in the prompt is followed most of the time, and that isn't enough." }
+      - { q: "A cached prompt is suddenly never read from the cache. What are likely causes?", a: "Something changed near the beginning, such as a date, the order of tools or the system prompt. Or the time between requests was longer than the cache lives." }
+    revision:
+      - "I can explain every field in a Messages API response that I use"
+      - "I can say what belongs in a prompt, a tool, a Skill, a hook and an MCP server"
+      - "I've handled rate limits, timeouts and refusals in real code"
+      - "I've built a small evaluation, and changed a decision because of it"
+      - "I've read the official exam guide, and marked what I haven't practised"
+  - id: developer-professional
+    name: Claude Certified Developer – Professional
+    code: CCDV-P
+    role: Engineers who run Claude systems in production
+    status: "Available to partner organisations"
+    price: "175 USD, according to the exam guide"
+    format: "70 questions, of which 60 count, in 120 minutes. Pass mark 720 on a scale of 100 to 1,000. Valid for 12 months"
+    guide: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf"
+    register: "https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification"
+    who: "Senior, platform and reliability engineers who are responsible for deployed agents. It's about operating systems, so reading won't be enough."
+    prerequisites: "None. Anthropic recommends Developer – Foundations first."
+    objectives:
+      - "Run several agents reliably, with state that survives a crash"
+      - "Find the cause of a failure from traces, and lead the response"
+      - "Use evaluations to decide what gets released"
+      - "Control cost, speed and risk for many users"
+    domains:
+      - { name: Advanced Agent Architecture and Orchestration, weight: 17, chapters: [subagents, agent-sdk], note: "Also see the multi-agent chapter in the Agentic AI roadmap." }
+      - { name: "Production Integration, Reliability, and Knowledge Grounding", weight: 20, chapters: [deployment, mcp, rag], note: "Reliability, throughput, MCP in production and retrieval." }
+      - { name: Observability and Production Monitoring, weight: 12, chapters: [evaluation-security, deployment], note: "Traces, metrics and alerts. Build this yourself, because the roadmap only introduces it." }
+      - { name: Advanced Debugging and Incident Response, weight: 10, chapters: [deployment, evaluation-security], note: "Failures across many turns and agents. Needs real practice." }
+      - { name: Evaluation Engineering and Quality Assurance, weight: 12, chapters: [evaluation-security], note: "Evaluation systems, judges, and quality in live use." }
+      - { name: Cost and Latency Optimization at Scale, weight: 8, chapters: [advanced-api, deployment], note: "Caching strategy, model choice and response time." }
+      - { name: Runtime Guardrails and Production Security, weight: 11, chapters: [evaluation-security, mcp], note: "Guards, adversarial tests, identities and audit." }
+      - { name: Agent Fleet Operations for Software Delivery, weight: 10, chapters: [subagents, agent-sdk], note: "Many coding agents in parallel, and checking what they produce." }
+    videos: [IPu3HwtQb18, FDVdLrloFOw, _iTbNy5aOR0]
+    practice:
+      - "Add traces to one of your applications. Find a slow or failed run, and explain it from the trace alone."
+      - "Stop a long-running agent in the middle. Show that it continues without doing anything twice."
+      - "Write a report on an incident you caused on purpose: what happened, how you noticed, and what prevents it next time."
+      - "Run an attack exercise against your own agent, and fix the most serious finding in code."
+    checks:
+      - { q: "Quality drops slowly over three weeks, with no release. What do you look at?", a: "What changed from outside: the kinds of questions, the documents in your index, the results of tools. Compare traces from then and now, and run the fixed evaluation to rule out your own code." }
+      - { q: "An agent was restarted after a crash and sent the same email twice. What was missing?", a: "An id for each action, stored before it's carried out and checked after the restart. Saving progress alone isn't enough if the action and the note about it can come apart." }
+      - { q: "Why might a release gate on the average score let a serious problem through?", a: "An average hides small groups. One important kind of request can fail completely while the rest improves. Set limits for each group, and no tolerance at all for safety cases." }
+    revision:
+      - "I've operated something that other people depend on"
+      - "I can follow a request through several agents in a trace"
+      - "I can justify each alert I have, and what someone does when it fires"
+      - "I've tested what happens when a run is interrupted at the worst moment"
+      - "I've read the official exam guide, and worked through its sample questions"
+  - id: architect-foundations
+    name: Claude Certified Architect – Foundations
+    code: CCAR-F
+    role: Architects who design with Claude
+    status: "Available to partner organisations"
+    price: "125 USD"
+    format: "60 questions built around 4 scenarios, in 120 minutes. Pass mark 720 on a scale of 100 to 1,000. Valid for 12 months"
+    guide: "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    register: "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification"
+    who: "Solution architects who still build. Despite the word “Foundations”, the guide expects hands-on work with the Agent SDK, Claude Code and MCP."
+    prerequisites: "None are required. Its guide describes someone with practical experience of production applications."
+    objectives:
+      - "Design agents and the division of work between them"
+      - "Design tools and MCP interfaces that a model uses correctly"
+      - "Set up Claude Code for a team, and in CI"
+      - "Get reliable structured output, and manage long contexts"
+    domains:
+      - { name: Agentic Architecture and Orchestration, weight: 27, chapters: [subagents, agent-sdk], note: "The largest part. Loops, coordinators, hand-overs, hooks and sessions." }
+      - { name: Tool Design and MCP Integration, weight: 18, chapters: [advanced-api, mcp], note: "Descriptions, errors, and how many tools to give." }
+      - { name: Claude Code Configuration and Workflows, weight: 20, chapters: [claude-code, claude-md-skills-hooks], note: "CLAUDE.md levels, rules, Skills, plan mode and CI." }
+      - { name: Prompt Engineering and Structured Output, weight: 20, chapters: [prompt-context-engineering, advanced-api], note: "Clear criteria, examples, schemas, retries and batches." }
+      - { name: Context Management and Reliability, weight: 15, chapters: [prompt-context-engineering, evaluation-security, rag], note: "Long conversations, handing over to people, and sources." }
+    videos: [IPu3HwtQb18, TqC1qOfiVcQ, fOxC44g8vig, aZLr962R6Ag]
+    practice:
+      - "Design a support system on one page: agents, tools, rules in code, and when a person takes over. Then build the riskiest part."
+      - "Take a server with 15 similar tools, and reduce it to five. Measure how often the right one is chosen before and after."
+      - "Set up Claude Code for a repository with two very different folders, using rules that load only where they're needed."
+      - "Extract data from 30 documents with a schema, and handle missing fields without inventing values."
+    checks:
+      - { q: "A coordinator starts three subagents, and one report is missing important background. Why might that be?", a: "Subagents don't see the coordinator's conversation. Everything they need has to be in the hand-over." }
+      - { q: "When is the batch API the wrong choice?", a: "When somebody is waiting. Results can take up to 24 hours. It suits nightly reports, and not a check that blocks a merge." }
+      - { q: "A schema has a required field that some documents don't contain. What will happen?", a: "The model has to fill it, and may invent a value. Allow null, and say in the description when to use it." }
+      - { q: "Would you rather give an agent 18 tools or split them among three specialists?", a: "Usually fewer tools for each, because the choice gets easier. But every split adds hand-overs, so first try to merge tools that overlap." }
+    revision:
+      - "I can draw an agent design and name its three weakest points"
+      - "I can explain when to use a hook, and when an instruction"
+      - "I know which CLAUDE.md and rule files load when"
+      - "I can write a tool description that avoids a wrong choice"
+      - "I've read the scenarios in the official guide, and thought each one through"
+  - id: architect-professional
+    name: Claude Certified Architect – Professional
+    code: CCAR-P
+    role: Senior architects and technical leads
+    status: "Available to partner organisations"
+    price: "175 USD"
+    format: "70 questions, of which 60 count, in 120 minutes. Pass mark 720 on a scale of 100 to 1,000. Valid for 12 months"
+    guide: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf"
+    register: "https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification"
+    who: "People who own a solution from the first conversation to daily operation. The guide describes three or more years in systems architecture, and six months with Claude in production."
+    prerequisites: "None. Anthropic recommends Architect – Foundations first."
+    objectives:
+      - "Turn a business problem into an architecture, and defend it"
+      - "Connect Claude to company systems safely"
+      - "Set up evaluation, governance and risk controls"
+      - "Explain trade-offs to people who aren't engineers"
+    domains:
+      - { name: Solution Design and Architecture, weight: 18, chapters: [agent-sdk, deployment], note: "Patterns, what people keep doing, and where it runs." }
+      - { name: "Claude Models, Prompting, and Context Engineering", weight: 13, chapters: [llms-and-claude, prompt-context-engineering], note: "Choices and their effects, and not only techniques." }
+      - { name: Integration, weight: 21, chapters: [mcp, rag, python-apps], note: "Company systems, identities and data. The largest domain." }
+      - { name: "Evaluation, Testing, and Optimization", weight: 17, chapters: [evaluation-security], note: "Proving value before and after release." }
+      - { name: "Governance, Safety, and Risk Management", weight: 16, chapters: [evaluation-security], note: "Law, audit and responsibility go beyond this roadmap. Read your own industry's rules." }
+      - { name: Stakeholder Communication and Lifecycle Management, weight: 7, chapters: [deployment], note: "Practise by writing a one-page decision for a manager." }
+      - { name: Developer Productivity and Operational Enablement, weight: 8, chapters: [claude-code, claude-md-skills-hooks], note: "Introducing Claude Code in a team." }
+    videos: [IPu3HwtQb18, ZIAzZtKWmbI]
+    practice:
+      - "Write an architecture decision with two rejected options, and the point at which you'd change your mind."
+      - "Work out a year's cost for a feature with low, expected and high use."
+      - "List who can see which data in one of your designs, including logs and the model provider."
+      - "Explain prompt injection to someone in management in five sentences, without technical terms."
+    checks:
+      - { q: "A department wants an agent that approves invoices by itself. What do you ask first?", a: "What a wrong approval costs, and how it would be noticed. Then look at how many cases simple rules can settle, and where a person has to decide." }
+      - { q: "A pilot was a success with ten users. What's still unknown?", a: "Cost and speed under load, rare requests, hostile users, people who trust it too much, and whether it gets used when the novelty wears off." }
+      - { q: "How do you justify a more expensive model?", a: "With the cost of a solved case, and not of a request. If fewer answers need correction, the dearer model can be cheaper overall. Show it with your own evaluation." }
+    revision:
+      - "I've owned a design from idea to operation"
+      - "I can name the trade-off in each of my decisions"
+      - "I can explain a risk without jargon"
+      - "I know what has to be logged for an audit, and for how long"
+      - "I've read the official exam guide, and can map each domain to something I've done"

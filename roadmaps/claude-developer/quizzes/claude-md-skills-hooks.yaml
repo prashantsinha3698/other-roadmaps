@@ -1,0 +1,42 @@
+- q: "Your team's release has nine steps and happens twice a month. Where should it be written down?"
+  kind: scenario
+  options:
+    - ["In CLAUDE.md", "It would be loaded in every session, and needed in almost none."]
+    - ["In a Skill that only you can start", "Right. It loads when needed. `disable-model-invocation: true` makes sure that nobody but you starts a release."]
+    - ["In a hook", "A hook runs a fixed command at a fixed moment. It isn't a nine-step procedure that needs judgement."]
+  answer: 1
+- q: "A hook script crashes with exit code 1 before it checks anything. What happens to the edit, for most events?"
+  kind: code
+  options:
+    - ["It's blocked, to be safe", "Only exit code 2 blocks in most cases. A crash usually lets the action through."]
+    - ["It goes ahead", "Right. So catch problems in the script, and return 2 when you're unsure."]
+    - ["Claude Code stops", "The session continues."]
+  answer: 1
+- q: "Your Skill exists, but never starts by itself. What should you look at first?"
+  kind: scenario
+  options:
+    - ["The description", "Right. It's the only part the model sees when choosing. Use the words that people type."]
+    - ["The length of SKILL.md", "The body isn't read until the Skill is chosen."]
+    - ["The model", "Possible, but a vague description is much more common."]
+  answer: 0
+- q: "Which line belongs in CLAUDE.md?"
+  kind: scenario
+  options:
+    - ["“This project uses FastAPI and has a src folder”", "It can see that from the code."]
+    - ["“Always write clean, maintainable code”", "That gives it nothing it could check or act on."]
+    - ["“The `legacy` folder is still used by a yearly report”", "Right. Nothing in the code says so, and not knowing it could be expensive."]
+  answer: 2
+- q: "What does progressive disclosure mean for Skills?"
+  kind: concept
+  options:
+    - ["Claude sees only names and descriptions until a Skill is needed", "Right. The body, and then the extra files, load only when they're used."]
+    - ["Skills become more powerful the more you use them", "They're files. They don't change on their own."]
+    - ["Each step is shown to the user for approval", "That's about permissions."]
+  answer: 0
+- q: "A colleague suggests a plugin from an unknown marketplace. What's the main risk?"
+  kind: scenario
+  options:
+    - ["It may use outdated Markdown", "That would be the least of your worries."]
+    - ["Its hooks and servers run code with your user rights", "Right. Read it before you install it, as with any dependency."]
+    - ["It replaces your CLAUDE.md", "Plugins add to your setup. They don't overwrite that file."]
+  answer: 1

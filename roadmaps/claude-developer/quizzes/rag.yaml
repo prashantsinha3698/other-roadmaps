@@ -1,0 +1,47 @@
+- q: "Your company handbook has 60 pages and changes twice a year. What's the simplest good design?"
+  kind: scenario
+  options:
+    - ["A vector database with hybrid search and reranking", "It would work, but you'd be maintaining a search system for something that fits in one prompt."]
+    - ["Put all of it in the prompt, with caching", "Right. There's nothing to search, so the search can't go wrong."]
+    - ["Fine-tune a model on it", "That's expensive, unreliable for facts, and out of date after the next change."]
+  answer: 1
+- q: "Users search for `ERR_4021`, and meaning search returns other errors. What helps?"
+  kind: scenario
+  options:
+    - ["Larger chunks", "They'd make the exact code even less prominent."]
+    - ["Adding word search, such as BM25", "Right. Exact codes and names are what it's good at."]
+    - ["A better prompt", "The right passage never reaches the model."]
+  answer: 1
+- q: "The right document is in the top five for 60% of your test questions. What should you work on?"
+  kind: scenario
+  options:
+    - ["Retrieval", "Right. In the other 40%, the model never sees the answer."]
+    - ["The wording of the final prompt", "It can't help with passages that weren't found."]
+    - ["A larger model", "It would write better sentences about the wrong passages."]
+  answer: 0
+- q: "Two rankings are combined with reciprocal rank fusion. Item 7 is second in both, and item 3 is first in one and missing from the other. Which one wins?"
+  kind: code
+  lang: python
+  code: |
+    # each ranking adds 1 / (60 + position)
+    item_7 = 1/62 + 1/62
+    item_3 = 1/61
+  options:
+    - ["Item 3, because it's first", "1/61 is about 0.0164, and item 7 has about 0.0323."]
+    - ["Item 7, because both methods found it", "Right. Agreement between methods counts for more than a single first place."]
+    - ["They tie", "The sums are clearly different."]
+  answer: 1
+- q: "Some documents are only for managers. Where do you enforce that?"
+  kind: scenario
+  options:
+    - ["In the system prompt: “don't reveal manager documents”", "The text is already in the context then. Somebody will get it out."]
+    - ["As a filter in the search, using the signed-in user's rights", "Right. What the model never sees, it can't reveal."]
+    - ["By removing their citations", "The content would still be in the answer."]
+  answer: 1
+- q: "An answer has a citation that points to a real passage. Is it correct?"
+  kind: concept
+  options:
+    - ["Yes, citations guarantee it", "They guarantee where the quote came from, and not that the conclusion is right or the document is current."]
+    - ["Probably, but the passage may be outdated or misread", "Right. Make it easy for people to open the source."]
+    - ["No, citations are often invented", "With the citations feature, the quoted text is taken from the passages that you sent."]
+  answer: 1

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables and secrets (.env.example is safe to commit)
+.env*
+!.env.example
+*.pem
+
+# Vercel's local link to the project
+.vercel/
+
+# Python environment used by "npm run check:code"
+.lab
+__pycache__/
+
+# Claude Code and other AI tools: instructions, settings and local state.
+# (roadmaps/claude-developer/ is content, and is committed.)
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.claude
+.claude.json
+.mcp.json
+
+# Logs, editors, operating systems
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

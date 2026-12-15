@@ -1,0 +1,46 @@
+- q: "Product descriptions are always created in the same way: collect data, write, translate, check length. Which pattern fits?"
+  kind: scenario
+  options:
+    - ["Supervisor with four workers", "That's a lot of coordination for a fixed order."]
+    - ["Chain with checks", "Right. The steps are known, and code can check the length."]
+    - ["Single agent", "It would have to find out each time what you know already."]
+  answer: 1
+- q: "Your router sends 8% of requests down the wrong path. What's missing most?"
+  kind: scenario
+  options:
+    - ["A path for unclear cases, and a separate test set for the router", "Right. Then you can see which categories get mixed up, and unclear requests don't do damage."]
+    - ["More paths", "More categories usually mean more mix-ups."]
+    - ["A second router behind each path", "First make the one router measurable."]
+  answer: 0
+- q: "You ask the same model three times and take the majority. When doesn't that help?"
+  kind: concept
+  options:
+    - ["When the model makes the same mistake each time", "Right. Voting helps against random errors and not against systematic ones."]
+    - ["When the answers are short", "Short answers are easier to compare."]
+    - ["When the three calls run at the same time", "That only changes the speed."]
+  answer: 0
+- q: "What does `refine` return here?"
+  kind: output
+  lang: python
+  code: |
+    outcome = refine(lambda problems: "x" * 50, lambda text: ["too long"], max_rounds=10)
+    print(outcome.accepted, outcome.rounds)
+  options:
+    - ["False 10", "It stops earlier, because the criticism is the same twice in a row."]
+    - ["False 2", "Right. Round 2 finds the same problem as round 1, so more rounds wouldn't help."]
+    - ["True 1", "The check always finds a problem, so it's never accepted."]
+  answer: 1
+- q: "Which check is the most reliable for generated SQL?"
+  kind: scenario
+  options:
+    - ["Asking the model whether the query is right", "It tends to agree with itself."]
+    - ["Running it on a test database and comparing the result with a known answer", "Right. A real check beats an opinion."]
+    - ["Checking that it starts with SELECT", "Useful for safety, but it says nothing about whether the result is right."]
+  answer: 1
+- q: "A long-running agent crashed at step 40 of 50. Which design decision saves you now?"
+  kind: scenario
+  options:
+    - ["A larger context window", "The context was in memory, and it's gone."]
+    - ["Finished steps and results were saved as data outside the conversation", "Right. Then you can continue at step 41."]
+    - ["A more detailed system prompt", "It doesn't store any progress."]
+  answer: 1

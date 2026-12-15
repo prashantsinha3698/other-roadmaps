@@ -1,0 +1,46 @@
+- q: "The answer is wrong, and the right passage wasn't among those found. What do you improve?"
+  kind: scenario
+  options:
+    - ["The prompt for the answer", "The model can't use what it never received."]
+    - ["Splitting or search", "Right. Always look at the passages before the prompt."]
+    - ["The size of the model", "A larger model would also have to guess."]
+  answer: 1
+- q: "Users search for error code `E-4711`, and meaning search returns texts about errors in general. What helps?"
+  kind: scenario
+  options:
+    - ["Adding word search", "Right. It finds exact terms, and those are the weak point of embeddings."]
+    - ["Longer passages", "Then the code is hidden among even more text."]
+    - ["More results", "It might appear at position 60, but exact search finds it directly."]
+  answer: 0
+- q: "What does `check` report for this claim?"
+  kind: code
+  lang: python
+  code: |
+    # backups#2: "... A restore takes up to 20 minutes."
+    {"source": "backups#2", "quote": "A restore takes up to 2 minutes"}
+  options:
+    - ["Nothing, because the source exists", "The source exists, but the quote isn't in it."]
+    - ["The quote isn't in the passage", "Right. That's exactly the kind of small, convincing mistake that people overlook."]
+    - ["The quote is too short", "It has seven words, which is enough."]
+  answer: 1
+- q: "Some documents are only for managers. Where do you enforce that?"
+  kind: scenario
+  options:
+    - ["In the prompt: “Don't mention confidential content”", "The content would already be in the context, and one clever question could bring it out."]
+    - ["By filtering with the user's rights before the search", "Right. What isn't found can't be revealed."]
+    - ["By checking the answer for the word “confidential”", "Confidential content doesn't always say so."]
+  answer: 1
+- q: "Your test questions reach a recall of 98%, but users complain. What might be the reason?"
+  kind: scenario
+  options:
+    - ["The questions were written with the text open, so they use the same words", "Right. Take questions from real users."]
+    - ["Recall isn't a useful number", "It is, if the questions are realistic."]
+    - ["98% is too low", "It'd be excellent, if it were true for real questions."]
+  answer: 0
+- q: "When is a research agent worth it, compared with a single search?"
+  kind: concept
+  options:
+    - ["Always, because it's more thorough", "It's slower and dearer. For simple questions, it brings nothing."]
+    - ["For questions with several parts, or when the first search often misses", "Right. Show it with your own measurements."]
+    - ["Only with more than a million documents", "The size isn't the deciding factor. The questions are."]
+  answer: 1

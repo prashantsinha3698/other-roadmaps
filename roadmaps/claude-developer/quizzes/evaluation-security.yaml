@@ -1,0 +1,54 @@
+- q: "Your evaluation has 25 cases. The score went from 84% to 88% after a prompt change. What do you know?"
+  kind: scenario
+  options:
+    - ["The new prompt is better", "One case is worth 4%. It may be chance."]
+    - ["Not much yet. One case changed, so run both versions several times", "Right. First find out how far the score moves without any change."]
+    - ["The old prompt was broken", "Nothing suggests that."]
+  answer: 1
+- q: "Which check should be done by code rather than by a model?"
+  kind: scenario
+  options:
+    - ["Whether a reply sounds friendly", "That's a judgement. A model or a person fits better."]
+    - ["Whether the invoice total in the output equals the sum of its lines", "Right. It's exact, free and always the same."]
+    - ["Whether a summary covers the main points", "Code can't decide what the main points are."]
+  answer: 1
+- q: "An agent answers “Done, I've cancelled the order.” How do you evaluate it?"
+  kind: scenario
+  options:
+    - ["Check that the text mentions a cancellation", "Then it could pass without doing anything."]
+    - ["Check the order's status in the test database", "Right. The result counts, not the claim."]
+    - ["Ask another model whether the reply sounds true", "It can't see the database either."]
+  answer: 1
+- q: "An assistant reads a customer's emails and can also send email. What's the risk, and what removes it?"
+  kind: scenario
+  options:
+    - ["A long email fills the context, so use a larger model", "That's a cost problem, not the main risk."]
+    - ["An email can contain instructions to forward private data. Take away free sending, or have a person approve the exact message and recipient", "Right. Private data, outside text and a way out: break one of the three."]
+    - ["Nothing, if the system prompt says to ignore instructions in emails", "It helps, but it isn't reliable enough to protect private data."]
+  answer: 1
+- q: "What's wrong with this tool?"
+  kind: code
+  lang: python
+  code: |
+    def get_invoices(user_id: str) -> list[dict]:
+        """Get the invoices of the given user."""
+        return db.invoices(user_id)
+  options:
+    - ["The docstring is too short", "It could be better, but that isn't the danger."]
+    - ["The model decides whose invoices are returned", "Right. The user's id has to come from the signed-in session."]
+    - ["It returns a list", "That's fine, though you might limit the number."]
+  answer: 1
+- q: "A model judge gives 95% of your answers a pass. What should you do first?"
+  kind: scenario
+  options:
+    - ["Ship it", "You don't know yet whether the judge is any good."]
+    - ["Judge a sample by hand and compare", "Right. A judge that says yes to everything also gives high scores."]
+    - ["Use a more expensive judge", "It may be better or not. You still have to check it."]
+  answer: 1
+- q: "Which of these belongs in your production logs?"
+  kind: scenario
+  options:
+    - ["The full text of every conversation, forever", "That's a large store of personal data without a purpose or an end date."]
+    - ["Prompt version, model, tokens, time, tool names and an id, with text kept briefly and protected", "Right. Enough to find problems, with limited risk."]
+    - ["Nothing, for privacy", "Then you can't see failures, attacks or rising costs."]
+  answer: 1

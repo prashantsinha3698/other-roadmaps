@@ -1,0 +1,48 @@
+- title: "Why your package is “not found” (and how to never see it again)"
+  chapter: getting-started
+  minutes: 8 to 10 minutes
+  objective: The viewer can tell which Python is running and set up a project that can't clash with another.
+  requires: A terminal. No Python knowledge.
+  outline: ["Reproduce the error on purpose: pip install in one place, run in another", "Show both Pythons with which", "What a virtual environment is, by opening the folder", "The same project with uv in three commands", "Delete .venv and rebuild it"]
+  screen: ["Split terminal with the two Python paths side by side", "Finder or Explorer open on .venv", "pyproject.toml and uv.lock changing as uv add runs"]
+  demo: uv init, uv add rich, uv run, then copy the folder elsewhere and run it again.
+  explain: The difference between a version range in pyproject.toml and an exact version in uv.lock.
+  timestamps: ["0:00 The error", "1:30 Two Pythons", "3:00 What's in .venv", "5:00 uv", "7:30 Rebuild from nothing"]
+  output: A folder that runs on a clean machine with one command.
+  gap: Most setup videos show the steps that work. Few start from the error people search for.
+- title: "One API client, five failures"
+  chapter: files-apis-automation
+  minutes: 12 to 15 minutes
+  objective: The viewer can write an API call that copes with a timeout, a 429, a 500 and a bad request.
+  requires: Functions and exceptions.
+  outline: ["A five-line call that works", "Break it five ways with MockTransport", "Add a timeout", "Decide what to retry and what not", "Why retrying a POST is dangerous"]
+  screen: ["The client and its log output side by side", "A table of status codes that fills up as you go"]
+  demo: The ApiClient from the chapter, run against a fake server that fails in a chosen way each time.
+  explain: Why waiting longer after each failure helps the server recover.
+  timestamps: ["0:00 The simple version", "2:00 Timeouts", "5:00 Retries", "9:00 What not to retry", "12:00 The finished client"]
+  output: A 40-line client that logs one clear line per failure.
+  gap: Tutorials usually show the successful call only.
+- title: "The bug that signed-in users can exploit"
+  chapter: fastapi
+  minutes: 10 minutes
+  objective: The viewer can spot and fix a missing ownership check in an API.
+  requires: Basic FastAPI routes.
+  outline: ["An API with sign-in that looks safe", "Read another user's task by changing the id", "Fix it in one route, then break another", "Move the check into a dependency", "Write the test that proves it"]
+  screen: ["The /docs page signed in as two users in two windows", "The failing test turning green"]
+  demo: The task API from the chapter, with the check removed first.
+  explain: The difference between “who are you” and “are you allowed”.
+  timestamps: ["0:00 Looks safe", "1:30 The attack", "4:00 A fix that's easy to forget", "6:00 The dependency", "8:30 The test"]
+  output: A passing test called test_cannot_touch_someone_elses_task.
+  gap: Auth tutorials tend to stop once the sign-in works.
+- title: "Async Python in one kitchen"
+  chapter: databases-async
+  minutes: 10 to 12 minutes
+  objective: The viewer can predict whether async will help a given program.
+  requires: Functions. Having made an API call helps.
+  outline: ["Three calls one by one, timed", "The same three with a TaskGroup", "What await hands back", "Break it with time.sleep", "Calculation doesn't get faster"]
+  screen: ["A timeline bar for each call, drawn as it runs", "The same code with one blocking line changed"]
+  demo: waiting.py from the chapter, changed live.
+  explain: One event loop means one piece of Python running at any moment.
+  timestamps: ["0:00 One by one", "2:00 Together", "4:30 What await does", "7:00 Blocking the loop", "9:30 When not to use it"]
+  output: Two timings on screen, 0.6s and 0.2s, and a third where async makes no difference.
+  gap: Few short videos show async failing to help.

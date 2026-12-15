@@ -1,0 +1,48 @@
+- q: "Your prompt says “Don't include style comments.” The model still adds a few. What's the most useful change?"
+  kind: scenario
+  options:
+    - ["Write it in capitals", "That often makes a model overdo things, such as skipping real problems that look like style."]
+    - ["Say why, and what to focus on instead", "Right. “A formatter handles style. Look for wrong amounts and data loss” gives it something to judge by."]
+    - ["Repeat the rule three times", "Repetition adds length, not clarity."]
+  answer: 1
+- q: "Which few-shot examples help most?"
+  kind: concept
+  options:
+    - ["Several clear and typical ones", "The model would probably get those right without help."]
+    - ["Varied ones, including cases close to the line", "Right. They show where the line is, which is hard to describe in words."]
+    - ["As many as fit in the window", "Extra examples cost tokens, and can teach patterns you didn't intend."]
+  answer: 1
+- q: "Your cached system prompt begins with `Current time: 14:03:22`. What happens?"
+  kind: scenario
+  options:
+    - ["The cache never matches, because the first line keeps changing", "Right. Matching starts at the beginning. Move the time to the end, in the user message."]
+    - ["Only the first line is charged at full price", "Everything after the first difference is charged at full price too."]
+    - ["The cache ignores timestamps", "It compares exactly. It has no idea what a timestamp is."]
+  answer: 0
+- q: "A support assistant gives an outdated refund policy. The right policy is in a document that it was never shown. What should you change?"
+  kind: scenario
+  options:
+    - ["Add “always be accurate” to the prompt", "It can't be accurate about something it hasn't seen."]
+    - ["Find the policy and put it in the context", "Right. This is a context problem, not a wording problem."]
+    - ["Ask the model to double-check itself", "It would check against the same missing information."]
+  answer: 1
+- q: "What does this print?"
+  kind: output
+  code: |
+    import re
+    def fill(template, **values):
+        return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], template)
+
+    print(fill("Say {{a}}", a="{{b}}", b="hi"))
+  options:
+    - ["Say {{b}}", "Right. It goes over the template once, so inserted text isn't filled in again. That's what you want with untrusted text."]
+    - ["Say hi", "That would need a second pass over the result."]
+    - ["It raises an error", "Both names have a value, so nothing goes wrong."]
+  answer: 0
+- q: "You changed the wording, the examples and the model at once, and the score went from 14 to 17 out of 20. What do you know?"
+  kind: scenario
+  options:
+    - ["The new wording is better", "It might be, or it might be worse while the new model made up for it."]
+    - ["The combination did better on these cases, but not which part helped", "Right. Change one thing at a time if you want to learn something."]
+    - ["The new version will do better in production", "That depends on how well your 20 cases match real use."]
+  answer: 1

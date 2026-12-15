@@ -1,0 +1,291 @@
+- title: "Building effective agents"
+  publisher: "Anthropic"
+  url: "https://www.anthropic.com/engineering/building-effective-agents"
+  kind: article
+  level: beginner
+  note: "From 2024. This roadmap uses its distinction between workflows and agents."
+  chapters:
+  - "llms-and-agents"
+  - "agent-patterns"
+  checked: 2026-12-15
+- title: "A practical guide to building agents"
+  publisher: "OpenAI"
+  url: "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+  kind: article
+  level: beginner
+  note: "The view of another provider. Compare the two, and note where they agree."
+  chapters:
+  - "llms-and-agents"
+  checked: 2026-12-15
+- title: "ReAct"
+  publisher: "Yao et al."
+  url: "https://arxiv.org/abs/2210.03629"
+  kind: article
+  level: advanced
+  note: "The research paper behind the loop of thinking and acting."
+  chapters:
+  - "agent-patterns"
+  checked: 2026-12-15
+- title: "Effective context engineering for AI agents"
+  publisher: "Anthropic"
+  url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  kind: article
+  level: intermediate
+  note: "How to keep long runs on track."
+  chapters:
+  - "prompting-agents"
+  - "skills-memory-subagents"
+  checked: 2026-12-15
+- title: "Writing effective tools for agents"
+  publisher: "Anthropic"
+  url: "https://www.anthropic.com/engineering/writing-tools-for-agents"
+  kind: article
+  level: intermediate
+  note: "How to design tools, and how to test them."
+  chapters:
+  - "prompting-agents"
+  - "tool-calling"
+  checked: 2026-12-15
+- title: "12-Factor Agents"
+  publisher: "HumanLayer"
+  url: "https://github.com/humanlayer/12-factor-agents"
+  kind: repo
+  level: intermediate
+  note: "Principles for agents as ordinary software."
+  chapters:
+  - "prompting-agents"
+  - "deploying-agents"
+  checked: 2026-12-15
+- title: "Hugging Face Agents Course"
+  publisher: "Hugging Face"
+  url: "https://huggingface.co/learn/agents-course/unit0/introduction"
+  kind: course
+  free: true
+  level: beginner
+  note: "A free course with several frameworks, if you'd like more guided practice."
+  chapters:
+  - "llms-and-agents"
+  - "frameworks"
+  checked: 2026-12-15
+- title: "Workflows and agents"
+  publisher: "LangChain"
+  url: "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+  kind: docs
+  level: intermediate
+  note: "The common patterns with LangGraph code."
+  chapters:
+  - "agent-patterns"
+  - "frameworks"
+  checked: 2026-12-15
+- title: "Function calling"
+  publisher: "OpenAI"
+  url: "https://developers.openai.com/api/docs/guides/function-calling"
+  kind: docs
+  level: intermediate
+  note: "How tools work with OpenAI's API."
+  chapters:
+  - "tool-calling"
+  checked: 2026-12-15
+- title: "Tool use"
+  publisher: "Anthropic"
+  url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  kind: docs
+  level: intermediate
+  note: "How tools work with the Claude API."
+  chapters:
+  - "tool-calling"
+  checked: 2026-12-15
+- title: "Understanding JSON Schema"
+  publisher: "JSON Schema"
+  url: "https://json-schema.org/understanding-json-schema"
+  kind: docs
+  level: beginner
+  note: "Look things up here when a schema doesn't do what you expect."
+  chapters:
+  - "tool-calling"
+  checked: 2026-12-15
+- title: "LangGraph documentation"
+  publisher: "LangChain"
+  url: "https://docs.langchain.com/oss/python/langgraph/overview"
+  kind: docs
+  level: intermediate
+  note: "Read the pages on persistence and interrupts first."
+  chapters:
+  - "frameworks"
+  - "deploying-agents"
+  checked: 2026-12-15
+- title: "OpenAI Agents SDK"
+  publisher: "OpenAI"
+  url: "https://openai.github.io/openai-agents-python/"
+  kind: docs
+  level: intermediate
+  note: "Short, with a useful page on human approval."
+  chapters:
+  - "frameworks"
+  - "multi-agent-systems"
+  checked: 2026-12-15
+- title: "Claude Agent SDK"
+  publisher: "Anthropic"
+  url: "https://code.claude.com/docs/en/agent-sdk/overview"
+  kind: docs
+  level: intermediate
+  note: "For agents that work with files and commands."
+  chapters:
+  - "frameworks"
+  checked: 2026-12-15
+- title: "MCP specification 2026-07-28"
+  publisher: "Model Context Protocol"
+  url: "https://modelcontextprotocol.io/specification/2026-07-28"
+  kind: spec
+  level: advanced
+  note: "The rules themselves. Begin with the list of changes if you know an older version."
+  chapters:
+  - "mcp-fundamentals"
+  checked: 2026-12-15
+- title: "MCP architecture"
+  publisher: "Model Context Protocol"
+  url: "https://modelcontextprotocol.io/docs/learn/architecture"
+  kind: docs
+  level: beginner
+  note: "Complete example messages, with explanations."
+  chapters:
+  - "mcp-fundamentals"
+  checked: 2026-12-15
+- title: "MCP Python SDK"
+  publisher: "Model Context Protocol"
+  url: "https://py.sdk.modelcontextprotocol.io/"
+  kind: docs
+  level: intermediate
+  note: "Version 2, with pages on testing and sign-in."
+  chapters:
+  - "building-mcp-servers"
+  checked: 2026-12-15
+- title: "MCP TypeScript SDK"
+  publisher: "Model Context Protocol"
+  url: "https://ts.sdk.modelcontextprotocol.io/v2/"
+  kind: docs
+  level: intermediate
+  note: "Make sure that you're reading version 2."
+  chapters:
+  - "building-mcp-servers"
+  checked: 2026-12-15
+- title: "MCP Inspector"
+  publisher: "Model Context Protocol"
+  url: "https://modelcontextprotocol.io/docs/tools/inspector"
+  kind: tool
+  free: true
+  level: beginner
+  note: "Try out a server by hand, without a model."
+  chapters:
+  - "mcp-fundamentals"
+  - "building-mcp-servers"
+  checked: 2026-12-15
+- title: "Agent Skills specification"
+  publisher: "Agent Skills"
+  url: "https://agentskills.io/specification"
+  kind: spec
+  level: beginner
+  note: "The format of SKILL.md, for use with many products."
+  chapters:
+  - "skills-memory-subagents"
+  checked: 2026-12-15
+- title: "Retrieval-Augmented Generation"
+  publisher: "Lewis et al."
+  url: "https://arxiv.org/abs/2005.11401"
+  kind: article
+  level: advanced
+  note: "The paper that introduced the term RAG."
+  chapters:
+  - "rag-agents"
+  checked: 2026-12-15
+- title: "Contextual retrieval"
+  publisher: "Anthropic"
+  url: "https://www.anthropic.com/engineering/contextual-retrieval"
+  kind: article
+  level: intermediate
+  note: "Measured improvements for search in documents."
+  chapters:
+  - "rag-agents"
+  checked: 2026-12-15
+- title: "pgvector"
+  publisher: "pgvector"
+  url: "https://github.com/pgvector/pgvector"
+  kind: repo
+  level: intermediate
+  note: "Vector search in PostgreSQL, often enough for a whole project."
+  chapters:
+  - "rag-agents"
+  checked: 2026-12-15
+- title: "How we built our multi-agent research system"
+  publisher: "Anthropic"
+  url: "https://www.anthropic.com/engineering/multi-agent-research-system"
+  kind: article
+  level: advanced
+  note: "What worked, what didn't, and what it cost."
+  chapters:
+  - "multi-agent-systems"
+  checked: 2026-12-15
+- title: "Agent2Agent protocol"
+  publisher: "A2A project"
+  url: "https://a2a-protocol.org/latest/"
+  kind: spec
+  level: advanced
+  note: "For agents from different systems. Most projects won't need it."
+  chapters:
+  - "multi-agent-systems"
+  checked: 2026-12-15
+- title: "Demystifying evals for AI agents"
+  publisher: "Anthropic"
+  url: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  kind: article
+  level: intermediate
+  note: "How to begin with a small test set."
+  chapters:
+  - "evaluation-guardrails"
+  checked: 2026-12-15
+- title: "OWASP Top 10 for LLM applications"
+  publisher: "OWASP"
+  url: "https://genai.owasp.org/llm-top-10/"
+  kind: article
+  level: intermediate
+  note: "Use it as a checklist before a release."
+  chapters:
+  - "evaluation-guardrails"
+  checked: 2026-12-15
+- title: "The lethal trifecta"
+  publisher: "Simon Willison"
+  url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  kind: article
+  level: beginner
+  note: "Which three things an agent should never have at the same time, with examples."
+  chapters:
+  - "evaluation-guardrails"
+  checked: 2026-12-15
+- title: "OpenTelemetry for generative AI"
+  publisher: "OpenTelemetry"
+  url: "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+  kind: spec
+  level: advanced
+  note: "Names for traces that don't depend on a provider."
+  chapters:
+  - "evaluation-guardrails"
+  - "deploying-agents"
+  checked: 2026-12-15
+- title: "Temporal documentation"
+  publisher: "Temporal"
+  url: "https://docs.temporal.io/"
+  kind: docs
+  level: advanced
+  note: "Durable execution as a finished product."
+  chapters:
+  - "deploying-agents"
+  checked: 2026-12-15
+- title: "Handling overload"
+  publisher: "Google SRE book"
+  url: "https://sre.google/sre-book/handling-overload/"
+  kind: article
+  level: advanced
+  note: "From before agents, and useful for every service that depends on others."
+  chapters:
+  - "deploying-agents"
+  checked: 2026-12-15

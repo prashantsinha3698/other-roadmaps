@@ -1,0 +1,52 @@
+- { term: Agent, text: "A program in which a model decides the next step, often by choosing a tool, and repeats until the task is done." }
+- { term: Agent loop, text: "Ask the model, run the tool it chose, give it the result, repeat. Nearly every agent is this loop with limits around it." }
+- { term: API, text: "A defined way for one program to ask another for something. On the web, usually URLs that return JSON." }
+- { term: Async, text: "A style where a program works on something else while it waits. It helps with networks and disks, not with calculation." }
+- { term: Batch, text: "Many requests handed over together and answered later, usually at a lower price." }
+- { term: Big-O, text: "How the work grows when the input grows, ignoring exact times." }
+- { term: BM25, text: "A classic way to rank documents by shared words. It gives rare words more weight." }
+- { term: Chunk, text: "A piece of a document that's indexed and retrieved on its own." }
+- { term: CI, text: "Continuous integration: running your checks automatically on each push." }
+- { term: Container, text: "A packaged app with everything it needs, which runs the same way on any machine with a container runtime." }
+- { term: Context window, text: "The most text a model can take into account at once, counted in tokens. It includes the instructions, the conversation and the tool results." }
+- { term: Context engineering, text: "Deciding what goes into the context window at each step, and what stays out." }
+- { term: Dependency injection, text: "Passing in what a function needs instead of letting it create it. Makes testing much easier." }
+- { term: Effort, text: "A Claude API setting for how much work the model puts into a request. It affects quality, speed and cost." }
+- { term: Embedding, text: "A list of numbers that stands for the meaning of a text, so similar meanings end up close together." }
+- { term: Eval, text: "A repeatable test of an AI system's output against examples or a set of rules." }
+- { term: Grounding, text: "Basing an answer on given sources, instead of on what the model remembers." }
+- { term: Guardrail, text: "A check in code around a model: on what goes in, what comes out, or which actions are allowed." }
+- { term: Hallucination, text: "A fluent, confident answer that isn't true or isn't supported by the source." }
+- { term: Handoff, text: "One agent passing control of a conversation to another." }
+- { term: Harness, text: "The code around a model that makes it an agent: the loop, the tools, the permissions and the context handling." }
+- { term: Hook, text: "A command that Claude Code runs at a fixed moment, such as before a tool is used. Unlike an instruction, it always runs." }
+- { term: Human in the loop, text: "A person approves, edits or rejects a step before it happens." }
+- { term: Idempotent, text: "Doing it twice has the same result as doing it once." }
+- { term: JSON Schema, text: "A standard way to describe the shape of JSON data. Tools describe their inputs with it." }
+- { term: JWT, text: "A signed token that carries claims, such as who the user is and when it expires. Anyone can read it, so keep secrets out of it." }
+- { term: LLM, text: "Large language model: a model trained on a great deal of text to predict what comes next." }
+- { term: LLM as a judge, text: "Using a model to grade another model's output against written rules. Check it against human grades first." }
+- { term: Lock file, text: "The exact version of every package that was installed, so that the next install gives the same result." }
+- { term: MCP, text: "Model Context Protocol: an open standard that lets AI applications use tools and data from separate servers." }
+- { term: MCP client, text: "The part of an AI application that talks to one MCP server." }
+- { term: MCP host, text: "The application that a person uses, such as an editor or a chat app. It runs the clients and controls permissions." }
+- { term: MCP server, text: "A program that offers tools, resources and prompts over MCP." }
+- { term: Migration, text: "A small script that changes the structure of a database, kept in version control and applied in order." }
+- { term: ORM, text: "A library that maps database rows to objects." }
+- { term: Orchestrator, text: "An agent or program that splits up the work, hands it out and combines the results." }
+- { term: Prompt caching, text: "Reusing the already processed start of a prompt, so repeated text costs less and is answered sooner." }
+- { term: Prompt injection, text: "Text in a document, web page or tool result that tries to give the model orders." }
+- { term: RAG, text: "Retrieval-augmented generation: find relevant passages first, then let the model answer from them." }
+- { term: Reranker, text: "A slower, more accurate model that re-orders the first search results." }
+- { term: Skill, text: "A folder with instructions, and perhaps scripts, that an agent loads only when the task calls for it." }
+- { term: Stop reason, text: "The field in an API response that says why the model stopped: finished, wants a tool, hit the length limit, or declined." }
+- { term: Streaming, text: "Receiving the answer piece by piece while it's being written." }
+- { term: Structured output, text: "An answer that's guaranteed to match a schema you gave. The shape is certain, the content isn't." }
+- { term: Subagent, text: "A separate agent with its own context, started for one task. It reports back a summary." }
+- { term: System prompt, text: "The standing instructions for a model: its role, its rules and its limits." }
+- { term: Token, text: "The unit a model reads and writes. Often part of a word. Prices and limits are counted in tokens." }
+- { term: Tool use, text: "The model asks for a function to be called with certain arguments. Your code decides whether to run it, and returns the result." }
+- { term: Trace, text: "A record of every step in one run: each model call, each tool call, with times and costs." }
+- { term: Transaction, text: "A group of database changes that all happen, or none of them." }
+- { term: Virtual environment, text: "A folder with its own Python packages, so that projects don't affect each other." }
+- { term: Workflow, text: "Steps in an order that your code decides. An agent decides its own." }

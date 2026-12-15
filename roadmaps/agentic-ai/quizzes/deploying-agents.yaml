@@ -1,0 +1,49 @@
+- q: "Your agent needs four minutes, and the web server stops requests after 60 seconds. What's the best solution?"
+  kind: scenario
+  options:
+    - ["Raise the timeout to ten minutes", "Then a closed browser tab or a release still ends the run."]
+    - ["Save a job, return its id, and work in the background", "Right. The user can leave and come back."]
+    - ["Make the agent faster", "Good in any case, but the next difficult question will take longer again."]
+  answer: 1
+- q: "The process crashes after the email was sent, and before the step was saved. What prevents a second email?"
+  kind: scenario
+  options:
+    - ["The saved steps", "This one wasn't saved. That's the problem."]
+    - ["The same key for the second attempt, which the mail service recognises", "Right. Both techniques are needed."]
+    - ["The lease", "It decides who may work on the job, and not what has already happened."]
+  answer: 1
+- q: "Why does `claim` use one statement and not SELECT followed by UPDATE?"
+  kind: code
+  lang: python
+  code: |
+    "UPDATE jobs SET status = 'running', ... WHERE id = (SELECT id FROM jobs WHERE ... LIMIT 1)"
+    " RETURNING id, input"
+  options:
+    - ["It's shorter", "That's nice, but it isn't the reason."]
+    - ["Otherwise two workers could read the same job before either marks it", "Right. In one statement, only one of them gets it."]
+    - ["SQLite doesn't allow two statements", "It does."]
+  answer: 1
+- q: "SDK, step and job each try three times. How many calls can one lasting error cause?"
+  kind: output
+  lang: python
+  code: |
+    print(3 * 3 * 3)
+  options:
+    - ["9", "That would be two levels. There are three."]
+    - ["27", "Right. So decide on one level for each kind of error."]
+    - ["3", "The levels multiply."]
+  answer: 1
+- q: "The share of jobs handed over to people suddenly falls from 12% to 1%. Good news?"
+  kind: scenario
+  options:
+    - ["Yes, the agent has improved", "Possibly. But nothing improves that suddenly without a reason."]
+    - ["Check it first. It may now be deciding cases that it should hand over", "Right. Look at samples and at the last change."]
+    - ["It's a measurement error, so ignore it", "Even a measurement error should be fixed."]
+  answer: 1
+- q: "You change a prompt while 30 jobs are running. What's the safest way?"
+  kind: scenario
+  options:
+    - ["Switch all of them over at once", "A saved step from the old version may not fit the new one."]
+    - ["Let them finish with the old version, and use the new one for a small share of new jobs", "Right. Then you can compare, and go back."]
+    - ["Stop all of them and start again", "It costs money, and what was already written can't be undone."]
+  answer: 1

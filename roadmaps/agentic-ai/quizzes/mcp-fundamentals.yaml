@@ -1,0 +1,49 @@
+- q: "Who decides whether a tool call needs the user's approval?"
+  kind: concept
+  options:
+    - ["The host", "Right. It's the application between the model, the user and the servers. A server can also insist on a confirmation of its own."]
+    - ["The model", "The model asks for a call. It doesn't grant permission."]
+    - ["The transport", "It only carries messages."]
+  answer: 0
+- q: "A server gets a request with a version that it doesn't know. What should happen?"
+  kind: scenario
+  options:
+    - ["It answers as well as it can", "Then the two sides may understand different things."]
+    - ["It returns an error with the versions it supports, and the client tries one of them", "Right."]
+    - ["It closes the connection for good", "The client would never find out what does work."]
+  answer: 1
+- q: "Your server runs as three copies behind a load balancer. What changed with version 2026-07-28?"
+  kind: scenario
+  options:
+    - ["Each user has to stay on the same copy", "That was the problem with sessions. They've been removed."]
+    - ["Any copy can answer any request, because each request carries what's needed", "Right. If you need state, put it in a database and pass an id."]
+    - ["Only one copy is allowed", "There's no such limit."]
+  answer: 1
+- q: "What does this server return for `resources/list`?"
+  kind: code
+  lang: python
+  code: |
+    match request["method"]:
+        case "server/discover": ...
+        case "tools/list": ...
+        case "tools/call" if params["name"] == "deals_closing_by": ...
+    return error(request, -32601, "Method not found")
+  options:
+    - ["An empty list", "It never offered resources, so it doesn't know the method."]
+    - ["“Method not found”", "Right. Clients shouldn't ask either, because resources weren't in its capabilities."]
+    - ["The tools", "Tools and resources are listed separately."]
+  answer: 1
+- q: "A token is valid and hasn't expired, but it was issued for a different service. What should your MCP server do?"
+  kind: scenario
+  options:
+    - ["Accept it, because the user is known", "Then any service that gets the user's tokens could act on yours."]
+    - ["Reject it", "Right. A token has to be meant for your server."]
+    - ["Pass it on to that service", "Passing tokens on is exactly what the specification forbids."]
+  answer: 1
+- q: "A server marks its tool `delete_all` as read-only. What's that worth?"
+  kind: concept
+  options:
+    - ["The protocol prevents any deletion", "Nothing enforces the hint."]
+    - ["Nothing, if you don't trust the server. It's only a hint from its author", "Right. Choose servers carefully, and limit their rights."]
+    - ["The model will refuse to call it", "The model only sees what the server says."]
+  answer: 1

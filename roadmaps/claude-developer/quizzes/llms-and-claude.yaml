@@ -1,0 +1,42 @@
+- q: "A model gives you a neat code sample that uses a library function which doesn't exist. What happened?"
+  kind: concept
+  options:
+    - ["The model's database is out of date", "There's no database. It can also invent functions that never existed in any version."]
+    - ["It produced the most plausible text, and that happened to be false", "Right. The name fits the library's style, so it looked likely. Check it against the real documentation."]
+    - ["The temperature was too high", "High randomness can make it worse, but it happens at any setting."]
+  answer: 1
+- q: "You're ten messages into a chat that you built on the API. What does the model receive with message eleven?"
+  kind: concept
+  options:
+    - ["Only message eleven. It remembers the rest", "The API stores nothing between calls unless you use a feature that says it does."]
+    - ["Everything your program sends, which should be the whole history", "Right. That's also why long chats cost more with each message."]
+    - ["A summary of the first ten, made by the API", "Summarising is something you'd have to set up yourself."]
+  answer: 1
+- q: "A feature must never offer more than 20% discount. Where does that rule belong?"
+  kind: scenario
+  options:
+    - ["In the prompt, in capital letters", "It helps, but a model can still get it wrong, or be talked out of it."]
+    - ["In your code, checked after the model answers", "Right. A rule that must always hold needs code that always runs."]
+    - ["In the choice of the strongest model", "A stronger model breaks it less often. “Less often” isn't “never”."]
+  answer: 1
+- q: "With 1,000 input tokens at $4 per million and 500 output tokens at $20 per million, what does one request cost?"
+  kind: code
+  options:
+    - ["$0.014", "Right. 0.004 for the input and 0.010 for the output. The shorter output costs more than the input."]
+    - ["$0.006", "That uses the input price for everything. Output has its own, higher price."]
+    - ["$14", "That's the cost of 1,000 requests like this."]
+  answer: 0
+- q: "You have a new idea for an AI feature. Which model should you try first?"
+  kind: scenario
+  options:
+    - ["The cheapest, to save money while testing", "If it fails, you can't tell whether the idea, the prompt or the model is the problem."]
+    - ["A strong one, then cheaper ones once you have test cases", "Right. First find out whether it's possible, then find out how cheaply."]
+    - ["The one at the top of a public ranking", "Rankings tell you what to try. Only your own cases tell you what works."]
+  answer: 1
+- q: "Your test checks that the answer equals a saved string exactly. It passes on Monday and fails on Tuesday. What should you do?"
+  kind: scenario
+  options:
+    - ["Test for what must be true, such as the right date being in the answer", "Right. The wording can vary while the answer is still correct."]
+    - ["Run it again until it passes", "Then the test tells you nothing."]
+    - ["Save Tuesday's answer instead", "It'll break again the next time the wording changes."]
+  answer: 0

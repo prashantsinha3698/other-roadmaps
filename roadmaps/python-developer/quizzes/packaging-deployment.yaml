@@ -1,0 +1,42 @@
+- q: "Why does the Dockerfile copy `pyproject.toml` and `uv.lock` before the source code?"
+  kind: concept
+  options:
+    - ["Docker needs `pyproject.toml` to find the Python version", "The `FROM` line decides the Python version."]
+    - ["So that the slow install step is reused when only the code changed", "Right. Docker reuses a layer until something it depends on changes."]
+    - ["Files must be copied in alphabetical order", "There's no such rule."]
+  answer: 1
+- q: "The container starts, but `http://localhost:8000` refuses the connection. The log says `Uvicorn running on http://127.0.0.1:8000`. What's wrong?"
+  kind: scenario
+  options:
+    - ["The app listens only inside the container. It needs `--host 0.0.0.0`", "Right. `127.0.0.1` inside a container means that container alone."]
+    - ["Port 8000 is blocked by Docker", "With `-p 8000:8000` it's published. The app just isn't listening on the outside address."]
+    - ["The image must be rebuilt without cache", "The app is running fine. Rebuilding gives the same result."]
+  answer: 0
+- q: "Someone copies `.env` into the image, then adds `RUN rm .env`. Is the secret gone?"
+  kind: scenario
+  options:
+    - ["Yes, the file is no longer there", "It's hidden in the final view, but the earlier layer still contains it."]
+    - ["No. It can still be read from the earlier layer", "Right. Keep secrets out with `.dockerignore`, and pass them when the container starts."]
+    - ["Only if the image is public", "Anyone who can pull the image can read its layers, including in a private registry."]
+  answer: 1
+- q: "What does `uv sync --locked` do in CI?"
+  kind: concept
+  options:
+    - ["Fails if the lock file doesn't match `pyproject.toml`", "Right. It catches a dependency that was added without updating the lock file."]
+    - ["Updates the lock file to the newest versions", "That's `uv lock --upgrade`. CI should test what you committed."]
+    - ["Stops other jobs from running at the same time", "It has nothing to do with running in parallel."]
+  answer: 0
+- q: "Errors jump five minutes after a deploy. What's the best first move?"
+  kind: scenario
+  options:
+    - ["Add more logging and deploy again", "Users keep seeing errors, and now there are two changes to untangle."]
+    - ["Go back to the previous version, then investigate", "Right. Stop the harm first. The logs and the faulty image will still be there."]
+    - ["Restart the server", "It starts the same faulty version again."]
+  answer: 1
+- q: "Average response time is 200 ms, yet users complain. Which number would show the problem?"
+  kind: concept
+  options:
+    - ["The time that the slowest 5% of requests take", "Right. An average hides a small group that has a very bad time."]
+    - ["The total number of requests", "Useful, but it says nothing about how long they took."]
+    - ["The fastest request", "It only tells you how good things can be."]
+  answer: 0

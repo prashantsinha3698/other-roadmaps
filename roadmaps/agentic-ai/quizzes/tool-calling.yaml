@@ -1,0 +1,46 @@
+- q: "Which tool would you give to a customer-service agent?"
+  kind: scenario
+  options:
+    - ["`run_sql(query: str)`", "One misled prompt, and it reads or deletes the whole database."]
+    - ["`orders_by_status(status)`, with the customer taken from the session", "Right. Narrow, checkable, and limited to the right person."]
+    - ["`get_orders(customer_id, status)`", "Close, but the model now decides whose orders are shown."]
+  answer: 1
+- q: "The call `refund(...)` times out. What do you do?"
+  kind: scenario
+  options:
+    - ["Simply call it again", "It may have gone through. Then you'd pay twice."]
+    - ["Repeat it with the same key, or check the status first", "Right. With an idempotency key, the second attempt does no harm."]
+    - ["Tell the user that it failed", "You don't know that. “No answer” isn't “failed”."]
+  answer: 1
+- q: "What does the second call return?"
+  kind: output
+  lang: python
+  code: |
+    refund("run-7-step-3", "1042", 500)
+    print(refund("run-7-step-3", "1042", 500))
+  options:
+    - ["refunded 500", "That was the first call. The key is known now."]
+    - ["already refunded 500", "Right. The same key and the same details, so nothing happens a second time."]
+    - ["An error, because the key exists", "The conflict is expected, and it's handled."]
+  answer: 1
+- q: "Where should the idempotency key come from?"
+  kind: concept
+  options:
+    - ["From the model, as an argument", "It might invent a new key for the second attempt."]
+    - ["From your code, for each planned action", "Right. Then it stays the same for every attempt."]
+    - ["From the current time", "The time differs at every attempt, so every attempt would count as new."]
+  answer: 1
+- q: "A tool fails with `psycopg.OperationalError: connection to 10.0.3.7 refused`. What does the model get?"
+  kind: scenario
+  options:
+    - ["The full message, so that it can find the problem", "It can't fix your database, and internal addresses could end up in the answer."]
+    - ["“The tool isn't available right now”, with the details in your log", "Right. The model can tell the user, and you can repair it."]
+    - ["Nothing", "Every call needs a result. Without one, the API may reject the next request."]
+  answer: 1
+- q: "A person has to approve a transfer. What should the dialog show?"
+  kind: scenario
+  options:
+    - ["The agent's explanation of why this is a good idea", "That text could have been influenced by an attack."]
+    - ["Amount, recipient and account, read from your system", "Right. The person decides on facts, not on persuasion."]
+    - ["“The agent wants to continue. OK?”", "Nobody can judge that, so everyone clicks yes."]
+  answer: 1

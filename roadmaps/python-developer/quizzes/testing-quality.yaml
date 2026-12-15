@@ -1,0 +1,46 @@
+- q: "Shipping is free below 0.5 kg. You can write only two tests for that rule. Which pair tells you most?"
+  kind: scenario
+  options:
+    - ["0.1 kg and 0.2 kg", "Both are well inside the same range. They'd pass even if the limit were wrong."]
+    - ["0.49 kg and 0.5 kg", "Right. One on each side of the boundary catches a `<` that should have been `<=`."]
+    - ["0.4 kg and 10 kg", "Better than nothing, but the limit could be anywhere between them and both would pass."]
+  answer: 1
+- q: "Coverage reports 100%. What does that prove?"
+  kind: concept
+  options:
+    - ["The code has no bugs", "A line can run in a test and give the wrong answer without anyone checking it."]
+    - ["Every line ran at least once during the tests", "Right, and no more than that. Whether the results were checked is up to your assertions."]
+    - ["Every possible input has been tested", "One input per line is enough to reach 100%."]
+  answer: 1
+- q: "What's wrong with this test?"
+  kind: code
+  code: |
+    def test_total():
+        cart = Cart([10, 20])
+        cart.total() == 30
+  options:
+    - ["It needs a fixture", "Creating the cart inside the test is fine."]
+    - ["It compares the values but never asserts, so it can't fail", "Right. Without `assert`, the result is thrown away. Seeing a test fail once would have shown this."]
+    - ["`30` should be a float", "`30 == 30.0` is true in Python."]
+  answer: 1
+- q: "You want to test a function that calls a payment provider. What's the best starting point?"
+  kind: scenario
+  options:
+    - ["Pass the client in as an argument, and give the test a fake one", "Right. The test is fast, works offline, and can pretend the provider returned an error."]
+    - ["Call the real provider, so that the test is realistic", "It would be slow, could cost money, and would fail whenever they're down. Keep one such check, separate from the main tests."]
+    - ["Don't test it, because it depends on someone else", "Your code around the call, such as what happens on failure, is yours and worth testing."]
+  answer: 0
+- q: "Data passes through six steps, and the result is wrong. What's the quickest way to find the faulty step?"
+  kind: scenario
+  options:
+    - ["Read all six steps carefully from the top", "Slow, and you'll tend to see what you meant instead of what you wrote."]
+    - ["Check the data after step three, and repeat on the half that's wrong", "Right. Each check rules out half of what's left."]
+    - ["Rewrite the step that looks most suspicious", "If the guess is wrong, you now have two problems."]
+  answer: 1
+- q: "Which job belongs to a type checker and not to Ruff's formatter?"
+  kind: concept
+  options:
+    - ["Making quote marks consistent", "That's formatting."]
+    - ["Noticing that a value might be `None` where a `str` is needed", "Right. It follows types through the program without running it."]
+    - ["Wrapping long lines", "That's formatting too."]
+  answer: 1

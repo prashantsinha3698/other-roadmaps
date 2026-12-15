@@ -1,0 +1,46 @@
+- q: "A client sends `{\"title\": \"Buy milk\", \"owner\": \"admin\"}` to a route whose body model has only `title`. What happens by default?"
+  kind: scenario
+  options:
+    - ["The extra field is ignored, and your function never sees it", "Right. That's why the input model shouldn't include fields that the client has no business setting."]
+    - ["The task is created with `admin` as its owner", "Only if your model has an `owner` field and you copy it across."]
+    - ["FastAPI returns a 422", "Only if the model forbids extra fields with `extra=\"forbid\"`. That's a good choice for strict APIs, but it isn't the default."]
+  answer: 0
+- q: "What's the problem with this endpoint?"
+  kind: code
+  code: |
+    @app.get("/invoices/{invoice_id}")
+    def get_invoice(invoice_id: int, user: User):
+        return db.get(Invoice, invoice_id)
+  options:
+    - ["It should be `async def`", "`def` is the right choice with a blocking database call."]
+    - ["Any signed-in user can read any invoice by changing the number", "Right. Being signed in isn't the same as being allowed. Check that the invoice belongs to the user."]
+    - ["`invoice_id` should be a string", "An `int` is fine, and FastAPI rejects anything that isn't one."]
+  answer: 1
+- q: "An `async def` endpoint uses `requests.get()` to call a slow service. What do other users notice?"
+  kind: scenario
+  options:
+    - ["Nothing. `async` makes the call run in the background", "`async def` doesn't make the code inside it non-blocking. `requests` has no `await`, so it holds the event loop."]
+    - ["Their requests wait until that call finishes", "Right. One blocked event loop stops everyone served by that process. Use `def`, or `await` an async client."]
+    - ["They get a 503 error", "Nothing rejects them. They just wait."]
+  answer: 1
+- q: "Why return 404 instead of 403 when someone asks for another user's task?"
+  kind: concept
+  options:
+    - ["403 isn't allowed for API routes", "It's a perfectly valid status, and often the right one."]
+    - ["404 doesn't reveal that the task exists", "Right. With 403, someone could try ids and learn which are real."]
+    - ["404 is faster to return", "Speed isn't the reason."]
+  answer: 1
+- q: "A new `password_hash` column is added to the user table. Which API is safe without further changes?"
+  kind: scenario
+  options:
+    - ["One that returns the database object directly", "The new column may go straight out to clients."]
+    - ["One that declares a `response_model` with only the public fields", "Right. Output is limited to the fields in the model, so new columns stay private until you add them."]
+    - ["One that removes `password` from the dictionary before returning it", "That removes `password`, not `password_hash`. Listing what's allowed is safer than listing what isn't."]
+  answer: 1
+- q: "Which status code fits a successful `POST /tasks` that creates a task?"
+  kind: concept
+  options:
+    - ["200", "It's not wrong, but it doesn't say that something new exists."]
+    - ["201", "Right. It means created, and the body usually holds the new task with its id."]
+    - ["204", "That means success with no body. The client would have no idea what the new id is."]
+  answer: 1

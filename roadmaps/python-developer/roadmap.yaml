@@ -1,0 +1,126 @@
+order: 3
+title: Python Developer Roadmap
+short: Python Developer
+heading: Learn Python by building with it
+description: A practical learning path for developers who want to learn Python, build APIs, automate tasks, work with databases and create AI applications.
+lead: "From installing Python properly to a tested, deployed API, then a first taste of AI, automation and data work. The full code samples were run before publishing, and you can see what they print."
+storageKey: roadmap_python_progress
+difficulty: Beginner to advanced
+weeksNote: 9 weeks of work
+hours: 7 to 11 hours a week
+checked: 2026-12-15
+audience:
+  - Complete beginners who want a clear order to follow
+  - Developers who know another language, including Apex and JavaScript
+  - Backend developers moving to FastAPI
+  - People heading for AI engineering who need solid Python first
+  - Anyone with a repetitive task that a script could do
+prerequisites:
+  - "A computer you can install software on. Windows, macOS and Linux all work."
+  - "No programming experience. If you have some, pick “I already program” below."
+  - "A free GitHub account, from week 5 onwards."
+skills: [Python, uv, Data structures, Big-O, OOP, Type hints, REST APIs, JSON and CSV, pytest, Ruff, Git, FastAPI, Pydantic, SQL, SQLAlchemy, asyncio, Docker, GitHub Actions, LLM APIs, MCP]
+builds:
+  - { title: Automation that runs itself, text: "Scripts that connect two systems, survive a bad network, and can be run twice without harm." }
+  - { title: A real backend, text: "A FastAPI service with sign-in, a database, migrations and tests." }
+  - { title: Data jobs, text: "Programs that clean and summarise files too big to open." }
+  - { title: A first AI app, text: "An assistant that answers from your own documents and says where the answer came from." }
+session:
+  file: tasks, a small API
+  lines:
+    - { t: in, s: "uv run pytest -q" }
+    - { t: out, s: "....F" }
+    - { t: out, s: "test_cannot_touch_someone_elses_task" }
+    - { t: out, s: "  expected 404, got 200" }
+    - { t: note, s: "# so that's the bug" }
+    - { t: in, s: "uv run pytest -q" }
+    - { t: out, s: "....." }
+    - { t: out, s: "5 passed" }
+tracks:
+  - id: beginner
+    title: I'm new to programming
+    text: "Take the chapters in order. Weeks 1 to 4 matter most, so don't rush them. Type the examples instead of pasting them."
+    start: getting-started
+  - id: developer
+    title: I already program
+    text: "Skim the first chapters for what's different in Python: environments, f-strings, comprehensions and the mutable default trap. Take their quizzes first. If you get 5 or more right, move on."
+    revise: [fundamentals, data-structures]
+    start: getting-started
+phases:
+  - { title: Python fundamentals, text: "Set up your tools, learn the language, and get comfortable with the containers everything else is built from." }
+  - { title: Writing better Python, text: "Split programs into parts, talk to other systems, and test what you write." }
+  - { title: Backend development, text: "Build an API, give it a database, and ship it." }
+  - { title: Python specialisations, text: "Try AI, automation and data work, then choose a direction." }
+weeks:
+  - title: Tools and first programs
+    phase: 1
+    hours: 6 to 8 hours
+    topics: [Installing Python, uv and environments, VS Code, Values and strings, Conditions]
+    objectives: ["Create a project that someone else can run", "Read a traceback and find the line"]
+    chapters: [getting-started, fundamentals]
+    tasks: ["watch:K5KVEU3aaeQ", "read:getting-started", "do:getting-started", "quiz:getting-started", "Type out every example in chapter 2, up to Conditions"]
+    done: "You can create a project with `uv`, add a package and run a program without looking up the commands."
+  - title: Loops, functions and errors
+    phase: 1
+    hours: 7 to 9 hours
+    topics: [Loops, Functions, Type conversion, Exceptions, Problem-solving]
+    objectives: ["Break a small problem into functions", "Handle bad input without crashing"]
+    chapters: [fundamentals]
+    tasks: ["read:fundamentals", "do:fundamentals", "quiz:fundamentals"]
+    done: "Your bill splitter survives anything you type into it."
+  - title: Choosing the right container
+    phase: 1
+    hours: 8 to 10 hours
+    topics: [Lists, dicts and sets, Stacks and queues, Sorting and searching, Big-O]
+    objectives: ["Choose a container and say why", "Spot code that won't scale"]
+    chapters: [data-structures]
+    tasks: ["watch:BgLTDT03QtU", "watch:ybe6EGe_wjo", "read:data-structures", "do:data-structures", "quiz:data-structures"]
+    done: "You can solve the two-sum problem without a nested loop, and explain its cost."
+  - title: Organising your code
+    phase: 2
+    hours: 8 to 10 hours
+    topics: [Arguments, Modules, Classes, Dataclasses, Type hints]
+    objectives: ["Split a script into modules", "Model data with dataclasses"]
+    chapters: [functions-modules-oop]
+    tasks: ["watch:ZDa-Z5JzLYM", "watch:RwH2UzC2rIo", "read:functions-modules-oop", "do:functions-modules-oop", "quiz:functions-modules-oop"]
+    done: "You've split a 40-line function into pieces, and the output hasn't changed."
+  - title: Files, APIs and automation
+    phase: 2
+    hours: 9 to 11 hours
+    topics: [CSV and JSON, HTTP, Authentication, Retries, Logging, Idempotency]
+    objectives: ["Call an API with timeouts and retries", "Write a script that's safe to run twice"]
+    chapters: [files-apis-automation]
+    tasks: ["watch:Xnbef8F_Yfc", "watch:yxa-DJuuTBI", "read:files-apis-automation", "do:files-apis-automation", "quiz:files-apis-automation", "project:automation-toolkit"]
+    done: "Your script adds nothing on the second run, and logs one clear line when the network is off."
+  - title: Tests and code quality
+    phase: 2
+    hours: 8 to 10 hours
+    topics: [pytest, Fixtures, Fakes, Debugging, Ruff, mypy, Git]
+    objectives: ["Test behaviour and boundaries", "Find a bug by halving the problem"]
+    chapters: [testing-quality]
+    tasks: ["watch:EgpLj86ZHFQ", "watch:828S-DMQog8", "read:testing-quality", "do:testing-quality", "quiz:testing-quality"]
+    done: "You broke your code on purpose, and a test noticed."
+  - title: APIs with FastAPI
+    phase: 3
+    hours: 9 to 11 hours
+    topics: [Routes, Validation, Dependencies, Sign-in, Testing an API]
+    objectives: ["Design routes with sensible status codes", "Stop one user from reaching another's data"]
+    chapters: [fastapi]
+    tasks: ["watch:iukOehU5aF4", "read:fastapi", "do:fastapi", "quiz:fastapi"]
+    done: "Your API has a passing test that proves one user can't change another's task."
+  - title: Databases, async and shipping it
+    phase: 3
+    hours: 11 to 14 hours
+    topics: [SQL, SQLAlchemy, Transactions, Migrations, asyncio, Docker, GitHub Actions]
+    objectives: ["Keep data safe when something fails halfway", "Build an image and check every push"]
+    chapters: [databases-async, packaging-deployment]
+    tasks: ["watch:oAkLSJNr5zY", "read:databases-async", "do:databases-async", "quiz:databases-async", "watch:bi0cKgmRuiA", "watch:R8_veQiYBjI", "read:packaging-deployment", "do:packaging-deployment", "quiz:packaging-deployment", "project:task-api"]
+    done: "A pull request on your task API gets a green check, and `docker run` starts it. This is the biggest week. Split it in two if you need to."
+  - title: Choosing a direction
+    phase: 4
+    hours: 8 to 12 hours
+    topics: [LLM APIs, Retrieval, MCP, Data processing, Scheduled jobs]
+    objectives: ["Call a model and check its answer", "Finish one small project in the area you liked most"]
+    chapters: [ai-automation]
+    tasks: ["read:ai-automation", "watch:zX3pMXmRaPE", "do:ai-automation", "quiz:ai-automation", "project:data-service", "project:ai-assistant", "project:mcp-server"]
+    done: "You've finished one of the three projects. The other two are optional."

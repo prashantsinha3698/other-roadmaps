@@ -1,0 +1,42 @@
+- q: "Which task gains most from a subagent?"
+  kind: scenario
+  options:
+    - ["Renaming a variable in the file you're discussing", "The main session knows all about it already. A subagent would have to start from nothing."]
+    - ["Searching 2,000 files for uses of an old function", "Right. Lots of noise and a short conclusion. That's the ideal case."]
+    - ["A hard design question you want a cleverer answer to", "It's generally the same model with less background."]
+  answer: 1
+- q: "Your reviewer agent sometimes edits files. What's the reliable fix?"
+  kind: scenario
+  options:
+    - ["Add “NEVER edit files” to its instructions", "It helps, but it's still only a request."]
+    - ["Give it only `Read, Grep, Glob`", "Right. It can't use a tool that it doesn't have."]
+    - ["Review its edits afterwards", "Then it's a second writer, and you've lost your independent check."]
+  answer: 1
+- q: "Why give the reviewer the spec rather than your explanation of what you built?"
+  kind: concept
+  options:
+    - ["The spec is shorter", "It might not be. The reason is independence."]
+    - ["Your explanation brings your assumptions with it", "Right. The reviewer should find out for itself whether the code does what was asked."]
+    - ["Subagents can't read explanations", "They can. That's the problem."]
+  answer: 1
+- q: "Two subagents each add a field to the same class at the same time, in the same folder. What's likely?"
+  kind: scenario
+  options:
+    - ["Claude Code merges both edits", "Don't count on it. One may overwrite the other, or be working from an old version."]
+    - ["One change is lost, or the parts don't fit together", "Right. Separate the files and use worktrees, or have one writer do both."]
+    - ["They'll agree on it by message", "Ordinary subagents report back to the main session. They don't negotiate a design."]
+  answer: 1
+- q: "Three subagents all say that the fix is correct. How sure can you be?"
+  kind: scenario
+  options:
+    - ["Very sure, since they're independent", "They're the same model, so they can share the same blind spot."]
+    - ["Less sure than with a test that fails without the fix and passes with it", "Right. Evidence beats a vote."]
+    - ["Not at all. Agents' reviews are useless", "They do find real problems. Just treat them as leads to check."]
+  answer: 1
+- q: "A research agent's report looks thorough, but it missed the main file. What would have made that easier to notice?"
+  kind: scenario
+  options:
+    - ["A longer report", "Length can hide a gap just as well."]
+    - ["Asking it to list what it read and what it couldn't find", "Right. Then you can see what's missing."]
+    - ["Running it on a larger model", "It may miss less, and you still wouldn't see what it missed."]
+  answer: 1

@@ -1,0 +1,325 @@
+- id: "D7_ipDqhtwk"
+  title: "How We Build Effective Agents: Barry Zhang, Anthropic"
+  creator: "AI Engineer"
+  seconds: 909
+  published: 2025-04-04
+  level: beginner
+  why: "A short talk by one of the authors of “Building effective agents”, on when an agent is worth it."
+  checked: 2026-12-15
+  uses:
+  - chapter: llms-and-agents
+    role: primary
+    note: "Note which conditions have to be met before you build an agent."
+  - chapter: agent-patterns
+    role: deeper
+    note: "Watch it again, and think of one of your own tasks."
+- id: "LPZh9BOjkQs"
+  title: "Large Language Models explained briefly"
+  creator: "3Blue1Brown"
+  seconds: 478
+  published: 2024-11-20
+  level: beginner
+  why: "A visual explanation of what a language model does, if you haven't seen one yet."
+  checked: 2026-12-15
+  uses:
+  - chapter: llms-and-agents
+    role: deeper
+    note: "For the part on what the model itself does."
+- id: "bTMPwUgLZf0"
+  title: "Build an AI Agent From Scratch in Python - Tutorial for Beginners"
+  creator: "Tech With Tim"
+  seconds: 2059
+  published: 2025-03-14
+  level: beginner
+  why: "A complete first agent in Python, built step by step."
+  caution: "From early 2025, so check library versions and model names before you copy code."
+  checked: 2026-12-15
+  uses:
+  - chapter: llms-and-agents
+    role: deeper
+    note: "See a real model in the loop that this chapter runs with a scripted one."
+- id: "XSZP9GhhuAc"
+  title: "Prompting for Agents | Code w/ Claude"
+  creator: "Anthropic"
+  seconds: 1767
+  published: 2025-07-31
+  level: beginner
+  why: "On prompts for agents in particular, and not for chats."
+  caution: "From mid-2025. Some details about models have changed since."
+  checked: 2026-12-15
+  uses:
+  - chapter: prompting-agents
+    role: primary
+    note: "Compare the advice with your own instructions."
+- id: "BwXremQ-i6I"
+  title: "Context Engineering for AI Agents: 4 Failure Modes to Avoid"
+  creator: "IBM Technology"
+  seconds: 620
+  published: 2026-10-15
+  level: beginner
+  why: "Names four ways in which a context goes wrong, in ten minutes."
+  checked: 2026-12-15
+  uses:
+  - chapter: prompting-agents
+    role: deeper
+    note: "Match each failure with one you've seen yourself."
+- id: "uhJJgc-0iTQ"
+  title: "Building more effective AI agents"
+  creator: "Anthropic"
+  seconds: 1138
+  published: 2025-10-17
+  level: intermediate
+  why: "A conversation with a co-author of “Building effective agents” about how agents have changed since."
+  checked: 2026-12-15
+  uses:
+  - chapter: agent-patterns
+    role: primary
+    note: "The parts on workflows and on simple architectures begin at 6:40."
+- id: "aHCDrAbH_go"
+  title: "Building Effective Agents with LangGraph"
+  creator: "LangChain"
+  seconds: 1909
+  published: 2025-01-27
+  level: intermediate
+  why: "Builds the common patterns one after another as graphs."
+  caution: "From January 2025, so LangGraph's API has moved on. Watch it for the patterns."
+  checked: 2026-12-15
+  uses:
+  - chapter: agent-patterns
+    role: deeper
+    start: "5:00"
+    end: "24:00"
+    note: "Chain, parallel steps, routing, supervisor and evaluator."
+  - chapter: frameworks
+    role: deeper
+    note: "The same patterns, seen as LangGraph code."
+- id: "h8gMhXYAv1k"
+  title: "What is Tool Calling? Connecting LLMs to Your Data"
+  creator: "IBM Technology"
+  seconds: 296
+  published: 2025-01-13
+  level: beginner
+  why: "Five minutes on who does what in a tool call."
+  checked: 2026-12-15
+  uses:
+  - chapter: tool-calling
+    role: primary
+    note: "Afterwards, explain to somebody who runs the tool."
+- id: "s0S38lz6O7M"
+  title: "How AI Agents Use Tools: Function Calling & MCP | Stanford CS329Z Lecture 4 with Diyi Yang"
+  creator: "Stanford Online"
+  seconds: 4755
+  published: 2026-11-12
+  level: advanced
+  why: "A university lecture that covers tools from training to MCP."
+  caution: "More than an hour, and more theory than you need to get started."
+  checked: 2026-12-15
+  uses:
+  - chapter: tool-calling
+    role: deeper
+    note: "For the background: how models learn to call tools."
+- id: "uWLJAtMOVT0"
+  title: "LangGraph Crash Course - Agent Workflows in Python"
+  creator: "NeuralNine"
+  seconds: 3193
+  published: 2026-05-29
+  level: intermediate
+  why: "An introduction to LangGraph from 2026, with code to type along."
+  checked: 2026-12-15
+  uses:
+  - chapter: frameworks
+    role: primary
+    note: "Look for state, nodes and edges. You know the rest already."
+- id: "D8ZcOC0lOZs"
+  title: "OpenAI Agents SDK Crash Course - Agent Workflows in Python"
+  creator: "NeuralNine"
+  seconds: 3966
+  published: 2026-10-26
+  level: intermediate
+  why: "An introduction to the OpenAI Agents SDK in Python."
+  checked: 2026-12-15
+  uses:
+  - chapter: frameworks
+    role: deeper
+    note: "Compare how little code it needs, and what you no longer see."
+- id: "f4mI3d-nTrI"
+  title: "MCP Was Wrong From The Start (They Just Fixed It)"
+  creator: "Better Stack"
+  seconds: 412
+  published: 2026-08-08
+  level: intermediate
+  why: "Seven minutes on why the 2026 version of MCP dropped sessions."
+  caution: "The title exaggerates. The explanation of the change is what matters here."
+  checked: 2026-12-15
+  uses:
+  - chapter: mcp-fundamentals
+    role: primary
+    start: "0:22"
+    end: "5:51"
+    note: "What was a problem before, and how it works now."
+- id: "mYKMwZcGynw"
+  title: "[Session] Intro to OAuth for MCP Servers with Aaron Parecki, Okta"
+  creator: "Agentic AI Foundation"
+  seconds: 1164
+  published: 2025-05-31
+  level: advanced
+  why: "An introduction to OAuth for MCP servers by a well-known OAuth expert."
+  caution: "From May 2025. The principles hold, but client registration has changed since."
+  checked: 2026-12-15
+  uses:
+  - chapter: mcp-fundamentals
+    role: deeper
+    note: "For the part on signing in: who issues tokens, and who checks them."
+- id: "zX3pMXmRaPE"
+  title: "Build an MCP Server in Python (SDK v2) – Full Beginner Tutorial"
+  creator: "Back To Code"
+  seconds: 707
+  published: 2026-10-15
+  level: intermediate
+  why: "A small server with version 2 of the Python SDK, with tests in memory. Older tutorials show version 1."
+  checked: 2026-12-15
+  uses:
+  - chapter: building-mcp-servers
+    role: primary
+    note: "Type along, then add the confirmation from this chapter."
+- id: "5RYhM8Vj3qw"
+  title: "What CIMD Means for MCP: Safer OAuth Without DCR — Max Gerber (Stytch)"
+  creator: "Agentic AI Foundation"
+  seconds: 1350
+  published: 2025-11-10
+  level: advanced
+  why: "Explains Client ID Metadata Documents, which replace dynamic registration."
+  checked: 2026-12-15
+  uses:
+  - chapter: building-mcp-servers
+    role: deeper
+    note: "Only needed if you run a remote server for unknown clients."
+- id: "CEvIs9y1uog"
+  title: "Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic"
+  creator: "AI Engineer"
+  seconds: 982
+  published: 2025-12-08
+  level: intermediate
+  why: "Two Anthropic engineers explain why know-how should be separate from the agent."
+  checked: 2026-12-15
+  uses:
+  - chapter: skills-memory-subagents
+    role: primary
+    note: "Which procedure in your work would be a good Skill?"
+- id: "aYfZN8t6AQs"
+  title: "Agent Memory EXPLAINED - Complete Architecture"
+  creator: "Hugging Face"
+  seconds: 1713
+  published: 2026-08-16
+  level: intermediate
+  why: "A detailed look at how one memory product, Mem0, is built."
+  caution: "It's about one product. Look at the ideas, and not only at that tool."
+  checked: 2026-12-15
+  uses:
+  - chapter: skills-memory-subagents
+    role: deeper
+    note: "Compare its kinds of memory with the table in this chapter."
+- id: "XvKiTfd6Xvo"
+  title: "The Complete Guide to Hybrid Search in RAG (BM25 + Embeddings + Reranker)"
+  creator: "Dave Ebbelaar"
+  seconds: 3557
+  published: 2026-05-14
+  level: intermediate
+  why: "Builds hybrid search with reranking, and measures each step."
+  checked: 2026-12-15
+  uses:
+  - chapter: rag-agents
+    role: primary
+    start: "10:05"
+    end: "49:36"
+    note: "BM25, meaning search, combining both, and reranking."
+- id: "r0Dciuq0knU"
+  title: "Top 3 RAG Retrieval Strategies: Sparse, Dense, & Hybrid Explained"
+  creator: "IBM Technology"
+  seconds: 508
+  published: 2025-10-20
+  level: beginner
+  why: "Three kinds of search compared, in eight minutes."
+  checked: 2026-12-15
+  uses:
+  - chapter: rag-agents
+    role: deeper
+    note: "If the hour-long video is too much to begin with."
+- id: "IPu3HwtQb18"
+  title: "How Anthropic Builds Multi-Agent Systems: Patterns and Pitfalls"
+  creator: "Databricks Events"
+  seconds: 1075
+  published: 2026-08-25
+  level: advanced
+  why: "Patterns and pitfalls from Anthropic's own multi-agent systems."
+  checked: 2026-12-15
+  uses:
+  - chapter: multi-agent-systems
+    role: primary
+    note: "Note when they advise against several agents."
+- id: "B_0TNuYi56w"
+  title: "Hierarchical multi-agent systems with LangGraph"
+  creator: "LangChain"
+  seconds: 715
+  published: 2025-02-12
+  level: advanced
+  why: "Shows how supervisors can lead other supervisors, in LangGraph."
+  caution: "From February 2025, so some function names are out of date."
+  checked: 2026-12-15
+  uses:
+  - chapter: multi-agent-systems
+    role: deeper
+    note: "Ask yourself whether you'd really need the second level."
+- id: "obfPzbapMIM"
+  title: "Evals for High-Stakes AI Agents — Doneyli De Jesus & Annabell Schäfer, Langfuse"
+  creator: "AI Engineer"
+  seconds: 3212
+  published: 2026-10-18
+  level: advanced
+  why: "A talk about evaluating agents where mistakes are expensive."
+  checked: 2026-12-15
+  uses:
+  - chapter: evaluation-guardrails
+    role: primary
+    start: "5:01"
+    end: "30:07"
+    note: "From traces to a test set."
+- id: "8yI10AgOevQ"
+  title: "Free AI Hacking Course: Indirect Prompt Injection (+FREE LABS)"
+  creator: "NahamSec"
+  seconds: 2346
+  published: 2026-08-03
+  level: intermediate
+  why: "A security researcher shows indirect prompt injection, with labs for practice."
+  caution: "Use the techniques only on your own systems and on the labs provided."
+  checked: 2026-12-15
+  uses:
+  - chapter: evaluation-guardrails
+    role: deeper
+    note: "See an attack from the attacker's side."
+- id: "8kMaTybvDUw"
+  title: "12-Factor Agents: Patterns of reliable LLM applications — Dex Horthy, HumanLayer"
+  creator: "AI Engineer"
+  seconds: 1025
+  published: 2025-07-03
+  level: intermediate
+  why: "Principles for agents as ordinary, reliable software."
+  caution: "From mid-2025, and the principles aren't tied to a framework."
+  checked: 2026-12-15
+  uses:
+  - chapter: deploying-agents
+    role: primary
+    note: "Pay attention to state, pausing and resuming."
+- id: "2HjnQlnA5eY"
+  title: "Temporal in 7 Minutes - the TL;DR Intro"
+  creator: "Temporal"
+  seconds: 426
+  published: 2022-02-14
+  level: intermediate
+  why: "What a workflow engine does, in seven minutes."
+  caution: "From 2022, before agents. The idea of durable execution hasn't changed."
+  checked: 2026-12-15
+  uses:
+  - chapter: deploying-agents
+    role: deeper
+    note: "Compare it with the job table in this chapter."

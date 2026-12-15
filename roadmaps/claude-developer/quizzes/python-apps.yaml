@@ -1,0 +1,47 @@
+- q: "Why should only one module import `anthropic`?"
+  kind: concept
+  options:
+    - ["Importing it twice creates two clients", "Python imports a module once. It's about structure, not about imports."]
+    - ["You can replace it in tests, and add logging or change models in one place", "Right. The rest of the app depends on your own small interface."]
+    - ["The SDK isn't thread-safe", "You can share a client. That isn't the reason."]
+  answer: 1
+- q: "What's the problem here?"
+  kind: code
+  code: |
+    @app.post("/ask")
+    async def ask(body: Question):
+        client = anthropic.AsyncAnthropic()
+        return await client.messages.create(...)
+  options:
+    - ["It creates a new client and connections for every request", "Right. Create one at startup and share it. It also returns the raw API response to the user."]
+    - ["`await` isn't allowed in a route", "It's fine in an `async def` route."]
+    - ["It should use the sync client", "In an `async def` route, that would block everyone."]
+  answer: 0
+- q: "A streamed answer breaks off halfway because of a network error. What status code does the browser see?"
+  kind: scenario
+  options:
+    - ["500", "The status went out before the first word. It can't be changed afterwards."]
+    - ["200", "Right. So send an error event inside the stream, and let the page mark the answer as incomplete."]
+    - ["503", "That would have to be sent before the stream started."]
+  answer: 1
+- q: "Which log line is the best one for every model call?"
+  kind: scenario
+  options:
+    - ["The complete prompt and answer", "Useful for debugging, but it fills your logs with customers' private text."]
+    - ["Request id, model, prompt version, tokens, time and stop reason", "Right. It answers most questions about cost and failures, and contains nothing private."]
+    - ["Only errors", "Then you can't see cost, slow calls, or answers that were cut off."]
+  answer: 1
+- q: "Your test suite calls the real API on every push, and fails about once a week for no clear reason. What should you change?"
+  kind: scenario
+  options:
+    - ["Retry failed tests", "That hides real failures as well."]
+    - ["Use a fake model for code tests, and run evals separately when prompts change", "Right. One kind checks your code and must be exact. The other measures answers and gives a score."]
+    - ["Remove the tests that fail", "You'd lose the check along with the noise."]
+  answer: 1
+- q: "An assistant reads the CRM with an admin account. Any employee can use it. What's the risk?"
+  kind: scenario
+  options:
+    - ["It may be slow", "Possibly. That isn't the serious problem."]
+    - ["People can ask it for records that they aren't allowed to open", "Right. Fetch data with the rights of the person asking."]
+    - ["The CRM could reject the admin account", "It'll happily accept it. That's the trouble."]
+  answer: 1

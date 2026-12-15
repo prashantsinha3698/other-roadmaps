@@ -1,0 +1,61 @@
+- q: "What does this print?"
+  kind: output
+  code: |
+    print(9 // 2, 9 % 2, 9 / 3)
+  options:
+    - ["`4 1 3`", "Close, but `/` always gives a float, even when it divides evenly."]
+    - ["`4 1 3.0`", "Right. `//` rounds down, `%` gives the remainder, and `/` always gives a float."]
+    - ["`4.5 1 3`", "`4.5` would be `9 / 2`. Two slashes round down."]
+  answer: 1
+- q: "Someone types `5` at this prompt. What is printed?"
+  kind: output
+  code: |
+    age = input("Age? ")
+    print(age * 2)
+  options:
+    - ["`10`", "That needs `int(age)` first. `input()` always gives you text."]
+    - ["`55`", "Right. `age` is the string `\"5\"`, and multiplying a string repeats it."]
+    - ["A `TypeError`", "Multiplying a string by a whole number is allowed. Adding a number to it would be a `TypeError`."]
+  answer: 1
+- q: "A function calculates a total and ends with `print(total)`. Another part of the program needs the total to work out tax. What's the fix?"
+  kind: scenario
+  options:
+    - ["Read the total back from the screen output", "Printed text is gone as far as your program is concerned."]
+    - ["Make `total` a global variable", "It works, but now any part of the program can change it, which makes bugs hard to trace."]
+    - ["Return the total, and let the caller print it", "Right. A returned value can be printed, taxed, stored or tested."]
+  answer: 2
+- q: "What's wrong with this code?"
+  kind: code
+  code: |
+    try:
+        amount = float(text)
+        save_to_database(amount)
+        send_receipt(amount)
+    except:
+        print("Please enter a number")
+  options:
+    - ["Nothing. It handles every possible problem", "It hides them. If the database is down, the person is told to enter a number."]
+    - ["It catches every error from three different lines and blames the input for all of them", "Right. Keep only `float(text)` in the `try`, and catch `ValueError`."]
+    - ["`float` can't raise an error, so `try` isn't needed", "`float(\"abc\")` raises `ValueError`."]
+  answer: 1
+- q: "How many times does the body of `for i in range(2, 6):` run?"
+  kind: concept
+  options:
+    - ["4", "Right. It runs for 2, 3, 4 and 5. The end value is left out."]
+    - ["5", "That would include 6. `range` stops before its end value."]
+    - ["6", "That's `range(6)`, which starts from 0."]
+  answer: 0
+- q: "Why does `0.1 + 0.2 == 0.3` give `False`?"
+  kind: concept
+  options:
+    - ["A bug in Python that a later version fixes", "It's how binary floating point works in nearly every language, so there's nothing to fix."]
+    - ["0.1 and 0.2 can't be stored exactly in binary, so the sum is very slightly off", "Right. Compare with `math.isclose`, and use whole units or `decimal` for money."]
+    - ["`==` only works for whole numbers", "It works for floats too. It just compares the exact stored values."]
+  answer: 1
+- q: "You need to ask for a password until it's right, with no limit on attempts. Which loop fits?"
+  kind: scenario
+  options:
+    - ["`for attempt in range(3)`", "That stops after three tries. Sensible in real life, but not what was asked."]
+    - ["`while`, ending when the password matches", "Right. You're waiting for something to change, and you don't know how many turns that takes."]
+    - ["Neither. Copy the `input()` line several times", "You'd have to guess how many copies are enough."]
+  answer: 1

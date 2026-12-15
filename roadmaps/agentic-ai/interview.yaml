@@ -1,0 +1,183 @@
+- q: "What's the difference between a workflow and an agent?"
+  group: beginner
+  chapter: llms-and-agents
+  answer: "In a workflow, my code decides the order of the steps, even if some of them use a model. In an agent, the model decides what to do next, based on the results so far. That makes it more flexible, but also harder to test and to predict."
+  why: "It gives a criterion that can be checked: who chooses the next step."
+  follow: "Give an example in which you'd turn an agent into a workflow."
+- q: "When would you advise against an agent?"
+  group: beginner
+  chapter: llms-and-agents
+  answer: "If the steps are always the same, if rules describe the task completely, or if nobody would notice a mistake. Then code, one call or a workflow is cheaper and more reliable."
+  why: "It shows judgement. Many candidates only list advantages."
+  follow: "What would have to change for an agent to make sense after all?"
+- q: "A model “calls a function”. What really happens?"
+  group: beginner
+  chapter: tool-calling
+  answer: "It produces a structured request with a name and arguments. My program checks it, runs the function, and sends the result back. The model never runs anything itself."
+  why: "Responsibility stays with the program, and that's the point of the question."
+  follow: "Which checks come before the function runs?"
+- q: "Explain host, client and server in MCP."
+  group: beginner
+  chapter: mcp-fundamentals
+  answer: "The host is the AI application that people use, and it's in charge. For each server it has a client that handles the connection. The server offers tools, resources and prompts, and sees only the calls that are made to it."
+  why: "It includes what the server does *not* see."
+  follow: "Where does the user's approval belong?"
+- q: "What is progressive disclosure in Agent Skills?"
+  group: beginner
+  chapter: skills-memory-subagents
+  answer: "Only the name and description are always in the context. The instructions are loaded when the task fits, and references or scripts only when a step needs them. So many Skills cost little."
+  why: "It explains the purpose, which is saving context."
+  follow: "Why is a Skill not used although it would fit?"
+- q: "How do you choose between a chain, a router and a single agent?"
+  group: intermediate
+  chapter: agent-patterns
+  answer: "A chain if the steps are fixed. A router if there are clearly different kinds of requests. An agent if the next step depends on what was found. I start with the simplest one and test it, and I'd need numbers to justify more."
+  why: "It moves from simple to complex, and wants evidence."
+  follow: "How do you test a router?"
+- q: "What does idempotent mean, and why does it matter for agents?"
+  group: intermediate
+  chapter: tool-calling
+  answer: "Doing it twice has the same effect as doing it once. Agents repeat calls after timeouts or a restart. Without a fixed key for each action, that leads to two payments or two emails. My code creates the key, and not the model."
+  why: "It connects the term with real failures."
+  follow: "A payment times out. What exactly do you do?"
+- q: "What would make you use LangGraph, and what wouldn't?"
+  group: intermediate
+  chapter: frameworks
+  answer: "I'd use it for long runs with pauses, branches and resuming after a crash. I wouldn't for three fixed steps, where plain code is clearer. And I'd keep my tools free of its imports, so that I could change later."
+  why: "It names a need, a limit and a way out."
+  follow: "What happens to a step that's interrupted when the run resumes?"
+- q: "How do you make sure that a user confirms a change in MCP?"
+  group: intermediate
+  chapter: building-mcp-servers
+  answer: "The server asks for it through elicitation, and the host shows the question. The confirmation isn't an argument of the tool, so the model can't supply it. The question contains facts from the system. If a host can't show it, the call fails."
+  why: "It's enforced by the protocol and code, and not by the prompt."
+  follow: "What's different about the function in the TypeScript SDK?"
+- q: "How do you check an agent's citations?"
+  group: intermediate
+  chapter: rag-agents
+  answer: "By code. Was the source really opened in this run, and does the quote appear in the stored text? If not, the claim goes back once and is then left out. Whether the conclusion follows from the quote needs a person or a second model."
+  why: "It separates what code can decide from what it can't."
+  follow: "What do you do about very short quotes?"
+- q: "A long run gets worse and worse. What do you do?"
+  group: intermediate
+  chapter: prompting-agents
+  answer: "I look at the complete context at that step. Usually it's full of old tool results, or an early mistake is carried along. I return less from tools, clear old results, keep notes outside, and if necessary start again with the facts."
+  why: "It looks at the evidence first, and then has several measures."
+  follow: "What does trimming do to prompt caching?"
+- q: "What's the lethal trifecta, and how do you design around it?"
+  group: advanced
+  chapter: evaluation-guardrails
+  answer: "Access to private data, text from strangers, and a way to send something out. Together they let a hidden instruction steal data. I remove one of the three, for example by separating the agent that reads email from the one that can send, or by blocking sending once both others were used."
+  why: "It doesn't rely on detecting the attack."
+  follow: "Why can an image in an answer be a way out?"
+- q: "How do you evaluate something that behaves differently each time?"
+  group: advanced
+  chapter: evaluation-guardrails
+  answer: "I check the state of the system after the run, run each task several times, and report a rate. Critical cases have their own limit of 100%. I compare with the last version, and read the traces of the failures."
+  why: "It covers results, variation and critical cases."
+  follow: "How many runs are enough to notice a small improvement?"
+- q: "How does a long-running agent survive a crash?"
+  group: advanced
+  chapter: deploying-agents
+  answer: "Each step is saved with its result before the next one starts. A worker holds a lease on the job, and when it runs out, another one takes over and skips the finished steps. Writing actions have a fixed key, because the crash can come between doing and saving."
+  why: "The last sentence is what separates a complete answer from a nearly complete one."
+  follow: "What if the model decides differently after the restart?"
+- q: "Your team wants a system of six agents. What do you ask?"
+  group: advanced
+  chapter: multi-agent-systems
+  answer: "What did one agent with good tools achieve, in numbers? Which parts are really independent? What does each hand-over contain? What happens if one fails? Who has the budget? If the first answer is missing, I'd start there."
+  why: "It asks for a comparison before anything is built."
+  follow: "For which reason would you use two agents even if one could do it?"
+- q: "Your support agent sent a customer another customer's address. What do you do?"
+  group: scenario
+  chapter: evaluation-guardrails
+  answer: "Stop it first: block the tool or the whole agent. Then find out from the traces how it happened and who else is affected, and involve whoever is responsible for data protection. Fix it in code, by taking the customer from the session, and add the case to the evaluation as critical."
+  why: "It goes from damage control to the cause, and to prevention. And it involves others."
+  follow: "Which information would you want to have in the trace?"
+- q: "Overnight, your agent used a whole month's budget. How do you prevent that from now on?"
+  group: scenario
+  chapter: deploying-agents
+  answer: "Limits for each run, each user and each day, plus one with the provider. Detection of repeated identical calls. An alert at a part of the daily budget, when somebody can still react. And I'd look at the traces for what started it."
+  why: "Several levels, because each one can fail."
+  follow: "What should users see when the daily limit is reached?"
+- q: "A colleague wants to install a public MCP server that promises “access to everything”. What do you say?"
+  group: scenario
+  chapter: mcp-fundamentals
+  answer: "I'd ask who runs it, what it can see and change, and with whose rights. Its descriptions and results go into our model's context, and its “read only” is only a claim. I'd look at the code, pin the version, limit its rights, and try it with test data first."
+  why: "It's specific about the risks, and offers a way forward instead of only saying no."
+  follow: "Which combination with other servers would worry you?"
+- q: "Write an agent loop without a framework. Which limits do you build in?"
+  group: coding
+  chapter: llms-and-agents
+  lang: python
+  code: |-
+    def run(goal, model, call_tool, max_steps=10, budget=0.50):
+        history, spent, last = [{"role": "user", "content": goal}], 0.0, None
+        for _ in range(max_steps):
+            reply = model(history)
+            spent += reply.cost
+            if reply.tool is None:
+                return reply.text
+            if spent >= budget:
+                return "Stopped: budget used up."
+            request = (reply.tool, reply.args)
+            if request == last:
+                return "Stopped: the same call twice in a row."
+            last = request
+            history.append({"role": "assistant", "tool": reply.tool, "args": reply.args})
+            history.append({"role": "tool", "content": call_tool(*request)})
+        return "Stopped: too many steps."
+  answer: "Steps, cost and repetition. `call_tool` checks name, arguments and rights, and returns errors as text. The caller gets a clear reason if the run was stopped."
+  why: "The loop itself is easy. The question is really about how it ends."
+  follow: "How would you save the progress, so that the run can continue after a crash?"
+- q: "Write a function that lets a writing tool run only with an approval for exactly these details."
+  group: coding
+  chapter: evaluation-guardrails
+  lang: python
+  code: |-
+    import hashlib
+    import json
+
+
+    def fingerprint(tool, args):
+        text = json.dumps([tool, args], sort_keys=True)
+        return hashlib.sha256(text.encode()).hexdigest()
+
+
+    class Approvals:
+        def __init__(self, clock, seconds=3600):
+            self.clock, self.seconds, self.open = clock, seconds, {}
+
+        def grant(self, user, tool, args):          # called by your interface, never by the model
+            self.open[user, fingerprint(tool, args)] = self.clock() + self.seconds
+
+        def use(self, user, tool, args):
+            until = self.open.pop((user, fingerprint(tool, args)), 0)
+            return self.clock() < until
+  answer: "The approval belongs to a user, a tool and the exact arguments. It expires, and it can be used only once. If the amount changes, the fingerprint no longer matches."
+  why: "It covers the four typical gaps: a different person, different details, too late, and used twice."
+  follow: "Your service runs on several servers. What has to change?"
+- q: "This function runs three researchers. What's wrong with it, and how do you improve it?"
+  group: coding
+  chapter: multi-agent-systems
+  lang: python
+  code: |-
+    # before
+    async def research(tasks, worker):
+        return [await worker(task) for task in tasks]
+
+    # after
+    async def research(tasks, worker, seconds=60):
+        async def one(task):
+            try:
+                return task, await asyncio.wait_for(worker(task), seconds), None
+            except Exception as error:
+                return task, None, type(error).__name__
+
+        results = await asyncio.gather(*(one(task) for task in tasks))
+        found = {task: result for task, result, error in results if error is None}
+        missing = {task: error for task, _, error in results if error is not None}
+        return found, missing
+  answer: "It runs them one after another, has no time limit, and one failure loses everything. The new version runs in parallel, limits the time, and returns what's missing, so that the report can name it."
+  why: "It notices the hidden sequence, and treats failure as a normal result."
+  follow: "There are 200 tasks. What do you add?"
