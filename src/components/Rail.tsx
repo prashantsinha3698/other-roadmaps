@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { Award, BookOpen, Bookmark, Compass, FolderGit2, Home, Library, ListChecks, MessagesSquare, PanelLeft, Search, Video, X, type LucideIcon } from "lucide-react";
 import { overall } from "@/lib/progress";

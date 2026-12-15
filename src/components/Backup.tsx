@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { X } from "lucide-react";
 import { backupData, chapterDone, decodeBackup, emptyProgress, encodeBackup, mergeProgress, overall, phaseProgress, quizScore, weekProgress } from "@/lib/progress";
 import { useRoadmap } from "./RoadmapProvider";

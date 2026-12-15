@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Crumbs, Rich } from "@/components/Bits";
 import { OverallLine, WeekCard } from "@/components/Progress";
 import { roadmapFrom, type RoadmapParams } from "@/lib/params";

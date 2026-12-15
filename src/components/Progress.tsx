@@ -2,7 +2,7 @@
 /** Small pieces that read or change saved progress. */
 
 import { useEffect, useId, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, Bookmark, BookmarkCheck, Check, ChevronDown } from "lucide-react";
 import { chapterDone, chapterParts, currentWeek, nextSteps, overall, phaseProgress, weekProgress, type Mark } from "@/lib/progress";
 import { taskLabels, type TaskKind } from "@/lib/tasks";

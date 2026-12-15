@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Crumbs, fmtMinutes, levels } from "@/components/Bits";
 import FilterList from "@/components/FilterList";
 import { ChapterState } from "@/components/Progress";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getRoadmaps } from "@/lib/content";
 import { site } from "@/lib/site";
 

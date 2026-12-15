@@ -1,5 +1,5 @@
 /** Server-rendered pieces shared by pages. */
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import type { Project, Roadmap } from "@/lib/content";
 import { inline, renderCode } from "@/lib/markdown";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getRoadmaps } from "@/lib/content";
 
 export default function NotFound() {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ProjectCard, Rich } from "@/components/Bits";
 import { LastVisited, NextUp, StartButton, TrackPicker, Trail } from "@/components/Progress";
 import { roadmapFrom, type RoadmapParams } from "@/lib/params";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { Crumbs, levels, Rich } from "@/components/Bits";
 import { BookmarkButton, DoneButton, ProjectState, StepCheck, Visit } from "@/components/Progress";
