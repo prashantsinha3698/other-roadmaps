@@ -1,0 +1,40 @@
+- q: "In Compose, the API reports “connection refused” for `localhost:5432`. The database is running. Why?"
+  kind: scenario
+  options:
+    - ["PostgreSQL needs a password", "A wrong password gives a different error, after the connection is made."]
+    - ["Inside the API's container, `localhost` is that container", "Right. Use the name of the service, `db:5432`."]
+    - ["The port has to be opened with `ports:`", "That's only for access from outside. Services in the same network don't need it."]
+  answer: 1
+- q: "Why does this Dockerfile rebuild so slowly?"
+  kind: code
+  lang: docker
+  code: |
+    COPY . .
+    RUN uv sync --locked
+    CMD ["uvicorn", "app:app"]
+  options:
+    - ["Each code change also makes Docker install the packages again", "Right. Copy the lock file, install, and only then copy the code."]
+    - ["`CMD` has to come first", "`CMD` only sets the start command, and takes no time."]
+    - ["`uv sync` ignores the cache", "uv is fast. The layer above it changed, so Docker has to run it."]
+  answer: 0
+- q: "You delete an API key in the last line of the Dockerfile. Is it safe to publish the image?"
+  kind: scenario
+  options:
+    - ["Yes, the file is gone", "It isn't in the last layer. It's still in the one before."]
+    - ["Yes, if the registry is private", "Then everyone with access to the registry has your key."]
+    - ["No. Anyone can read the earlier layers", "Right. Use a build secret, which is never stored in a layer. And replace the key now."]
+  answer: 2
+- q: "What happens to the database after `docker compose down` followed by `docker compose up`?"
+  kind: concept
+  options:
+    - ["It's empty, because the container was deleted", "The container was deleted, but the data is in the volume."]
+    - ["All data is still there, thanks to the named volume", "Right. Only `down -v` removes it."]
+    - ["Compose restores it from a backup", "There isn't one, unless you make it."]
+  answer: 1
+- q: "A container stops again and again with exit code 137. What's the first suspicion?"
+  kind: scenario
+  options:
+    - ["An exception in the Python code", "That usually gives exit code 1, with a traceback in the log."]
+    - ["A wrong start command", "That's 127 or 126."]
+    - ["It ran out of memory and was killed", "Right. 137 is 128 + 9, for the kill signal. `docker inspect` shows `OOMKilled`."]
+  answer: 2

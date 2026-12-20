@@ -1,0 +1,38 @@
+- q: "A payment provider sends the same webhook three times. What should your route answer to the second and third?"
+  kind: scenario
+  options:
+    - ["409 Conflict", "Many senders treat any error as “not delivered” and keep trying for days."]
+    - ["200, without doing the work again", "Right. You have the event, and that's all the sender wants to know. The unique event id prevents a second effect."]
+    - ["Nothing, and close the connection", "That counts as a failure, so it comes a fourth time."]
+  answer: 1
+- q: "What's the risk in these two lines?"
+  kind: code
+  code: |
+    session.commit()
+    send_receipt.delay(order.id)
+  options:
+    - ["The job gets an id and not the whole order", "That's right the way it is. The job should load fresh data."]
+    - ["`delay` blocks until the email is sent", "It only puts the job in the queue."]
+    - ["If the process dies between them, the order exists and the receipt is never sent", "Right. The outbox pattern stores the message in the same transaction."]
+  answer: 2
+- q: "Why must a background job be safe to run twice?"
+  kind: concept
+  options:
+    - ["A worker can crash after the work, before it confirms the message", "Right. The queue can't know what happened, so it delivers again. Most queues promise “at least once”."]
+    - ["Because there are several workers", "Each message normally goes to one worker."]
+    - ["Because Python is slow", "Speed has nothing to do with it."]
+  answer: 0
+- q: "Your partner's API answers with 400 Bad Request. What should the retry logic do?"
+  kind: scenario
+  options:
+    - ["Try again with growing pauses", "The request will be just as wrong the next time."]
+    - ["Try again at once, up to 100 times", "That's how you get blocked."]
+    - ["Stop, record the request and the answer, and tell someone", "Right. A 4xx, apart from 408 and 429, means that the request has to change."]
+  answer: 2
+- q: "When does Kafka make sense instead of a simple task queue?"
+  kind: scenario
+  options:
+    - ["When you need to send emails in the background", "Celery with Redis does that with far less work."]
+    - ["When several systems read the same events, or must replay old ones", "Right. Kafka keeps the messages, and each reader has its own position."]
+    - ["Whenever a project is meant to look professional", "It has to be operated, and understood by whoever is on call."]
+  answer: 1

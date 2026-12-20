@@ -1,0 +1,35 @@
+- q: "Customers say that “Müller” looks like “MÃ¼ller” when they open your CSV in Excel. What do you change?"
+  kind: scenario
+  options:
+    - ["Remove all special characters from the names", "It's their name. Fix the file."]
+    - ["Write the file with the encoding `utf-8-sig`", "Right. The mark at the start tells Excel that it's UTF-8."]
+    - ["Open it with `errors=\"ignore\"`", "That only matters when reading, and it deletes characters silently."]
+  answer: 1
+- q: "`cv2.imread(\"recipt.png\")` has a typo in the file name. What happens?"
+  kind: output
+  options:
+    - ["It returns `None`", "Right. The error comes later, somewhere else. Check for `None` right after reading."]
+    - ["It raises `FileNotFoundError`", "Pillow does that. OpenCV doesn't."]
+    - ["It returns an empty black image", "There's no image at all."]
+  answer: 0
+- q: "`page.extract_text()` gives an empty string for a PDF that clearly shows text. Why?"
+  kind: scenario
+  options:
+    - ["The file is damaged", "Then it wouldn't open, or would raise an error."]
+    - ["pypdf can read only the first page", "It reads every page."]
+    - ["The page is a scanned picture", "Right. There are no letters in it, only pixels. Render the page and run OCR."]
+  answer: 2
+- q: "Why blur an image before looking for shapes?"
+  kind: concept
+  options:
+    - ["It makes the file smaller", "The file size isn't the aim here."]
+    - ["It removes fine noise that would otherwise appear as many tiny shapes", "Right. The large outline survives, and the speckles don't."]
+    - ["OpenCV can't find sharp edges", "It can. It finds too many of them."]
+  answer: 1
+- q: "Your import reads 10,000 receipts with 97% accuracy. What makes it usable for accounting?"
+  kind: scenario
+  options:
+    - ["Nothing. It has to reach 100%", "No method does that, and neither do people."]
+    - ["Hiding the accuracy from the users", "They'll find out on their own, in an audit."]
+    - ["Checks that find doubtful values and send them to a person", "Right. Compare the sum, the date and the format. Errors that you know about can be handled."]
+  answer: 2

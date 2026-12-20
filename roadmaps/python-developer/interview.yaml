@@ -171,3 +171,199 @@
     @retry(TimeoutError, attempts=3)
     def fetch(): ...
   follow: "Which functions would be dangerous to put this on?"
+- q: "A server's disk is full. How do you find out why?"
+  group: intermediate
+  chapter: linux-bash
+  answer: "`df -h` shows which disk is full, and `du -xh --max-depth=1 / | sort -h` shows where the space went. It's usually logs, old images or uploads. If the sizes don't add up, a deleted file may still be held open by a process, and `lsof +L1` finds it."
+  why: "It goes from the general to the particular, and it includes the case that confuses people."
+  follow: "How do you stop it from happening again?"
+- q: "What's the difference between `git merge` and `git rebase`?"
+  group: beginner
+  chapter: git-github
+  answer: "Merge joins two histories with an extra commit, and leaves both as they were. Rebase moves my commits to the end of the other branch and gives them new ids, so the history is a straight line. I rebase my own branch before sharing it, and never one that others have already pulled."
+  why: "It names the consequence, and the rule that follows from it."
+  follow: "Somebody rebased a shared branch. How do you repair your copy?"
+- q: "What does `yield` do, and when would you use a generator?"
+  group: advanced
+  chapter: advanced-python
+  answer: "It turns the function into a generator. Each value is produced when it's asked for, and then the function pauses. That's useful for large files or endless streams, because only one item is in memory. The price is that you can go through it only once, and it has no length."
+  why: "It gives a use and a price, not just a definition."
+  follow: "What happens to a `with` block inside a generator that nobody finishes?"
+- q: "When do you use threads, processes or asyncio?"
+  group: advanced
+  chapter: concurrency-performance
+  answer: "It depends on what the program waits for. For thousands of network calls, asyncio. For a few blocking calls with a library that isn't async, threads. For calculation, processes, because in the normal build only one thread runs Python code at a time. First I'd measure whether it's waiting or calculating."
+  why: "It decides by the kind of work, and mentions measuring."
+  follow: "How does the free-threaded build change your answer?"
+- q: "You get an unknown coding problem. How do you begin?"
+  group: intermediate
+  chapter: algorithm-patterns
+  answer: "I repeat it in my own words, ask about size and special cases, and work through a small example by hand. Then I name a simple solution and its cost, and look for what's calculated twice. I only write code when the plan is clear, and then I test it with the example."
+  why: "It's a method that also works when you don't know the trick."
+  follow: "The interviewer says the input won't fit in memory. What changes?"
+- q: "Find the length of the longest part of a string without a repeated character."
+  group: coding
+  chapter: algorithm-patterns
+  answer: "A sliding window. I remember where each character was last seen. If it's inside the window, the window starts right after it. Each character is looked at once, so it's O(n)."
+  why: "It explains why the start never has to move back."
+  code: |
+    def longest(text: str) -> int:
+        last: dict[str, int] = {}
+        start = best = 0
+        for i, char in enumerate(text):
+            if last.get(char, -1) >= start:
+                start = last[char] + 1
+            last[char] = i
+            best = max(best, i - start + 1)
+        return best
+
+    print(longest("abcabcbb"), longest("abba"))   # 3 2
+  follow: "Why is `max` needed, or here the comparison with `start`? Try “abba”."
+- q: "Courses have prerequisites. In which order can you take them, or is it impossible?"
+  group: coding
+  chapter: trees-graphs-dp
+  answer: "It's a topological sort. I start with the courses that need nothing, take one, and release those that depended on it. If some are left at the end, there's a circle. The standard library has `graphlib` for this."
+  why: "It recognises the graph, handles the circle, and knows the library."
+  code: |
+    from graphlib import CycleError, TopologicalSorter
+
+    def order(needs: dict[str, set[str]]) -> list[str] | None:
+        try:
+            return list(TopologicalSorter(needs).static_order())
+        except CycleError:
+            return None
+
+    print(order({"b": {"a"}, "c": {"b"}}), order({"a": {"b"}, "b": {"a"}}))   # ['a', 'b', 'c'] None
+  follow: "How would you report which courses form the circle?"
+- q: "Explain dependency injection with an example from your own code."
+  group: advanced
+  chapter: software-design
+  answer: "A function gets what it needs from outside instead of creating it. A service that sends emails takes a sender as an argument. In production it's the real one, and in a test it's a list that collects messages. In Python, an argument and a `Protocol` are enough. I don't need a framework."
+  why: "It shows the benefit in a test, and doesn't make it more complicated than it is."
+  follow: "When is it too much?"
+- q: "What's the difference between `WHERE` and `HAVING`?"
+  group: intermediate
+  chapter: sql-postgresql
+  answer: "`WHERE` filters rows before they're grouped, and `HAVING` filters the groups afterwards. “Paid orders only” goes into `WHERE`, and “customers with more than five orders” into `HAVING`."
+  why: "One sentence each, and an example that needs both."
+  follow: "Why can't you use an alias from `SELECT` in `WHERE`?"
+- q: "A query that used to take 20 milliseconds now takes 8 seconds. What do you do?"
+  group: scenario
+  chapter: sql-postgresql
+  answer: "I run `EXPLAIN (ANALYZE, BUFFERS)` and look for the step where the estimate and the real number of rows are far apart, and for a sequential scan of a large table. Typical causes are a missing index, old statistics after a large import, or a function on the column that makes the index useless. I change one thing and measure again."
+  why: "It looks at the plan before it adds an index."
+  follow: "You add the index, and PostgreSQL doesn't use it. Why might that be?"
+- q: "When would you choose MongoDB, Redis or DynamoDB over PostgreSQL?"
+  group: intermediate
+  chapter: nosql-redis
+  answer: "PostgreSQL is my default, because it also does JSON and search. Redis comes next to it, for caches, rate limits and queues. DynamoDB, when I know the access patterns, the load is very large, and I'm on AWS anyway. MongoDB, when documents are really stored and read as a whole. I'd want to hear the questions we ask of the data first."
+  why: "It starts with a default and gives a reason for each exception."
+  follow: "What do you lose when you give up joins?"
+- q: "Where do you store a sign-in token in a browser app?"
+  group: advanced
+  chapter: web-security
+  answer: "Preferably in a cookie with `HttpOnly`, `Secure` and `SameSite`, so that JavaScript can't read it. In `localStorage`, any injected script could steal it. With cookies I have to think about CSRF, and `SameSite` together with a token for changes takes care of that."
+  why: "It weighs two attacks against each other instead of repeating a rule."
+  follow: "How do you sign out a user on all devices at once?"
+- q: "What's the N+1 problem in Django, and how do you solve it?"
+  group: intermediate
+  chapter: django
+  answer: "One query fetches 100 books, and then the loop asks for each author separately. That makes 101 queries. `select_related` joins single relations, and `prefetch_related` fetches many-to-many or reverse relations in a second query. A test with `assertNumQueries` keeps it solved."
+  why: "It names both methods with the difference, and protects the solution."
+  follow: "How do you find it in an existing project?"
+- q: "A customer was charged twice. How could that happen, and how do you prevent it?"
+  group: scenario
+  chapter: integrations-messaging
+  answer: "Probably a timeout: the provider charged, the answer got lost, and we tried again. Each attempt needs the same idempotency key, stored before the first call. Webhooks can also arrive twice, so I keep the event id with a unique constraint. First I'd refund the customer, and then look for others in the logs."
+  why: "It knows the cause, the prevention, and the person behind it."
+  follow: "Where exactly do you store the key, and in which transaction?"
+- q: "After a merge, the total revenue is too high. What happened?"
+  group: intermediate
+  chapter: numpy-pandas
+  answer: "A key appears more than once on the side that should be unique, so rows were multiplied. I check it with `duplicated()` and protect the merge with `validate=\"many_to_one\"`. I also compare the sum before and after."
+  why: "It goes straight to the usual cause, and makes sure that it can't happen silently again."
+  follow: "And what if rows are missing after the merge?"
+- q: "You have to import thousands of scanned invoices. What's your plan?"
+  group: intermediate
+  chapter: documents-images
+  answer: "First I'd look at 50 of them. Then straighten, clean, OCR, and take out the fields. Every result is checked: does the sum match, is the date possible? Doubtful ones go to a person. I'd measure the accuracy per field on invoices that somebody entered by hand."
+  why: "It plans for errors, and measures them."
+  follow: "A language model with image input is better but costs more. How do you decide?"
+- q: "The nightly job failed for three days, and nobody noticed. What do you change?"
+  group: scenario
+  chapter: data-engineering
+  answer: "It has to report success, not only failure. A service raises the alarm when the report doesn't come. I'd also check how old the newest row is. The job takes a date as its argument and replaces that day, so I can repeat the three days with one command."
+  why: "It solves both problems: noticing, and repairing."
+  follow: "How do you tell the people who used the old figures?"
+- q: "“The site is down.” You have a terminal. What do you check, in which order?"
+  group: scenario
+  chapter: servers-networking
+  answer: "From the outside in: `dig` for DNS, `curl -v` for connection, certificate and status. A timeout points to a firewall, “refused” to a stopped program, and a 502 to my app behind Nginx. Then on the server: `systemctl status`, the last log lines, disk and memory. And I ask what was changed last."
+  why: "A clear order, and each result leads to the next step."
+  follow: "It works for you, but not for the customer. And now?"
+- q: "Your Python image is 1.8 GB. How do you make it smaller?"
+  group: intermediate
+  chapter: docker-in-depth
+  answer: "`docker history` shows the large layers. Usually it's the full base image, build tools and caches. I'd use a `slim` image, a multi-stage build that takes over only the finished environment, and a `.dockerignore`. Alpine isn't my first choice, because some packages then have to be compiled."
+  why: "It looks before it changes something, and knows the trap with Alpine."
+  follow: "Does the size matter at all? When?"
+- q: "How do you deploy a change that renames a database column, without an outage?"
+  group: advanced
+  chapter: ci-cd
+  answer: "In several steps, since old and new code run at the same time. Add the new column and write to both, copy the old data, read from the new one, and remove the old column in a later deployment. After each step I can go back."
+  why: "It understands why one step isn't enough."
+  follow: "How do you copy 200 million rows without blocking the table?"
+- q: "Which metrics do you put on the first dashboard of a service?"
+  group: advanced
+  chapter: observability
+  answer: "Traffic, share of errors, duration as a percentile, and how full the scarcest resource is, often database connections. Then one number for the business, such as orders per minute. I'd set alerts on errors and duration, not on processor load."
+  why: "Few numbers, each with a reason."
+  follow: "Why percentiles and not the average?"
+- q: "How does your app on AWS get access to a bucket?"
+  group: intermediate
+  chapter: aws-core
+  answer: "Through an IAM role for the task or function, with a policy that allows only the needed actions on that bucket. The SDK fetches temporary credentials by itself. I don't create access keys, because they last for ever and end up in repositories."
+  why: "It names the safe way, and the reason."
+  follow: "The app gets `AccessDenied`. How do you find out which permission is missing?"
+- q: "When would you choose Lambda, and when a container?"
+  group: scenario
+  chapter: aws-python
+  answer: "Lambda for reactions to events, irregular load and short jobs, since I pay nothing while it's idle. A container for steady traffic, long work, large libraries or open connections. With a relational database, I'd watch out for too many connections from Lambda."
+  why: "It decides by the shape of the load, and knows a typical problem."
+  follow: "At what point does Lambda become more expensive? How would you calculate it?"
+- q: "`terraform plan` shows that your database will be replaced. What do you do?"
+  group: advanced
+  chapter: terraform-clouds
+  answer: "I don't apply it. I look for the attribute marked “forces replacement”. If it's an accident, I undo the change. If it's necessary, I plan a migration: snapshot, new database, copy, switch. `prevent_destroy` and deletion protection should be on anyway."
+  why: "It stops first, and knows the two protections."
+  follow: "How does a rename in the code cause the same thing?"
+- q: "What's the difference between a readiness and a liveness probe?"
+  group: advanced
+  chapter: kubernetes
+  answer: "Readiness decides whether the pod gets traffic. Liveness decides whether it's restarted. So liveness only checks whether the process itself still answers. If it checks the database, a short database problem restarts all the pods at once and makes everything worse."
+  why: "It includes the classic mistake, and why it's so harmful."
+  follow: "A pod needs 90 seconds to start. What do you add?"
+- q: "Design a URL shortener. Where do you start?"
+  group: scenario
+  chapter: system-design
+  answer: "With numbers: how many links and how many redirects? Say 20 and 1,000 a second. One PostgreSQL table with the code as its key is enough, with Redis in front because links don't change. Codes are random, so nobody can guess them. Clicks go through a queue, so that counting never slows a redirect."
+  why: "Numbers first, then the simplest design that meets them."
+  follow: "Now it's 500 times as much. What breaks first?"
+- q: "Your model has 97% accuracy. Are you satisfied?"
+  group: intermediate
+  chapter: machine-learning
+  answer: "Not yet. I'd compare it with the simplest rule. If 97% of the cases are “no”, the model may have learned nothing. I'd look at precision and recall for the rare class, at the wrong cases, and at whether a column contains information from the future."
+  why: "It distrusts a good number, and knows what to ask."
+  follow: "A missed case costs 100 times as much as a false alarm. What do you change?"
+- q: "Your RAG assistant gives wrong answers. How do you improve it?"
+  group: advanced
+  chapter: rag
+  answer: "I separate the two halves. With 30 real questions, I measure how often the right passage is found at all. If that's low, I work on the pieces and on hybrid search, perhaps with a reranker. If it's high, I look at the prompt, at the number of passages, and at whether it may say “I don't know”. I change one thing at a time."
+  why: "It measures before it changes, and begins with the search."
+  follow: "How do you make sure that users only get answers from documents they may read?"
+- q: "Tell me about a project that you're proud of."
+  group: beginner
+  chapter: career
+  answer: "Prepare this with your own project, in four parts: which problem and for whom, what you built, the hardest decision with the alternative you rejected, and what you'd do differently today. Two minutes, then stop. If you can name a number that you measured, use it."
+  why: "The question is about how you think, not about the technology. A clear “I'd do this differently” convinces more than a perfect story."
+  follow: "Which part did you enjoy least, and why?"

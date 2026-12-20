@@ -39,19 +39,19 @@ export function VideoCard({ v, r, chapter }: { v: Video; r: Roadmap; chapter?: s
       <div className="video-text">
         <h3><a href={watch(v.id, chapter ? first?.start : undefined)} target="_blank" rel="noopener noreferrer">{v.title}</a></h3>
         <p className="mono-sm">{v.creator} · {toClock(v.seconds)} · {fmtDate(v.published)} · {levels[v.level]} · {v.language} · Free on YouTube</p>
-        <p className="small">{v.why}</p>
+        <Rich as="p" className="small" text={v.why} r={r} />
         <ul className="segments">
           {uses.map((u) => {
             const c = r.chapters.find((x) => x.slug === u.chapter)!;
             return (
               <li key={`${u.chapter}${u.start}${u.note}`}>
-                <a href={watch(v.id, u.start)} target="_blank" rel="noopener noreferrer">{u.start ? `${u.start}${u.end ? `–${u.end}` : " onwards"}` : "Whole video"}</a> {u.note}
+                <a href={watch(v.id, u.start)} target="_blank" rel="noopener noreferrer">{u.start ? `${u.start}${u.end ? `–${u.end}` : " onwards"}` : "Whole video"}</a> <Rich text={u.note} r={r} />
                 {!chapter && <> <Link className="mono-sm" href={`${r.path}/chapters/${c.slug}`}>Chapter {c.n}</Link></>}
               </li>
             );
           })}
         </ul>
-        {v.caution && <p className="caution">{v.caution}</p>}
+        {v.caution && <Rich as="p" className="caution" text={v.caution} r={r} />}
         <div className="actions">
           <label className="actions small" style={{ gap: "0.6rem" }}><TaskCheck id={`vid:${v.id}`} label={v.title} /> Watched</label>
           <BookmarkButton compact id={`vid:${v.id}`} mark={{ title: v.title, href: watch(v.id), kind: "Video" }} />

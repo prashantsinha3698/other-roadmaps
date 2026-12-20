@@ -1,0 +1,38 @@
+- q: "A script works in your terminal and fails from cron with “command not found”. What's the most likely cause?"
+  kind: scenario
+  options:
+    - ["Cron runs with a much shorter `PATH`", "Right. Cron doesn't load your shell settings. Use full paths, or set `PATH` at the top of the crontab."]
+    - ["Cron can't run Bash scripts", "It can run any program that you're allowed to run."]
+    - ["The script needs `chmod 777`", "Execute permission for you is enough, and the message would be “permission denied”."]
+  answer: 0
+- q: "What does `set -u` protect you from?"
+  kind: concept
+  options:
+    - ["Scripts that take too long", "Nothing in `set` limits the time. The `timeout` command does."]
+    - ["A misspelled variable quietly becoming an empty string", "Right. With `-u`, using an unset variable stops the script. That's a big help next to an `rm`."]
+    - ["Running as the wrong user", "It has nothing to do with users. Check `whoami` or `$EUID` for that."]
+  answer: 1
+- q: "What does this print for a log with the lines `a`, `b`, `a`?"
+  kind: output
+  lang: bash
+  code: |
+    uniq -c names.txt
+  options:
+    - ["`2 a` and `1 b`", "It would if you sorted first. `uniq` only joins equal lines that are next to each other."]
+    - ["`3`", "That's `wc -l`, which counts all lines."]
+    - ["`1 a`, `1 b`, `1 a`", "Right. The two `a` lines don't touch, so they're counted separately. Put `sort` in front."]
+  answer: 2
+- q: "A file shows `-rw-r-----`. Who can read it?"
+  kind: concept
+  options:
+    - ["Everyone on the machine", "The last three characters are for everyone else, and they're all dashes."]
+    - ["The owner and members of the file's group", "Right. Owner: read and write. Group: read. Others: nothing."]
+    - ["Only the owner", "The group has an `r` too."]
+  answer: 1
+- q: "Your web app won't start: “address already in use”. What do you do first?"
+  kind: scenario
+  options:
+    - ["Restart the computer", "That would work, and you'd learn nothing. It isn't an option on a server either."]
+    - ["Run the app with `sudo`", "Being root doesn't free a port that's taken."]
+    - ["Find the process that holds the port with `lsof -i`, then stop it with `kill`", "Right. It's usually an older copy of your own app. Look at what it is before you stop it."]
+  answer: 2

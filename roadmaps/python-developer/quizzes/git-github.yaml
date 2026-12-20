@@ -1,0 +1,35 @@
+- q: "You pushed an API key to a public repository two minutes ago. What comes first?"
+  kind: scenario
+  options:
+    - ["Delete the file and push again", "The key is still in the previous commit, for anyone to read."]
+    - ["Rewrite the history and force-push", "Worth doing afterwards. Copies may already exist, so the key has to be useless first."]
+    - ["Revoke the key at the provider", "Right. Once it's revoked, it doesn't matter who copied it. Then clean up."]
+  answer: 2
+- q: "What is a branch in Git?"
+  kind: concept
+  options:
+    - ["A movable name that points to a commit", "Right. That's why making one is instant, and deleting one doesn't delete the commits."]
+    - ["A copy of all the files in another folder", "That's closer to a worktree, or to how older systems did it."]
+    - ["A list of differences from `main`", "Git stores snapshots and works out the differences when you ask."]
+  answer: 0
+- q: "A commit on `main` broke production, and the whole team has pulled it. How do you undo it?"
+  kind: scenario
+  options:
+    - ["`git reset --hard HEAD~1`, then force-push", "Everyone else still has the commit, and their next push brings it back or causes a mess."]
+    - ["`git revert` the commit, then push", "Right. It adds a new commit that does the opposite, so nobody's history changes."]
+    - ["`git stash`", "That puts uncommitted work aside. It doesn't touch commits."]
+  answer: 1
+- q: "You ran `git reset --hard HEAD~2` by mistake. The commits were never pushed. What now?"
+  kind: scenario
+  options:
+    - ["They're gone, so write it again", "Commits stay in the repository for weeks after the last name stops pointing to them."]
+    - ["Find the old position with `git reflog`, and reset or branch to it", "Right. The reflog lists every place HEAD has been."]
+    - ["`git pull` will bring them back", "The remote never had them."]
+  answer: 1
+- q: "Why does the staging area exist?"
+  kind: concept
+  options:
+    - ["To back up your files before a commit", "It isn't a backup. `git restore` can still destroy unstaged edits."]
+    - ["To let a reviewer see changes early", "Nobody else can see it. It's only on your machine."]
+    - ["To let you choose which changes go into the next commit", "Right. You can turn one messy session into several clear commits."]
+  answer: 2

@@ -1,0 +1,35 @@
+- q: "The nightly load failed halfway, and somebody started it again. Now yesterday's revenue is 50% too high. What was missing?"
+  kind: scenario
+  options:
+    - ["A faster database", "The speed has nothing to do with it."]
+    - ["The load should replace the day in one transaction, not append to it", "Right. Then it doesn't matter how often it runs."]
+    - ["A rule that nobody may restart jobs", "Restarting has to be safe. It's the most normal thing in the world."]
+  answer: 1
+- q: "Why keep the raw data unchanged?"
+  kind: concept
+  options:
+    - ["You can recalculate everything when a rule turns out to be wrong", "Right. The source may no longer have the old data, or may have changed it."]
+    - ["Because storage is free", "It's cheap, not free. And old personal data has to be deleted at some point."]
+    - ["So that analysts can query it directly", "They're better off with the checked version."]
+  answer: 0
+- q: "A task in a pipeline uses `date.today()`. What goes wrong?"
+  kind: scenario
+  options:
+    - ["Nothing, as long as it runs every day", "Until the first time it doesn't."]
+    - ["It's slower than passing the date in", "The difference can't be measured."]
+    - ["If you repeat Tuesday's run on Friday, it processes Friday", "Right. The scheduler has to pass in the date that the run stands for."]
+  answer: 2
+- q: "A report needs 2 of 60 columns from a year of data. Why does Parquet help so much?"
+  kind: concept
+  options:
+    - ["It stores columns separately, so only two are read", "Right. With folders by day, it can skip whole files as well."]
+    - ["It keeps all the data in memory", "It's a file format. It sits on disk or in cloud storage."]
+    - ["It sorts the rows", "Not by itself."]
+  answer: 0
+- q: "Your data is 30 GB and grows by 1 GB a month. Which tool for the daily report?"
+  kind: scenario
+  options:
+    - ["A Spark cluster, to be prepared", "You'd pay every day for a size you'd reach in many years."]
+    - ["DuckDB or Polars on one machine", "Right. This fits comfortably, and there's hardly anything to look after."]
+    - ["Excel", "It stops at about a million rows."]
+  answer: 1

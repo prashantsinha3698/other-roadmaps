@@ -1,0 +1,35 @@
+- q: "A function calls `datetime.now()` in the middle of its tax calculation. What's the cleanest fix for testing?"
+  kind: scenario
+  options:
+    - ["Patch `datetime` in every test", "It works, and it ties the tests to how the function is written."]
+    - ["Pass the date in as an argument", "Right. The function becomes predictable, and the caller decides what “now” means."]
+    - ["Run the tests only in December", "Please don't."]
+  answer: 1
+- q: "What does low coupling give you?"
+  kind: concept
+  options:
+    - ["Faster execution", "It has hardly any effect on speed."]
+    - ["Fewer files", "Often it's a few more."]
+    - ["You can change one part without having to change others", "Right. That's the point of design: the cost of the next change."]
+  answer: 2
+- q: "Two functions share six similar lines. What do you do?"
+  kind: scenario
+  options:
+    - ["Leave them, and look again when a third one appears", "Right. With two, you can't tell yet what's really common. The wrong abstraction costs more than a little repetition."]
+    - ["Create a base class with both as subclasses", "Inheritance is a strong tie for six lines."]
+    - ["Add a boolean parameter that switches between them", "Then you have one function that does two things, and every caller has to know which."]
+  answer: 0
+- q: "You have to change a 400-line function without tests. What comes first?"
+  kind: scenario
+  options:
+    - ["Rewrite it properly from scratch", "You'd lose the special cases that nobody documented."]
+    - ["Write tests that record its present output, including anything odd", "Right. Then you'll notice when a step changes the behaviour."]
+    - ["Split it into ten functions, then test those", "Without tests, you can't tell whether the split broke something."]
+  answer: 1
+- q: "What's a good reason to start with a single application and not with microservices?"
+  kind: concept
+  options:
+    - ["Microservices can't be written in Python", "They can, and often are."]
+    - ["A single application can never be split later", "A well-arranged one splits along its modules."]
+    - ["Calls between services can fail and are harder to debug, and that only pays off with many teams", "Right. Separate services solve a problem of organisation more than one of technology."]
+  answer: 2

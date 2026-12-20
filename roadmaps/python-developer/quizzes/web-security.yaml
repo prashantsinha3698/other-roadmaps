@@ -1,0 +1,41 @@
+- q: "Why is SHA-256 the wrong choice for storing passwords?"
+  kind: concept
+  options:
+    - ["It's broken, and can be reversed", "It isn't broken. It's fine for checking a download, for example."]
+    - ["It's far too fast", "Right. An attacker with a stolen table can try billions of guesses a second. Argon2 is slow on purpose and uses a lot of memory."]
+    - ["The result is too long for a database column", "It's 64 characters, which fits anywhere."]
+  answer: 1
+- q: "Somebody's laptop is stolen, and you must end their access right now. Which design makes that easy?"
+  kind: scenario
+  options:
+    - ["Sessions stored in your database", "Right. Delete the sessions, and the next request is refused."]
+    - ["JWTs that are valid for 30 days", "The token stays valid until it expires, unless you keep a list of revoked ones. Then you've rebuilt sessions."]
+    - ["Both work the same", "The difference is where the truth lies: in your database, or in the token."]
+  answer: 0
+- q: "What's the hole in this endpoint?"
+  kind: code
+  code: |
+    @app.patch("/me")
+    def update_me(changes: dict, user: CurrentUser):
+        for name, value in changes.items():
+            setattr(user, name, value)
+        db.commit()
+  options:
+    - ["It should use PUT", "The method isn't a security problem."]
+    - ["The user could inject SQL", "The ORM passes the values separately."]
+    - ["A client can send `{\"is_admin\": true}`", "Right. That's mass assignment. Accept a Pydantic model that has only the fields a user may change."]
+  answer: 2
+- q: "Your app downloads a picture from an address that users enter. What's the special danger?"
+  kind: scenario
+  options:
+    - ["The picture could be ugly", "True, but not the worst thing."]
+    - ["They can make your server call addresses inside your own network", "Right. That's SSRF. The metadata service of a cloud server is the favourite target."]
+    - ["The address may contain spaces", "That's a matter of validation, and only gives an error."]
+  answer: 1
+- q: "What does a strict CORS setting protect against?"
+  kind: concept
+  options:
+    - ["Other websites reading your API's answers through a visitor's browser", "Right, and nothing else. Scripts and tools outside a browser ignore it, so you still need sign-in and permission checks."]
+    - ["All access without a token", "CORS knows nothing about tokens."]
+    - ["SQL injection", "It has nothing to do with how you build queries."]
+  answer: 0

@@ -1,0 +1,35 @@
+- q: "Users sometimes see another person's dashboard numbers after you added a cache. What's the likely cause?"
+  kind: scenario
+  options:
+    - ["Redis mixes up values under load", "It doesn't. Each key has exactly one value."]
+    - ["The cache key doesn't contain the user", "Right. Everyone shares one entry, and whoever comes first fills it. Put everything that changes the result into the key."]
+    - ["The expiry time is too short", "A shorter or longer time changes how long the wrong data lasts, not whose it is."]
+  answer: 1
+- q: "Where should the comments of a popular article live in MongoDB?"
+  kind: scenario
+  options:
+    - ["In their own collection, with the article's id", "Right. They grow without limit, and a document can't exceed 16 MB. Perhaps embed the newest three for the preview."]
+    - ["In a list inside the article", "That's fine for ten comments. With 50,000, each read loads all of them."]
+    - ["In one document per letter of the alphabet", "Splitting only helps if it matches how you read."]
+  answer: 0
+- q: "Why does an app need to work when Redis is down, if Redis is only a cache?"
+  kind: concept
+  options:
+    - ["Because Redis is unreliable", "It's very reliable. Every server restarts at some point, though."]
+    - ["Because the real data is elsewhere, so a missing cache should cost speed and not function", "Right. Treat an error as a miss. Check that the database can take the extra load."]
+    - ["It doesn't need to", "Then you've added a second thing that can take the whole app down."]
+  answer: 1
+- q: "Ten API servers must share a limit of 100 requests a minute per user. Where do you count?"
+  kind: scenario
+  options:
+    - ["In a global Python dictionary", "Each process has its own, so the real limit is 100 times the number of processes."]
+    - ["In a log file", "Reading and counting lines at each request is slow, and each server has its own file."]
+    - ["In Redis, with `INCR` and an expiry time", "Right. The counter is shared, and the increment is atomic."]
+  answer: 2
+- q: "What must you know before you design a DynamoDB table?"
+  kind: concept
+  options:
+    - ["The questions the app will ask", "Right. Keys are built for known questions. Anything else needs an extra index or a scan of the whole table."]
+    - ["The exact size of the data", "It grows by itself. That's its strength."]
+    - ["All attributes that will ever exist", "Only the key attributes are fixed. Items can differ otherwise."]
+  answer: 0

@@ -1,0 +1,35 @@
+- q: "Your container in ECS has to read files from S3. How does it get permission?"
+  kind: scenario
+  options:
+    - ["Through an IAM role attached to the task", "Right. The credentials are temporary, and `boto3` finds them by itself."]
+    - ["With an access key in the environment variables", "It works, and it's a long-lived secret that can leak."]
+    - ["By making the bucket public", "Then the whole world has permission."]
+  answer: 0
+- q: "The app can't reach the database in RDS, and the connection times out. What do you check first?"
+  kind: scenario
+  options:
+    - ["The password", "A wrong password gives an error message at once, not a timeout."]
+    - ["Whether the database's security group allows the app's group on port 5432", "Right. Security groups drop packets silently."]
+    - ["The table's indexes", "They'd make a query slow. They don't prevent a connection."]
+  answer: 1
+- q: "What's the difference between Multi-AZ and a read replica?"
+  kind: concept
+  options:
+    - ["There isn't any. Both are copies", "They're both copies, with different purposes."]
+    - ["Multi-AZ is for speed, and a replica for backups", "Neither is a backup. A deleted table is deleted in both."]
+    - ["Multi-AZ takes over when a zone fails. A replica shares the reading load", "Right. One is about availability, the other about performance."]
+  answer: 2
+- q: "Under the shared responsibility model, who must install security updates for the operating system on an EC2 machine?"
+  kind: concept
+  options:
+    - ["You", "Right. With RDS or Lambda, AWS does it. The more managed a service is, the less is left to you."]
+    - ["AWS", "AWS looks after the hardware and the layer that runs the virtual machines. What's inside is yours."]
+    - ["The maker of the operating system", "They publish the updates. Someone has to install them."]
+  answer: 0
+- q: "You finished an experiment a week ago, and it still costs about a dollar a day. What's the likeliest cause?"
+  kind: scenario
+  options:
+    - ["The IAM roles that you left behind", "Roles and policies are free."]
+    - ["An empty VPC", "The network itself is free."]
+    - ["A NAT gateway or a load balancer that's still running", "Right. Both charge by the hour, with or without traffic."]
+  answer: 2

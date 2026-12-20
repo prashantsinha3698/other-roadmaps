@@ -1,0 +1,39 @@
+- q: "“Find the longest stretch of days in which total spending stayed under 100.” Which pattern fits, if no day is negative?"
+  kind: scenario
+  options:
+    - ["Sliding window", "Right. “Longest run of neighbours under a condition” is the clue. Grow on the right, and shrink on the left when the total is too high."]
+    - ["Backtracking", "That tries every combination. Here only neighbouring days count."]
+    - ["A heap", "A heap finds the largest or smallest values, not a run of neighbours."]
+  answer: 0
+- q: "The input has 500,000 numbers, and your solution has two nested loops. Will it do?"
+  kind: scenario
+  options:
+    - ["Yes, computers are fast enough", "That's about 250 billion steps. In Python it would take hours."]
+    - ["No. Aim for O(n log n) or O(n)", "Right. Sort first, or find the repeated work and store it in a hash map."]
+    - ["Yes, if you use threads", "Even 100 times faster is still far too slow, and threads don't help with calculations here."]
+  answer: 1
+- q: "You need the 10 largest of 5 million values from a stream. What uses the least memory?"
+  kind: scenario
+  options:
+    - ["Sort everything and take the last 10", "Correct result, but it keeps all 5 million."]
+    - ["Call `max()` ten times", "You can read a stream only once."]
+    - ["A heap that never holds more than 10 values", "Right. Compare each value with the smallest of the ten. `heapq.nlargest` does exactly this."]
+  answer: 2
+- q: "What's wrong with this backtracking code?"
+  kind: code
+  code: |
+    if left == 0:
+        found.append(chosen)
+        return
+  options:
+    - ["It should use `extend`", "Then the groups would run together in one flat list."]
+    - ["`found` gets many references to one list, which is empty at the end", "Right. Append `chosen.copy()`, because the list keeps changing."]
+    - ["It returns too early", "Returning is right, since the target has been reached."]
+  answer: 1
+- q: "When can you binary-search an answer instead of a list?"
+  kind: concept
+  options:
+    - ["When a value that works means that every larger one works too", "Right. That turns the possible answers into “no, no, no, yes, yes”, and you look for the first yes."]
+    - ["Only when the input is sorted", "The input can be in any order. It's the possible answers that have to be ordered."]
+    - ["When there are at most 1,000 answers", "The method is at its best when there are billions."]
+  answer: 0

@@ -1,0 +1,39 @@
+- q: "Only 2% of payments are fraud. Your model has 98% accuracy. Is it good?"
+  kind: scenario
+  options:
+    - ["Yes, 98% is excellent", "Saying “no fraud” every time gives exactly that."]
+    - ["You can't tell from this. Look at precision and recall for the fraud cases", "Right. Compare it with the rule “always no” as well."]
+    - ["No, it has to be above 99%", "Accuracy is the wrong measure here, at any value."]
+  answer: 1
+- q: "You predict whether a customer will cancel. One column is `final_invoice_sent`. The result is nearly perfect. Why?"
+  kind: scenario
+  options:
+    - ["The column exists only after the cancellation, so the answer is in the question", "Right. That's data leakage. Remove everything you wouldn't know at the time of the prediction."]
+    - ["The model has learned the pattern very well", "It learned that the final invoice comes after the cancellation."]
+    - ["There are too many columns", "The number isn't the problem. One is enough to spoil it."]
+  answer: 0
+- q: "Which step of the training loop is missing?"
+  kind: code
+  code: |
+    loss = loss_of(net(x), y)
+    loss.backward()
+    optimizer.step()
+  options:
+    - ["`net.eval()`", "That belongs to testing, not training."]
+    - ["`torch.no_grad()`", "With it, there'd be no gradients to learn from."]
+    - ["`optimizer.zero_grad()`", "Right. Without it, the gradients of all earlier steps add up."]
+  answer: 2
+- q: "You have a table with 20,000 rows and 30 columns. Which model do you try first?"
+  kind: scenario
+  options:
+    - ["A large neural network", "For tables, it's seldom better, and it's much more work."]
+    - ["A linear model, then gradient boosting", "Right. The first is a fair comparison, and the second is usually hard to beat for tables."]
+    - ["A language model", "It can read a table, and it's slow, expensive and worse at this task."]
+  answer: 1
+- q: "The model was good in January and is poor in June. There's no error in the log. What's likely?"
+  kind: concept
+  options:
+    - ["The file was damaged", "Then it wouldn't load, or would return nonsense from one day to the next."]
+    - ["Python was updated", "That can change results, but suddenly, not over months."]
+    - ["The data has changed since the training", "Right. That's drift. Watch the inputs and the quality, and retrain."]
+  answer: 2

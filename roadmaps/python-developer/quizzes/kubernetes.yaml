@@ -1,0 +1,41 @@
+- q: "You delete a pod of a Deployment with three replicas. What happens?"
+  kind: output
+  options:
+    - ["Two pods are left until you start another", "Nobody has to do anything here."]
+    - ["The Deployment is deleted as well", "It's the other way round. Deleting the Deployment removes its pods."]
+    - ["A new pod is started at once", "Right. The description still says three, so the controller makes it three."]
+  answer: 2
+- q: "The database was slow for one minute. All pods restarted at the same time, and now everything is down. What was probably wrong?"
+  kind: scenario
+  options:
+    - ["The liveness probe checked the database", "Right. A restart doesn't repair a slow database. Check it in readiness at most."]
+    - ["There were too few replicas", "More of them would have restarted too."]
+    - ["The memory limit was too low", "Then you'd see `OOMKilled`, and not all at the same moment."]
+  answer: 0
+- q: "`kubectl get pods` shows `CrashLoopBackOff`. Which command helps most?"
+  kind: scenario
+  options:
+    - ["`kubectl delete pod`", "The next one crashes in the same way."]
+    - ["`kubectl logs <pod> --previous`", "Right. It shows the last output of the container that crashed, usually with a traceback."]
+    - ["`kubectl scale --replicas=5`", "Then five of them crash."]
+  answer: 1
+- q: "The pods are running and ready, but the Service gives no answer. What do you check?"
+  kind: code
+  lang: yaml
+  code: |
+    # Deployment, pod template
+    labels: { app: tasks-api }
+    # Service
+    selector: { app: tasks }
+  options:
+    - ["The number of replicas", "One would be enough for an answer."]
+    - ["The labels: the Service looks for `app: tasks`, the pods carry `app: tasks-api`", "Right. `kubectl get endpointslices` would show an empty list."]
+    - ["The image's tag", "The pods are running, so the image is there."]
+  answer: 1
+- q: "Why isn't a Kubernetes Secret safe in a Git repository?"
+  kind: concept
+  options:
+    - ["Git can't store base64", "It's ordinary text."]
+    - ["Kubernetes refuses Secrets that come from Git", "It doesn't know where a file comes from."]
+    - ["It's only encoded, not encrypted", "Right. `base64 -d` shows the password. Fetch secrets from a secrets manager."]
+  answer: 2

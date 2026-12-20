@@ -1,0 +1,35 @@
+- q: "`list_objects_v2` returns 1,000 files, but there should be 4,200. Why?"
+  kind: scenario
+  options:
+    - ["The role isn't allowed to see the others", "Then the whole call would fail, with `AccessDenied`."]
+    - ["S3 needs a moment until new files appear", "S3 shows new files at once."]
+    - ["The answer comes in pages", "Right. Use `get_paginator`. Nothing warns you about it, apart from `IsTruncated` in the answer."]
+  answer: 2
+- q: "Why create the boto3 client outside the handler?"
+  kind: concept
+  options:
+    - ["Later calls in the same environment use it again", "Right. Creating it takes time, and AWS keeps the environment alive between calls."]
+    - ["Lambda forbids it inside", "It's allowed, and just slower."]
+    - ["So that all users share one set of credentials", "The credentials come from the role either way."]
+  answer: 0
+- q: "A batch of ten SQS messages contains one broken one. The function raises an exception. What happens?"
+  kind: scenario
+  options:
+    - ["Only the broken one is delivered again", "That happens only if you report it in `batchItemFailures` and have switched that on in the trigger."]
+    - ["All ten are delivered again", "Right. Nine of them are then processed twice. So report failures one by one, and make repeats harmless."]
+    - ["The broken one is deleted", "Nothing is deleted after an error, until the limit is reached."]
+  answer: 1
+- q: "Users upload videos of up to 500 MB. What's the best way to S3?"
+  kind: scenario
+  options:
+    - ["Through your FastAPI app, which passes them on", "Each upload blocks a worker for minutes, and you pay for the traffic twice."]
+    - ["With an access key in the JavaScript", "Then every visitor has your key."]
+    - ["Straight from the browser, with a presigned request", "Right. It allows one name, one size and a few minutes."]
+  answer: 2
+- q: "Which job suits Lambda badly?"
+  kind: scenario
+  options:
+    - ["Making a thumbnail for each uploaded photo", "A classic use: short, and started by an event."]
+    - ["Converting a film, which takes 40 minutes", "Right. The limit is 15 minutes. Use a container with ECS or AWS Batch."]
+    - ["Cleaning up old entries every night", "EventBridge starts the function, and you pay for a few seconds."]
+  answer: 1

@@ -1,0 +1,40 @@
+- q: "A page that lists 200 loans runs 201 queries. What's the fix?"
+  kind: scenario
+  options:
+    - ["Add an index to the title", "Each query gets a little faster, and there are still 201."]
+    - ["`Loan.objects.select_related(\"book\")`", "Right. It joins the books in the same query. For lists of related objects, use `prefetch_related`."]
+    - ["Show only 20 loans per page", "That's a good idea as well, but then it's 21 queries instead of one."]
+  answer: 1
+- q: "When does Django send this to the database?"
+  kind: code
+  code: |
+    books = Book.objects.filter(title__startswith="D")
+    books = books.exclude(isbn="")
+    for book in books:
+        print(book.title)
+  options:
+    - ["At the loop, as one query", "Right. QuerySets are lazy, so both conditions end up in a single query."]
+    - ["At the first line, and again at the second", "Those lines only describe the query."]
+    - ["Once per book", "The loop fetches all the rows with one query."]
+  answer: 0
+- q: "Two people click “Borrow” at the same moment. What reliably prevents a double loan?"
+  kind: scenario
+  options:
+    - ["`if not book.is_lent:` before saving", "Both can pass the check before either has saved."]
+    - ["Disabling the button with JavaScript", "That only affects one person's browser."]
+    - ["A unique constraint in the database for loans that are still open", "Right. The second insert fails, and you show a friendly message."]
+  answer: 2
+- q: "Where's the best place to make sure that API users see only their own loans?"
+  kind: concept
+  options:
+    - ["In the phone app, which hides the others", "The data has already been sent to the phone by then."]
+    - ["In `get_queryset`, filtered by `request.user`", "Right. List, detail, update and delete all start from it, so none can be forgotten."]
+    - ["In the serializer, by leaving out fields", "The serializer decides how an item looks, not which items there are."]
+  answer: 1
+- q: "Which project suits Django better than FastAPI?"
+  kind: scenario
+  options:
+    - ["A booking site with pages, accounts and a back office for staff", "Right. The admin, sign-in, forms and templates are already there."]
+    - ["A small service that returns predictions as JSON", "It would work, but you'd use hardly any of Django."]
+    - ["A chat server with thousands of open connections", "It's possible, but a framework built around async fits better."]
+  answer: 0

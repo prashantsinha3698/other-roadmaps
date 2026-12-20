@@ -91,7 +91,7 @@ function load(slug: string): Roadmap {
     tasks: w.tasks.map((t, j): Task => {
       const m = /^(read|do|quiz|watch|project):(\S+)$/.exec(t);
       const where = `week ${i + 1}`;
-      if (!m) return { key: `wk:${i + 1}:${j}`, kind: "task", label: t };
+      if (!m) return { key: `wk:${w.id ?? i + 1}:${j}`, kind: "task", label: t };
       const [, kind, ref] = m;
       if (kind === "watch") {
         const v = videos.find((x) => x.id === ref) ?? fail(`${where} points to an unknown video "${ref}"`);
@@ -124,6 +124,8 @@ function load(slug: string): Roadmap {
   const keys = weeks.flatMap((w) => w.tasks.map((t) => t.key));
   const twice = keys.find((k, i) => keys.indexOf(k) !== i);
   if (twice) fail(`"${twice}" is a task in two weeks`);
+  const ids = rawWeeks.flatMap((w) => w.id ?? []);
+  if (new Set(ids).size !== ids.length) fail("two weeks have the same id");
   for (const c of chapters) {
     c.requires.forEach((r) => { if (chapter(r, c.slug)!.n >= c.n) fail(`${c.slug} requires a later chapter (${r})`); });
     if (c.phase > meta.phases.length) fail(`${c.slug}: no phase ${c.phase}`);

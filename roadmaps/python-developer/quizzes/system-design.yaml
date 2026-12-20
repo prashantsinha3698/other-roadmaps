@@ -1,0 +1,35 @@
+- q: "One million users a day each make five requests. About how many requests a second is that on average?"
+  kind: concept
+  options:
+    - ["About 5", "Divide five million by a hundred thousand, not by a million."]
+    - ["About 50", "Right. Five million divided by 100,000 seconds. At peak perhaps 150, which one server can handle."]
+    - ["About 5,000", "That would be 500 million requests a day."]
+  answer: 1
+- q: "A user changes their name, reloads the page and sees the old one. The database has read replicas. What's the cause?"
+  kind: scenario
+  options:
+    - ["The replica hasn't received the change yet", "Right. For a short time after a change, read that user's data from the main database."]
+    - ["The transaction was rolled back", "Then the old name would stay for ever."]
+    - ["The load balancer sent the request to the wrong app", "All the apps read from the same databases."]
+  answer: 0
+- q: "Your database is at its limit because of many equal read queries. What do you try first?"
+  kind: scenario
+  options:
+    - ["Sharding by user id", "That's the most expensive step, and it's mainly for writes and size."]
+    - ["Splitting the app into microservices", "They'd ask the same database the same questions."]
+    - ["Check the indexes, then a cache", "Right. Both are cheap, quick to try and easy to undo."]
+  answer: 2
+- q: "For which of these must two copies never disagree?"
+  kind: concept
+  options:
+    - ["The number of likes on a photo", "Nobody minds if it's wrong for a few seconds."]
+    - ["The last free seat, at the moment of booking", "Right. Show availability from a cache, but book in a transaction."]
+    - ["A list of recommended articles", "It can be hours old."]
+  answer: 1
+- q: "A partner's API suddenly takes 60 seconds to answer. Soon your whole app hangs. What was missing?"
+  kind: scenario
+  options:
+    - ["More servers", "They'd fill up with waiting requests as well, a little later."]
+    - ["A faster language", "The app isn't working, it's waiting."]
+    - ["A short time limit, and a circuit breaker", "Right. Waiting requests used up all the workers. Give up early, and stop asking for a while."]
+  answer: 2

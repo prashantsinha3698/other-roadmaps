@@ -1,0 +1,35 @@
+- q: "You have 25 repositories, most of them tutorials. What do you do before applying?"
+  kind: scenario
+  options:
+    - ["Pin the three best, and give them good READMEs", "Right. People look for two minutes. Decide for them what they see."]
+    - ["Leave all of them visible, to show how active you are", "Then the good ones get lost among the rest."]
+    - ["Delete your account and start again", "You'd lose your history, which shows how you've grown."]
+  answer: 0
+- q: "In a coding interview, you don't see the best solution. What's a good next step?"
+  kind: scenario
+  options:
+    - ["Think in silence until you have it", "Nobody can see what you're thinking, or help you."]
+    - ["Explain a simple solution, name its cost, and then improve it", "Right. A working simple solution is worth a lot, and it often shows the way to a better one."]
+    - ["Say that you don't know this kind of problem", "Honest, and it ends the conversation too early."]
+  answer: 1
+- q: "Which line in a CV is the strongest?"
+  kind: concept
+  options:
+    - ["“Very good knowledge of Python, Docker and AWS”", "Everyone writes that. It says nothing about what you did."]
+    - ["“Passionate about clean code”", "It can't be checked."]
+    - ["“Built a nightly import that replaced two hours of manual work a day”", "Right. It says what you did and what came of it, provided it's true."]
+  answer: 2
+- q: "When does a certification help most?"
+  kind: concept
+  options:
+    - ["In place of projects", "Nobody can see from it whether you can build something."]
+    - ["When job ads in your area ask for it, or you're changing careers", "Right. Then it opens a door. The projects have to do the rest."]
+    - ["Always, the more the better", "They cost money and time that you could put into a project."]
+  answer: 1
+- q: "In your new job, you've been stuck for an hour. What do you do?"
+  kind: scenario
+  options:
+    - ["Keep trying until the evening, so as not to disturb anyone", "You lose a day to something that a colleague could explain in five minutes."]
+    - ["Ask straight away: “It doesn't work, can you help?”", "Asking is right. But this way, they have to start from zero."]
+    - ["Ask, and say what you want to do, what you tried and what happened", "Right. Often the answer comes to you while you're writing it down."]
+  answer: 2

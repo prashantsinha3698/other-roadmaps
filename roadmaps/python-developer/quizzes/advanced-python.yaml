@@ -1,0 +1,41 @@
+- q: "What does this print?"
+  kind: output
+  code: |
+    squares = (n * n for n in range(3))
+    print(sum(squares), sum(squares))
+  options:
+    - ["`5 5`", "It would with a list. A generator can't start again."]
+    - ["`5 0`", "Right. The first `sum` uses it up, and the second finds nothing. There's no error, which makes this bug hard to spot."]
+    - ["An error on the second `sum`", "An exhausted generator simply ends at once. The sum of nothing is 0."]
+  answer: 1
+- q: "What does `functools.wraps` do inside a decorator?"
+  kind: concept
+  options:
+    - ["It copies the original function's name, docstring and other details to the wrapper", "Right. Without it, logs, `help()` and some frameworks only see `wrapper`."]
+    - ["It makes the decorated function faster", "It has no effect on speed."]
+    - ["It makes sure that the wrapper returns the same value", "You still have to write `return func(...)` yourself. Forgetting it is a common bug."]
+  answer: 0
+- q: "What does this print?"
+  kind: output
+  code: |
+    funcs = [lambda: i for i in range(3)]
+    print([f() for f in funcs])
+  options:
+    - ["`[0, 1, 2]`", "That's what you get with `lambda i=i: i`, which copies the value."]
+    - ["An error, because `i` no longer exists", "The closure keeps the variable alive."]
+    - ["`[2, 2, 2]`", "Right. All three share one variable, and it ended at 2."]
+  answer: 2
+- q: "You need to test a function that uploads files, without a network. Which design helps most?"
+  kind: scenario
+  options:
+    - ["The function creates its own S3 client", "Then the test has to patch internals to get in the way."]
+    - ["The function takes any object that has a `save` method, described by a `Protocol`", "Right. Pass a small in-memory object in the test. The type checker confirms that it fits."]
+    - ["Check `if TESTING:` inside the function", "Now the tested code isn't the code that runs in production."]
+  answer: 1
+- q: "When does the code after `yield` run in a `@contextmanager` function without `try`?"
+  kind: concept
+  options:
+    - ["Only if the block finishes without an exception", "Right. An exception is raised at the `yield`, so the lines below are skipped. That's why clean-up goes in `finally`."]
+    - ["Always", "Only if you put it in `finally`."]
+    - ["When the object is garbage-collected", "It runs at the end of the `with` block."]
+  answer: 0

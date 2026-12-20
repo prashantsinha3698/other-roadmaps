@@ -1,0 +1,35 @@
+- q: "`curl` to your server ends with “connection timed out”. Where do you look first?"
+  kind: scenario
+  options:
+    - ["In the app's log, for an exception", "The request never got there."]
+    - ["At the firewall, including the one of your cloud provider", "Right. Packets are being dropped silently. If nothing were listening, you'd get “connection refused”."]
+    - ["At the certificate", "That gives a TLS error, after the connection is open."]
+  answer: 1
+- q: "Nginx shows “502 Bad Gateway”. What does that tell you?"
+  kind: scenario
+  options:
+    - ["Nginx is running, and can't get an answer from your app", "Right. Check `systemctl status` and the app's log. Has it crashed, or does it listen on another port?"]
+    - ["The domain points to the wrong server", "Then you'd see somebody else's page, or nothing."]
+    - ["The client sent a bad request", "That would be a 400."]
+  answer: 0
+- q: "Why should the app listen on `127.0.0.1` when Nginx is on the same machine?"
+  kind: concept
+  options:
+    - ["It's faster than `0.0.0.0`", "You won't notice a difference."]
+    - ["Nginx can't connect to other addresses", "It can connect to any address."]
+    - ["Then it can be reached only through Nginx, even if the firewall is misconfigured", "Right. Two independent barriers are better than one."]
+  answer: 2
+- q: "You run two copies of your app behind a load balancer, and users are signed out at random. Why?"
+  kind: scenario
+  options:
+    - ["The certificate covers only one copy", "The load balancer handles the certificate for both."]
+    - ["Sessions are kept in the memory of each copy", "Right. The other copy knows nothing about them. Put sessions into Redis or the database."]
+    - ["The clocks of the copies differ", "On one machine, they share a clock."]
+  answer: 1
+- q: "What do you get from systemd that `nohup python app.py &` doesn't give you?"
+  kind: concept
+  options:
+    - ["A start at boot, a restart after a crash, and logs in one place", "Right. It also runs the app under its own user and with limits."]
+    - ["More speed", "The program is the same."]
+    - ["Encryption", "That's what Nginx and the certificate are for."]
+  answer: 0

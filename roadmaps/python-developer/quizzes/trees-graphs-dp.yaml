@@ -1,0 +1,35 @@
+- q: "All flights cost different amounts. You want the cheapest route, not the one with the fewest stops. What do you use?"
+  kind: scenario
+  options:
+    - ["Breadth-first search", "It finds the fewest flights, whatever they cost."]
+    - ["Dijkstra's algorithm", "Right. It always continues from the cheapest place reached so far, with the help of a heap."]
+    - ["Depth-first search", "It finds some route. Whether it's a cheap one is luck."]
+  answer: 1
+- q: "Why must a node be marked as seen when it goes into the queue?"
+  kind: concept
+  options:
+    - ["Otherwise several neighbours add the same node before it's processed", "Right. The result is still correct, but the queue can grow enormously."]
+    - ["Because queues can't hold duplicates", "A `deque` happily holds duplicates. That's the problem."]
+    - ["It saves having a base case", "BFS has no base case. It ends when the queue is empty."]
+  answer: 0
+- q: "What tells you that a problem suits dynamic programming?"
+  kind: concept
+  options:
+    - ["It involves a two-dimensional grid", "Many grid problems are plain BFS."]
+    - ["The input is sorted", "That hints at two pointers or binary search."]
+    - ["The best answer is built from best answers to smaller versions, and those repeat", "Right. Without the repetition, plain recursion would do."]
+  answer: 2
+- q: "With coins of 1, 5, 6 and 9, what does “always take the largest coin that fits” give for 11?"
+  kind: output
+  options:
+    - ["Two coins, which is the best", "Two is the best (5 + 6), but this method doesn't find it."]
+    - ["Three coins: 9, 1 and 1", "Right. The greedy choice looks good at each step and still misses 5 + 6."]
+    - ["No solution", "With a 1-coin there's always a solution."]
+  answer: 1
+- q: "A tool must install packages in an order that respects dependencies. What else must it handle?"
+  kind: scenario
+  options:
+    - ["Packages with the same name length", "That has no effect on the order."]
+    - ["More packages than fit in memory", "Even huge dependency graphs are small."]
+    - ["A circle of dependencies, for which no order exists", "Right. Detect it, and show the packages in the circle. “Error” alone helps nobody."]
+  answer: 2

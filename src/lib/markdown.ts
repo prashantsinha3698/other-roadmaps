@@ -4,8 +4,8 @@ import { createCssVariablesTheme, createHighlighter, type Highlighter } from "sh
 import { renderFlow } from "./flow.ts";
 import { resolveRef } from "./content.ts";
 
-const LANGS = ["python", "typescript", "bash", "json", "yaml", "toml", "docker", "sql", "markdown", "http", "ini"];
-const NAMES: Record<string, string> = { text: "Output", bash: "Terminal", docker: "Dockerfile", python: "Python", typescript: "TypeScript", json: "JSON", yaml: "YAML", toml: "TOML", sql: "SQL", markdown: "Markdown", http: "HTTP", ini: "INI" };
+const LANGS = ["python", "typescript", "bash", "json", "yaml", "toml", "docker", "sql", "markdown", "http", "ini", "html", "hcl"];
+const NAMES: Record<string, string> = { html: "HTML", hcl: "Terraform", text: "Output", bash: "Terminal", docker: "Dockerfile", python: "Python", typescript: "TypeScript", json: "JSON", yaml: "YAML", toml: "TOML", sql: "SQL", markdown: "Markdown", http: "HTTP", ini: "INI" };
 
 let shiki: Promise<Highlighter> | undefined;
 const highlighter = () => (shiki ??= createHighlighter({

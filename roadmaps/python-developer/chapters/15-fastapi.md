@@ -233,7 +233,7 @@ async def report():
     requests.get(...)      # same problem
 ```
 
-If you aren't sure, write `def`. The [next chapter](chapter:databases-async) explains what `await` really does.
+If you aren't sure, write `def`. The [databases and async chapter](chapter:databases-async) explains what `await` really does.
 
 ## Errors people can act on
 

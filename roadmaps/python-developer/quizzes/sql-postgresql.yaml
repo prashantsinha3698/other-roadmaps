@@ -1,0 +1,35 @@
+- q: "A report of spending per customer is missing customers who never ordered. Why?"
+  kind: scenario
+  options:
+    - ["It uses `JOIN` where it needs `LEFT JOIN`", "Right. An inner join drops customers without a matching order. `LEFT JOIN` keeps them, with `NULL` for the total."]
+    - ["`GROUP BY` removes empty groups", "Grouping only sees rows that survived the join. They were already gone."]
+    - ["The database has no index", "An index changes the speed. It never changes the result."]
+  answer: 0
+- q: "You want each customer's most expensive order, with its date. What fits best?"
+  kind: scenario
+  options:
+    - ["`SELECT customer_id, MAX(cents), day … GROUP BY customer_id`", "PostgreSQL rejects it, because `day` isn't grouped. Which day should it show?"]
+    - ["A window function with `PARTITION BY customer_id`, then keep rank 1", "Right. It keeps whole rows, so the date comes from the same order."]
+    - ["One query per customer, in a loop", "Correct, and a thousand times slower than it has to be."]
+  answer: 1
+- q: "There's an index on `(customer_id, day)`. Which query can't make good use of it?"
+  kind: concept
+  options:
+    - ["`WHERE customer_id = 7`", "It can. This is the first column."]
+    - ["`WHERE customer_id = 7 AND day > '2026-12-01'`", "This is what the index is made for."]
+    - ["`WHERE day > '2026-12-01'`", "Right. It's like looking for a first name in a phone book that's sorted by surname."]
+  answer: 2
+- q: "Two buyers want the last ticket. Which statement is safe without further locks?"
+  kind: scenario
+  options:
+    - ["Read the number, check it in Python, then write the new number", "Both can read 1 before either writes."]
+    - ["`UPDATE ticket SET left_over = left_over - 1 WHERE id = 5 AND left_over > 0`", "Right. The check and the change are one step. If no row changed, the ticket was gone."]
+    - ["The same as the first, inside a transaction", "With the default isolation, both transactions can still read 1."]
+  answer: 1
+- q: "Why does an order line store the price again, when the product table already has it?"
+  kind: concept
+  options:
+    - ["To avoid a join", "That's a side effect. It isn't the reason."]
+    - ["Because it's a different fact: what the customer paid on that day", "Right. If the product gets more expensive, last year's invoice must stay as it was."]
+    - ["It's a mistake, since each fact should be stored once", "The current price and the paid price are two facts."]
+  answer: 1

@@ -16,7 +16,7 @@ requirements:
 steps:
   - { title: Choose the questions, text: "Write five things you'd want to ask an assistant about this data. The tools come from those, not from your tables." }
   - { title: Write plain functions, text: "Search, get one item, list recent. Test them as ordinary Python." }
-  - { title: Turn them into tools, text: "Add `@mcp.tool()`, type hints and docstrings. Test in memory with `Client(mcp)`, as in [chapter 10](chapter:ai-automation)." }
+  - { title: Turn them into tools, text: "Add `@mcp.tool()`, type hints and docstrings. Test in memory with `Client(mcp)`, as in [the AI and automation chapter](chapter:ai-automation)." }
   - { title: Try it with an assistant, text: "Add it to an app that supports MCP, such as Claude Code, and ask your five questions. Where it picks the wrong tool, change the description." }
   - { title: Lock it down, text: "Open the database in read-only mode. Refuse paths outside the folder. Cap the size of the results." }
 result: "The assistant answers your five questions with real data, and a request to change or delete something isn't possible."

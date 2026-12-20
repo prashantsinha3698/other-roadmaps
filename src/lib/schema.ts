@@ -40,6 +40,8 @@ export const roadmapSchema = z.strictObject({
   })).min(2),
   phases: z.array(z.strictObject({ title: text, text })).min(2),
   weeks: z.array(z.strictObject({
+    /** Names the free-text tasks in a learner's saved progress. Give one when weeks are inserted or reordered, and never change it. */
+    id: slug.optional(),
     title: text,
     phase: z.number().int().min(1),
     hours: text,
@@ -153,6 +155,10 @@ export const interviewSchema = z.array(z.strictObject({
 
 export const certificationsSchema = z.strictObject({
   intro: text,
+  /** Who runs the exams, for the “independent material” note. */
+  by: text,
+  /** Meta description of the page. */
+  description: z.string().min(50).max(170),
   eligibility: z.array(text).min(2),
   sources: z.array(z.strictObject({ title: text, url: z.url() })).min(1),
   checked: day,
@@ -162,12 +168,14 @@ export const certificationsSchema = z.strictObject({
     who: text,
     prerequisites: text,
     objectives: z.array(text).min(3),
-    domains: z.array(z.strictObject({ name: text, weight: z.number().int(), chapters: z.array(slug), note: text })).min(4),
+    domains: z.array(z.strictObject({ name: text, weight: z.number().positive(), chapters: z.array(slug), note: text })).min(4),
     videos: z.array(z.string().regex(/^[\w-]{11}$/)).default([]),
     practice: z.array(text).min(3),
     checks: z.array(z.strictObject({ q: text, a: text })).min(3),
     revision: z.array(text).min(4),
   }).refine((e) => e.domains.reduce((n, d) => n + d.weight, 0) === 100, "domain weights must add up to 100")),
+  /** Exams worth knowing about that this page doesn't prepare for in detail. */
+  others: z.array(z.strictObject({ name: text, who: text, facts: text, url: z.url() })).default([]),
 });
 
 export const briefsSchema = z.array(z.strictObject({

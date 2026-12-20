@@ -1,30 +1,33 @@
 order: 3
 title: Python Developer Roadmap
 short: Python Developer
-heading: Learn Python by building with it
-description: A practical learning path for developers who want to learn Python, build APIs, automate tasks, work with databases and create AI applications.
-lead: "From installing Python properly to a tested, deployed API, then a first taste of AI, automation and data work. The full code samples were run before publishing, and you can see what they print."
+heading: From your first line of Python to systems in the cloud
+description: A complete, free path for Python developers. Language, algorithms, SQL and NoSQL, FastAPI, Django, pandas, Docker, Kubernetes, AWS, system design and AI.
+lead: "Fifty-two weeks of work in seven phases, with ten projects and one app that grows with you all year. You start with no experience, and finish able to design, build, test, ship and run real software. The full code samples were run before publishing, and you can see what they print."
 storageKey: roadmap_python_progress
 difficulty: Beginner to advanced
-weeksNote: 9 weeks of work
-hours: 7 to 11 hours a week
-checked: 2026-12-15
+weeksNote: 52 weeks of work
+hours: about 10 hours a week
+checked: 2026-12-20
 audience:
-  - Complete beginners who want a clear order to follow
-  - Developers who know another language, including Apex and JavaScript
-  - Backend developers moving to FastAPI
-  - People heading for AI engineering who need solid Python first
-  - Anyone with a repetitive task that a script could do
+  - Complete beginners who want one clear order, and no gaps
+  - Developers who know another language, including Apex, Java and JavaScript
+  - Python beginners who are stuck between tutorials and real projects
+  - Backend, data, DevOps and AI engineers in the making
+  - People preparing for interviews or for an AWS or Kubernetes certificate
 prerequisites:
-  - "A computer you can install software on. Windows, macOS and Linux all work."
+  - "A computer you can install software on. Windows, macOS and Linux all work. From phase 5 on, 16 GB of memory helps."
   - "No programming experience. If you have some, pick “I already program” below."
-  - "A free GitHub account, from week 5 onwards."
-skills: [Python, uv, Data structures, Big-O, OOP, Type hints, REST APIs, JSON and CSV, pytest, Ruff, Git, FastAPI, Pydantic, SQL, SQLAlchemy, asyncio, Docker, GitHub Actions, LLM APIs, MCP]
+  - "Time. At 10 hours a week this takes about a year. At 15 hours it takes about eight months, and at 8 or 9 hours about 14."
+  - "Nearly everything is free. Phase 6 can cost a little if your AWS credits run out, so set a budget alert first. Exams cost money and are optional."
+skills: [Python, Linux and Bash, Git and GitHub, Data structures and algorithms, pytest, asyncio, Software design, SQL and PostgreSQL, MongoDB and Redis, FastAPI, Django, Web security, Queues and webhooks, NumPy and pandas, OpenCV, Airflow, Nginx, Docker, GitHub Actions, Prometheus, AWS, Terraform, Kubernetes, System design, scikit-learn, PyTorch, LLM APIs, RAG, MCP]
 builds:
-  - { title: Automation that runs itself, text: "Scripts that connect two systems, survive a bad network, and can be run twice without harm." }
-  - { title: A real backend, text: "A FastAPI service with sign-in, a database, migrations and tests." }
-  - { title: Data jobs, text: "Programs that clean and summarise files too big to open." }
-  - { title: A first AI app, text: "An assistant that answers from your own documents and says where the answer came from." }
+  - { title: One app that grows all year, text: "Tally starts as a small script and ends as a service in the cloud with its own model. Its Git history shows how you've developed." }
+  - { title: A backend that stays correct, text: "Orders, stock and payments that survive double clicks, crashes and 500 people at once." }
+  - { title: Data pipelines, text: "Nightly jobs that clean, check and load data, and can be repeated without harm." }
+  - { title: A cloud environment from code, text: "Network, database, containers and monitoring on AWS, built and removed with one command." }
+  - { title: AI that names its sources, text: "An assistant over your own documents, with a test set that shows how good it is." }
+  - { title: Your own product, text: "A capstone that real people use, and that your applications lead with." }
 session:
   file: tasks, a small API
   lines:
@@ -39,88 +42,491 @@ session:
 tracks:
   - id: beginner
     title: I'm new to programming
-    text: "Take the chapters in order. Weeks 1 to 4 matter most, so don't rush them. Type the examples instead of pasting them."
+    text: "Take everything in order. Phase 1 matters most, so give it the time it needs. Type the examples instead of pasting them, and don't skip the project weeks."
     start: getting-started
   - id: developer
     title: I already program
-    text: "Skim the first chapters for what's different in Python: environments, f-strings, comprehensions and the mutable default trap. Take their quizzes first. If you get 5 or more right, move on."
-    revise: [fundamentals, data-structures]
+    text: "Take the quizzes of phase 1 first. With 5 or more right answers, move on. You can probably start in week 9, and finish in eight or nine months."
+    revise: [fundamentals, data-structures, functions-modules-oop, git-github]
+    start: getting-started
+  - id: certification
+    title: I want a certificate as well
+    text: "Follow the normal order and add an exam at two points: PCEP or PCAP after phase 2, and AWS Cloud Practitioner in week 46. Then one associate exam that fits your direction. Plan three to eight extra weeks for each associate exam."
     start: getting-started
 phases:
-  - { title: Python fundamentals, text: "Set up your tools, learn the language, and get comfortable with the containers everything else is built from." }
-  - { title: Writing better Python, text: "Split programs into parts, talk to other systems, and test what you write." }
-  - { title: Backend development, text: "Build an API, give it a database, and ship it." }
-  - { title: Python specialisations, text: "Try AI, automation and data work, then choose a direction." }
+  - { title: "Foundations", text: "Weeks 1 to 8. Your tools, the command line, Git, and the language itself, up to classes and modules." }
+  - { title: "Professional Python and algorithms", text: "Weeks 9 to 19. APIs, tests, the advanced parts of the language, the algorithms that interviews ask for, and clean design." }
+  - { title: "Backend and databases", text: "Weeks 20 to 28. SQL in depth, FastAPI and Django, NoSQL, security, queues and integrations." }
+  - { title: "Data", text: "Weeks 29 to 33. NumPy, pandas, spreadsheets, PDFs, images with OpenCV, and pipelines that run every night." }
+  - { title: "DevOps", text: "Weeks 34 to 39. Servers, Docker, CI/CD, and knowing what your program is doing in production." }
+  - { title: "Cloud and scale", text: "Weeks 40 to 46. AWS, Terraform, other clouds, Kubernetes, and the design of large systems." }
+  - { title: "AI and your career", text: "Weeks 47 to 52. Machine learning, language models and RAG, then a project of your own and your applications." }
 weeks:
-  - title: Tools and first programs
+  - id: your-tools-and-first-programs
+    title: "Your tools and first programs"
     phase: 1
-    hours: 6 to 8 hours
-    topics: [Installing Python, uv and environments, VS Code, Values and strings, Conditions]
+    hours: "8 to 10 hours"
+    topics: ["Installing Python", "uv and environments", "VS Code", "Values and strings", "Reading errors"]
     objectives: ["Create a project that someone else can run", "Read a traceback and find the line"]
-    chapters: [getting-started, fundamentals]
-    tasks: ["watch:K5KVEU3aaeQ", "read:getting-started", "do:getting-started", "quiz:getting-started", "Type out every example in chapter 2, up to Conditions"]
+    chapters: [getting-started]
+    tasks: ["watch:K5KVEU3aaeQ", "read:getting-started", "do:getting-started", "quiz:getting-started", "Change something in every example and predict what it will print before you run it"]
     done: "You can create a project with `uv`, add a package and run a program without looking up the commands."
-  - title: Loops, functions and errors
+  - id: linux-and-the-command-line
+    title: "Linux and the command line"
     phase: 1
-    hours: 7 to 9 hours
-    topics: [Loops, Functions, Type conversion, Exceptions, Problem-solving]
-    objectives: ["Break a small problem into functions", "Handle bad input without crashing"]
+    hours: "9 to 11 hours"
+    topics: ["Files and folders", "Permissions", "Pipes", "Processes", "Bash scripts"]
+    objectives: ["Find your way around without a mouse", "Automate a small job with a safe script"]
+    chapters: [linux-bash]
+    tasks: ["watch:t8ImptcC0zk", "watch:PNhq_4d-5ek", "read:linux-bash", "do:linux-bash", "quiz:linux-bash", "Use only the terminal for files for the whole week"]
+    done: "Your backup script works with spaces in file names, and stops when something goes wrong."
+  - id: git-and-github
+    title: "Git and GitHub"
+    phase: 1
+    hours: "8 to 10 hours"
+    topics: ["Commits", "Branches", "Merge conflicts", "Pull requests", "Undoing things"]
+    objectives: ["Save your work in steps that make sense", "Solve a merge conflict calmly"]
+    chapters: [git-github]
+    tasks: ["watch:mAFoROnOfHs", "read:git-github", "do:git-github", "quiz:git-github", "Put everything you've written so far on GitHub, and commit every day from now on"]
+    done: "You've undone a wrong commit in two different ways, and you know when to use each."
+  - id: values-conditions-and-loops
+    title: "Values, conditions and loops"
+    phase: 1
+    hours: "8 to 10 hours"
+    topics: ["Numbers and strings", "Conditions", "Loops", "Type conversion"]
+    objectives: ["Break a small problem into steps", "Choose between `for` and `while`"]
     chapters: [fundamentals]
-    tasks: ["read:fundamentals", "do:fundamentals", "quiz:fundamentals"]
-    done: "Your bill splitter survives anything you type into it."
-  - title: Choosing the right container
+    tasks: ["read:fundamentals", "Solve ten small tasks on Exercism's Python track", "Write a number-guessing game and a multiplication table without looking anything up"]
+    done: "You can write a program of 30 lines from an empty file."
+  - id: functions-errors-and-first-bigger-programs
+    title: "Functions, errors and first bigger programs"
     phase: 1
-    hours: 8 to 10 hours
-    topics: [Lists, dicts and sets, Stacks and queues, Sorting and searching, Big-O]
+    hours: "8 to 10 hours"
+    topics: ["Functions", "Return values", "Exceptions", "Debugging"]
+    objectives: ["Split a program into functions with one job each", "Handle bad input without crashing"]
+    chapters: [fundamentals]
+    tasks: ["do:fundamentals", "quiz:fundamentals", "Solve ten more Exercism tasks, and read two other solutions for each", "Step through one of your programs with the debugger in VS Code"]
+    done: "Your bill splitter survives anything you type into it."
+  - id: data-structures-and-big-o
+    title: "Data structures and Big-O"
+    phase: 1
+    hours: "9 to 11 hours"
+    topics: ["Lists, dicts and sets", "Stacks and queues", "Sorting and searching", "Big-O"]
     objectives: ["Choose a container and say why", "Spot code that won't scale"]
     chapters: [data-structures]
     tasks: ["watch:BgLTDT03QtU", "watch:ybe6EGe_wjo", "read:data-structures", "do:data-structures", "quiz:data-structures"]
     done: "You can solve the two-sum problem without a nested loop, and explain its cost."
-  - title: Organising your code
-    phase: 2
-    hours: 8 to 10 hours
-    topics: [Arguments, Modules, Classes, Dataclasses, Type hints]
+  - id: modules-classes-and-type-hints
+    title: "Modules, classes and type hints"
+    phase: 1
+    hours: "9 to 11 hours"
+    topics: ["Arguments", "Modules", "Classes", "Dataclasses", "Type hints"]
     objectives: ["Split a script into modules", "Model data with dataclasses"]
     chapters: [functions-modules-oop]
     tasks: ["watch:ZDa-Z5JzLYM", "watch:RwH2UzC2rIo", "read:functions-modules-oop", "do:functions-modules-oop", "quiz:functions-modules-oop"]
     done: "You've split a 40-line function into pieces, and the output hasn't changed."
-  - title: Files, APIs and automation
+  - id: project-week-tally-is-born
+    title: "Project week: Tally is born"
+    phase: 1
+    hours: "10 hours"
+    topics: ["Command-line arguments", "JSON files", "Project structure"]
+    objectives: ["Build something useful from an empty folder", "Plan, build and describe a small version 1"]
+    chapters: [functions-modules-oop, git-github]
+    tasks: ["Tally: write down what version 1 can do, and what it deliberately can't", "Tally: build milestone 1, and tag it v0.1", "Use it yourself for a week, and keep a list of what annoys you"]
+    done: "Tally adds, lists and totals expenses from the command line, and the README explains how to start it."
+  - id: files-apis-and-automation
+    title: "Files, APIs and automation"
     phase: 2
-    hours: 9 to 11 hours
-    topics: [CSV and JSON, HTTP, Authentication, Retries, Logging, Idempotency]
+    hours: "9 to 11 hours"
+    topics: ["CSV and JSON", "HTTP", "Authentication", "Retries", "Logging"]
     objectives: ["Call an API with timeouts and retries", "Write a script that's safe to run twice"]
     chapters: [files-apis-automation]
-    tasks: ["watch:Xnbef8F_Yfc", "watch:yxa-DJuuTBI", "read:files-apis-automation", "do:files-apis-automation", "quiz:files-apis-automation", "project:automation-toolkit"]
+    tasks: ["watch:Xnbef8F_Yfc", "watch:yxa-DJuuTBI", "read:files-apis-automation", "do:files-apis-automation", "quiz:files-apis-automation", "Tally: import a bank export as CSV, and skip what's already there"]
     done: "Your script adds nothing on the second run, and logs one clear line when the network is off."
-  - title: Tests and code quality
+  - id: tests-and-code-quality
+    title: "Tests and code quality"
     phase: 2
-    hours: 8 to 10 hours
-    topics: [pytest, Fixtures, Fakes, Debugging, Ruff, mypy, Git]
+    hours: "9 to 11 hours"
+    topics: ["pytest", "Fixtures", "Fakes", "Debugging", "Ruff and mypy"]
     objectives: ["Test behaviour and boundaries", "Find a bug by halving the problem"]
     chapters: [testing-quality]
-    tasks: ["watch:EgpLj86ZHFQ", "watch:828S-DMQog8", "read:testing-quality", "do:testing-quality", "quiz:testing-quality"]
+    tasks: ["watch:EgpLj86ZHFQ", "watch:828S-DMQog8", "read:testing-quality", "do:testing-quality", "quiz:testing-quality", "Tally: write tests for totals, dates and the import"]
     done: "You broke your code on purpose, and a test noticed."
-  - title: APIs with FastAPI
+  - id: project-week-automation-toolkit
+    title: "Project week: automation toolkit"
+    phase: 2
+    hours: "10 to 12 hours"
+    topics: ["API client", "Idempotency", "Command-line tools", "Failure tests"]
+    objectives: ["Connect two systems reliably", "Test what happens when the network fails"]
+    chapters: [files-apis-automation, testing-quality]
+    tasks: ["project:automation-toolkit", "Let someone else install it by following your README, and fix what they stumble over"]
+    done: "The second run copies nothing, and a program that's killed halfway continues where it stopped."
+  - id: advanced-python
+    title: "Advanced Python"
+    phase: 2
+    hours: "9 to 11 hours"
+    topics: ["Iterators and generators", "Closures", "Decorators", "Context managers", "Protocols and generics"]
+    objectives: ["Write a decorator that keeps types and names", "Process data that doesn't fit in memory"]
+    chapters: [advanced-python]
+    tasks: ["watch:FsAPt_9Bf3U", "watch:bD05uGo_sVI", "watch:-aKFBoZpiqA", "read:advanced-python", "do:advanced-python", "quiz:advanced-python"]
+    done: "You can explain each line of a decorator with arguments, and say when you wouldn't write one."
+  - id: concurrency-and-performance
+    title: "Concurrency and performance"
+    phase: 2
+    hours: "9 to 11 hours"
+    topics: ["Threads", "Processes", "asyncio", "The GIL", "Profiling"]
+    objectives: ["Choose between threads, processes and async", "Measure first, then make it faster"]
+    chapters: [concurrency-performance]
+    tasks: ["watch:yBX89xUmnyk", "watch:0vFgKr5bjWI", "read:concurrency-performance", "do:concurrency-performance", "quiz:concurrency-performance", "Tally: profile an import of 100,000 rows, and make the slowest part faster"]
+    done: "You've made a program at least three times faster, and can show the measurements."
+  - id: algorithms-1-patterns
+    title: "Algorithms 1: patterns"
+    phase: 2
+    hours: "9 to 11 hours"
+    topics: ["Two pointers", "Sliding window", "Hash maps", "Binary search", "Heaps"]
+    objectives: ["Recognise a pattern in a new problem", "Say the cost before you write the code"]
+    chapters: [algorithm-patterns]
+    tasks: ["watch:0K_eZGS5NsU", "read:algorithm-patterns", "do:algorithm-patterns", "Solve two problems a day on NeetCode or LeetCode, from easy to medium"]
+    done: "You've solved ten problems and written down the pattern behind each."
+  - id: algorithms-1-practice
+    title: "Algorithms 1: practice"
+    phase: 2
+    hours: "8 to 10 hours"
+    topics: ["Intervals", "Prefix sums", "Recursion and backtracking", "Explaining aloud"]
+    objectives: ["Solve a medium problem in 30 minutes", "Explain your thinking while you work"]
+    chapters: [algorithm-patterns]
+    tasks: ["watch:pkYVOmU3MgA", "quiz:algorithm-patterns", "Solve ten more problems, and do the first five again from memory"]
+    done: "You can repeat last week's problems without help, and explain them aloud."
+  - id: algorithms-2-trees-and-graphs
+    title: "Algorithms 2: trees and graphs"
+    phase: 2
+    hours: "9 to 11 hours"
+    topics: ["Trees", "Breadth-first and depth-first search", "Shortest paths", "Topological order"]
+    objectives: ["Turn a problem into a graph", "Choose between breadth-first and depth-first search"]
+    chapters: [trees-graphs-dp]
+    tasks: ["watch:tWVWeAqZ0WU", "read:trees-graphs-dp", "Solve eight tree and graph problems"]
+    done: "You can write both searches from memory, without a bug."
+  - id: algorithms-2-dynamic-programming
+    title: "Algorithms 2: dynamic programming"
+    phase: 2
+    hours: "8 to 10 hours"
+    topics: ["Memoization", "Tables", "Choosing a state"]
+    objectives: ["Find the repeated subproblem", "Go from a slow recursion to a fast one"]
+    chapters: [trees-graphs-dp]
+    tasks: ["watch:_i4Yxeh5ceQ", "do:trees-graphs-dp", "quiz:trees-graphs-dp", "Solve five problems with dynamic programming, then two a week for the rest of the year"]
+    done: "You've solved a problem first slowly, then with a cache, then with a table."
+  - id: software-design
+    title: "Software design"
+    phase: 2
+    hours: "9 to 11 hours"
+    topics: ["Coupling and cohesion", "SOLID", "Design patterns", "Refactoring", "Dependency injection"]
+    objectives: ["Change code without breaking it", "Say when a pattern helps and when it's in the way"]
+    chapters: [software-design]
+    tasks: ["watch:pTB30aXS77U", "watch:g7EGMWvJ1fI", "read:software-design", "do:software-design", "quiz:software-design", "Tally: separate the core from storage and command line, in small commits with green tests", "Tally: finish milestone 2, and tag it v0.2"]
+    done: "Tally's core can be tested without a file, a network or a clock."
+  - id: project-week-publish-a-library
+    title: "Project week: publish a library"
+    phase: 2
+    hours: "12 to 15 hours"
+    topics: ["Public interfaces", "Typing", "Semantic versions", "PyPI"]
+    objectives: ["Design an interface that others enjoy using", "Release from GitHub without a stored password"]
+    chapters: [advanced-python, software-design]
+    tasks: ["project:python-library", "Optional: go through the PCEP or PCAP topics on the certifications page, and decide whether you want the exam"]
+    done: "Someone else can install your package with one command, and the example in the README works."
+  - id: sql-1-asking-questions
+    title: "SQL 1: asking questions"
     phase: 3
-    hours: 9 to 11 hours
-    topics: [Routes, Validation, Dependencies, Sign-in, Testing an API]
+    hours: "9 to 11 hours"
+    topics: ["Tables and types", "Joins", "Grouping", "Subqueries and CTEs"]
+    objectives: ["Answer a business question with one query", "Explain each kind of join"]
+    chapters: [sql-postgresql]
+    tasks: ["watch:l1X9_4NsnyI", "read:sql-postgresql", "Solve 20 exercises on PostgreSQL Exercises (pgexercises.com)"]
+    done: "You can find customers without an order in two different ways."
+  - id: sql-2-design-and-speed
+    title: "SQL 2: design and speed"
+    phase: 3
+    hours: "9 to 11 hours"
+    topics: ["Normal forms", "Constraints", "Window functions", "Indexes", "Transactions"]
+    objectives: ["Design tables that refuse wrong data", "Read a query plan and choose an index"]
+    chapters: [sql-postgresql]
+    tasks: ["watch:qw--VYLpxG4", "do:sql-postgresql", "quiz:sql-postgresql", "Tally: design its tables on paper, with keys and constraints"]
+    done: "You've made a slow query at least ten times faster with the right index."
+  - id: apis-with-fastapi
+    title: "APIs with FastAPI"
+    phase: 3
+    hours: "9 to 11 hours"
+    topics: ["Routes", "Validation", "Dependencies", "Sign-in", "Testing an API"]
     objectives: ["Design routes with sensible status codes", "Stop one user from reaching another's data"]
     chapters: [fastapi]
     tasks: ["watch:iukOehU5aF4", "read:fastapi", "do:fastapi", "quiz:fastapi"]
     done: "Your API has a passing test that proves one user can't change another's task."
-  - title: Databases, async and shipping it
+  - id: databases-from-python
+    title: "Databases from Python"
     phase: 3
-    hours: 11 to 14 hours
-    topics: [SQL, SQLAlchemy, Transactions, Migrations, asyncio, Docker, GitHub Actions]
-    objectives: ["Keep data safe when something fails halfway", "Build an image and check every push"]
-    chapters: [databases-async, packaging-deployment]
-    tasks: ["watch:oAkLSJNr5zY", "read:databases-async", "do:databases-async", "quiz:databases-async", "watch:bi0cKgmRuiA", "watch:R8_veQiYBjI", "read:packaging-deployment", "do:packaging-deployment", "quiz:packaging-deployment", "project:task-api"]
-    done: "A pull request on your task API gets a green check, and `docker run` starts it. This is the biggest week. Split it in two if you need to."
-  - title: Choosing a direction
+    hours: "9 to 11 hours"
+    topics: ["SQLAlchemy", "Transactions", "Migrations", "Async sessions"]
+    objectives: ["Keep data safe when something fails halfway", "Change a table without losing data"]
+    chapters: [databases-async]
+    tasks: ["watch:oAkLSJNr5zY", "read:databases-async", "do:databases-async", "quiz:databases-async", "Tally: move to PostgreSQL with migrations, and put an API in front"]
+    done: "A test shows that a failed operation leaves nothing half done."
+  - id: nosql-and-redis
+    title: "NoSQL and Redis"
+    phase: 3
+    hours: "8 to 10 hours"
+    topics: ["Documents", "Key-value stores", "Caching", "Expiry", "Rate limits"]
+    objectives: ["Choose a database for a reason", "Cache something, and keep it correct"]
+    chapters: [nosql-redis]
+    tasks: ["watch:6nY-kci1rlo", "watch:UpsZDGutpZc", "read:nosql-redis", "do:nosql-redis", "quiz:nosql-redis"]
+    done: "You can say for three projects which database you'd use, and why not the others."
+  - id: web-security
+    title: "Web security"
+    phase: 3
+    hours: "8 to 10 hours"
+    topics: ["Passwords", "Sessions and tokens", "OAuth and OpenID Connect", "OWASP Top 10", "Secrets"]
+    objectives: ["Attack your own app, then close the holes", "Explain what happens when you sign in with Google"]
+    chapters: [web-security]
+    tasks: ["watch:V8utm_77TEs", "read:web-security", "do:web-security", "quiz:web-security", "Go through Tally and your task API with the checklist from the chapter"]
+    done: "You've found and repaired at least two weaknesses in your own code."
+  - id: django
+    title: "Django"
+    phase: 3
+    hours: "9 to 11 hours"
+    topics: ["Models and migrations", "The ORM", "The admin", "Forms and sign-in", "Django REST framework"]
+    objectives: ["Build a data-driven site quickly", "Avoid the N+1 problem"]
+    chapters: [django]
+    tasks: ["watch:u1GnZfDw5LU", "watch:Rp5vd34d-z4", "read:django", "do:django", "quiz:django"]
+    done: "You can say when you'd choose Django and when FastAPI, with one example for each."
+  - id: integrations-queues-and-events
+    title: "Integrations, queues and events"
+    phase: 3
+    hours: "9 to 11 hours"
+    topics: ["Webhooks", "Task queues", "Celery", "Kafka and RabbitMQ", "The outbox pattern"]
+    objectives: ["Process work in the background, safely", "Receive a webhook that arrives twice"]
+    chapters: [integrations-messaging]
+    tasks: ["watch:0gtdUkEzzn4", "watch:1HOVtQ-_fcE", "read:integrations-messaging", "do:integrations-messaging", "quiz:integrations-messaging", "Tally: run large imports in the background, and finish milestone 3 (v0.3)"]
+    done: "You stop the worker in the middle of a job, and nothing is lost or done twice."
+  - id: project-week-order-service
+    title: "Project week: order service"
+    phase: 3
+    hours: "15 hours, the rest later"
+    topics: ["State machines", "Stock and payments", "Idempotency", "Load tests"]
+    objectives: ["Stay correct when many people act at the same time", "Design for failure at each step"]
+    chapters: [integrations-messaging, sql-postgresql]
+    tasks: ["project:order-service", "Finish states, stock and the outbox this week. Payments can continue alongside phase 4"]
+    done: "50 simultaneous orders for the last 10 items end with exactly 10 sold."
+  - id: numpy-and-pandas-1
+    title: "NumPy and pandas 1"
     phase: 4
-    hours: 8 to 12 hours
-    topics: [LLM APIs, Retrieval, MCP, Data processing, Scheduled jobs]
-    objectives: ["Call a model and check its answer", "Finish one small project in the area you liked most"]
+    hours: "9 to 11 hours"
+    topics: ["Arrays", "DataFrames", "Cleaning", "Selecting"]
+    objectives: ["Replace loops with array operations", "Clean a messy file and count what you lose"]
+    chapters: [numpy-pandas]
+    tasks: ["watch:2uvysYbKdjM", "watch:QUT1VHiLmmI", "read:numpy-pandas", "Choose the data set for your analysis, and write down three questions"]
+    done: "You can load an unknown CSV and describe its problems in ten minutes."
+  - id: numpy-and-pandas-2
+    title: "NumPy and pandas 2"
+    phase: 4
+    hours: "9 to 11 hours"
+    topics: ["Merge and group", "Time series", "Charts", "Polars and DuckDB"]
+    objectives: ["Join tables without wrong totals", "Draw a chart that makes one point"]
+    chapters: [numpy-pandas]
+    tasks: ["do:numpy-pandas", "quiz:numpy-pandas", "Tally: create a monthly report with three charts"]
+    done: "Your notebook runs from top to bottom on someone else's computer."
+  - id: spreadsheets-pdfs-and-images
+    title: "Spreadsheets, PDFs and images"
+    phase: 4
+    hours: "9 to 11 hours"
+    topics: ["CSV and Excel", "PDF", "Pillow", "OpenCV", "OCR"]
+    objectives: ["Read and write files that people use", "Prepare a photo so that it can be read"]
+    chapters: [documents-images]
+    tasks: ["watch:oXlwWbU8l2o", "watch:TMqH2fYhxh0", "read:documents-images", "do:documents-images", "quiz:documents-images", "Tally: accept a photo of a receipt, and export the report to Excel"]
+    done: "Ten photographed receipts become ten rows, and the doubtful ones are marked."
+  - id: data-engineering
+    title: "Data engineering"
+    phase: 4
+    hours: "9 to 11 hours"
+    topics: ["Repeatable pipelines", "Data quality", "Parquet", "Airflow", "dbt"]
+    objectives: ["Run any day again without harm", "Stop bad data before it reaches a report"]
+    chapters: [data-engineering]
+    tasks: ["watch:5peQThvQmQk", "read:data-engineering", "do:data-engineering", "quiz:data-engineering"]
+    done: "You've loaded 60 days twice, and the second time changed nothing."
+  - id: project-week-data-service
+    title: "Project week: data service"
+    phase: 4
+    hours: "12 to 15 hours"
+    topics: ["Streaming files", "Background jobs", "Rejected rows"]
+    objectives: ["Process large files with little memory", "Report exactly what was rejected, and why"]
+    chapters: [data-engineering, documents-images]
+    tasks: ["project:data-service", "Tally: finish milestone 4, and tag it v0.4"]
+    done: "100,000 rows go through, and every rejected row has a reason."
+  - id: networking-and-servers
+    title: "Networking and servers"
+    phase: 5
+    hours: "9 to 11 hours"
+    topics: ["DNS, TCP and TLS", "SSH", "Firewalls", "systemd", "Nginx"]
+    objectives: ["Find out where a request gets stuck", "Run an app on a server you've secured"]
+    chapters: [servers-networking]
+    tasks: ["watch:q8OleYuqntY", "read:servers-networking", "do:servers-networking", "quiz:servers-networking"]
+    done: "Your API runs under your own address with HTTPS, and comes back by itself after a restart."
+  - id: packaging-and-a-first-container
+    title: "Packaging and a first container"
+    phase: 5
+    hours: "8 to 10 hours"
+    topics: ["pyproject.toml", "Lock files", "Dockerfile", "First GitHub workflow"]
+    objectives: ["Build a package and an image", "Check every push automatically"]
+    chapters: [packaging-deployment]
+    tasks: ["watch:bi0cKgmRuiA", "watch:R8_veQiYBjI", "read:packaging-deployment", "do:packaging-deployment", "quiz:packaging-deployment"]
+    done: "A pull request gets a green check, and `docker run` starts your app."
+  - id: docker-in-depth
+    title: "Docker in depth"
+    phase: 5
+    hours: "9 to 11 hours"
+    topics: ["Layers and cache", "Multi-stage builds", "Compose", "Volumes and networks"]
+    objectives: ["Run a whole system with one command", "Find out why a container stops"]
+    chapters: [docker-in-depth]
+    tasks: ["watch:rjjES5IsPdg", "watch:3c-iBn73dDE", "read:docker-in-depth", "do:docker-in-depth", "quiz:docker-in-depth", "Tally: run API, worker, database and Redis with Compose"]
+    done: "A fresh clone and one command give you the complete system."
+  - id: ci-cd
+    title: "CI/CD"
+    phase: 5
+    hours: "8 to 10 hours"
+    topics: ["GitHub Actions", "Test matrix", "OIDC", "Safe deployments", "Rollback"]
+    objectives: ["Deploy without a stored key", "Go back to the last version within minutes"]
+    chapters: [ci-cd]
+    tasks: ["watch:Xwpi0ITkL3U", "read:ci-cd", "do:ci-cd", "quiz:ci-cd"]
+    done: "Three broken pull requests were stopped by three different checks."
+  - id: observability
+    title: "Observability"
+    phase: 5
+    hours: "8 to 10 hours"
+    topics: ["Structured logs", "Prometheus and Grafana", "OpenTelemetry", "Alerts", "Load tests"]
+    objectives: ["See what's slow, and for whom", "Set an alert that's worth waking up for"]
+    chapters: [observability]
+    tasks: ["watch:moLWjeXoVso", "read:observability", "do:observability", "quiz:observability", "Tally: add structured logs, metrics and one alert"]
+    done: "You found a fault that someone else built in, using only logs and graphs."
+  - id: project-week-task-api-in-production
+    title: "Project week: task API in production"
+    phase: 5
+    hours: "15 hours"
+    topics: ["Sign-in", "Migrations", "Deployment", "Documentation"]
+    objectives: ["Bring everything from phases 3 and 5 together", "Hand over a project that others can run"]
+    chapters: [fastapi, packaging-deployment, observability]
+    tasks: ["project:task-api", "Tally: put it online, finish milestone 5, and tag it v0.5"]
+    done: "Two apps of yours are online, tested, monitored, and deployed automatically."
+  - id: aws-core-services
+    title: "AWS core services"
+    phase: 6
+    hours: "10 to 12 hours"
+    topics: ["IAM", "VPC", "EC2, ECS and Fargate", "S3 and RDS", "Costs"]
+    objectives: ["Secure an account and limit its cost", "Run a container with a managed database"]
+    chapters: [aws-core]
+    tasks: ["watch:7HKot-brXFE", "watch:c3Cn4xYfxJY", "read:aws-core", "do:aws-core", "quiz:aws-core"]
+    done: "Your API ran on AWS, you know what it cost, and nothing of it is left."
+  - id: aws-with-python
+    title: "AWS with Python"
+    phase: 6
+    hours: "9 to 11 hours"
+    topics: ["boto3", "Lambda", "SQS", "DynamoDB", "Testing with moto"]
+    objectives: ["React to an upload without a server", "Test cloud code on your own machine"]
+    chapters: [aws-python]
+    tasks: ["watch:4AgWKVBOjVc", "watch:lKPnz27rCPQ", "read:aws-python", "do:aws-python", "quiz:aws-python", "Tally: send receipts straight to S3, and process them with Lambda"]
+    done: "50 uploads give 49 rows, and an alarm for the broken one."
+  - id: terraform-azure-and-google-cloud
+    title: "Terraform, Azure and Google Cloud"
+    phase: 6
+    hours: "9 to 11 hours"
+    topics: ["Infrastructure as code", "State", "Modules", "Azure", "Google Cloud"]
+    objectives: ["Build and remove an environment with one command", "Find your way around a second cloud"]
+    chapters: [terraform-clouds]
+    tasks: ["watch:7xngnjfIlK4", "watch:wFsOjHgvUfM", "read:terraform-clouds", "do:terraform-clouds", "quiz:terraform-clouds"]
+    done: "You destroyed your environment and rebuilt it without a single click."
+  - id: kubernetes-1-the-building-blocks
+    title: "Kubernetes 1: the building blocks"
+    phase: 6
+    hours: "9 to 11 hours"
+    topics: ["Pods and Deployments", "Services", "ConfigMaps and Secrets", "kubectl"]
+    objectives: ["Run an app on a local cluster", "Explain how the wanted state is kept"]
+    chapters: [kubernetes]
+    tasks: ["watch:_4uQI4ihGVU", "read:kubernetes", "Tally: run the API on a local cluster with kind"]
+    done: "You can draw what happens between `kubectl apply` and a running pod."
+  - id: kubernetes-2-running-it-well
+    title: "Kubernetes 2: running it well"
+    phase: 6
+    hours: "9 to 11 hours"
+    topics: ["Probes", "Limits", "Rolling updates", "Helm", "Debugging"]
+    objectives: ["Update an app under load without failed requests", "Solve the five most common faults"]
+    chapters: [kubernetes]
+    tasks: ["watch:X48VuDVv0do", "do:kubernetes", "quiz:kubernetes"]
+    done: "You found each of the five faults using only `kubectl`."
+  - id: system-design
+    title: "System design"
+    phase: 6
+    hours: "9 to 11 hours"
+    topics: ["Estimates", "Scaling", "Caching", "Partitioning", "Consistency"]
+    objectives: ["Design a system in 45 minutes", "Name the price of each part you add"]
+    chapters: [system-design]
+    tasks: ["watch:C842vFY5kRo", "watch:m8Icp_Cid5o", "read:system-design", "do:system-design", "quiz:system-design"]
+    done: "You've explained a design to someone, and answered “what if this part fails?” for each arrow."
+  - id: project-week-cloud-platform
+    title: "Project week: cloud platform"
+    phase: 6
+    hours: "15 hours"
+    topics: ["Terraform", "ECS", "Rollback", "Runbook"]
+    objectives: ["Describe a complete environment as code", "Practise a failure before it happens"]
+    chapters: [aws-core, terraform-clouds, ci-cd]
+    tasks: ["project:cloud-platform", "Tally: finish milestone 6, and tag it v0.6", "Optional: revise for AWS Cloud Practitioner with the certifications page"]
+    done: "One command builds everything, another removes it, and the README has a drawing and the costs."
+  - id: machine-learning
+    title: "Machine learning"
+    phase: 7
+    hours: "10 to 12 hours"
+    topics: ["scikit-learn", "Honest testing", "Metrics", "PyTorch", "Serving a model"]
+    objectives: ["Train a model that doesn't cheat", "Say honestly how good it is"]
+    chapters: [machine-learning]
+    tasks: ["watch:SIEaLBXr0rk", "watch:r1bquDz5GGA", "read:machine-learning", "do:machine-learning", "quiz:machine-learning", "Tally: suggest a category with a model, and compare it with your rules"]
+    done: "You can show three numbers: the simple rule, the model in training, and the model on unseen data."
+  - id: language-models-and-automation
+    title: "Language models and automation"
+    phase: 7
+    hours: "8 to 10 hours"
+    topics: ["LLM APIs", "Structured output", "MCP", "Scheduled jobs"]
+    objectives: ["Call a model and check its answer", "Build a tool that an assistant can use"]
     chapters: [ai-automation]
-    tasks: ["read:ai-automation", "watch:zX3pMXmRaPE", "do:ai-automation", "quiz:ai-automation", "project:data-service", "project:ai-assistant", "project:mcp-server"]
-    done: "You've finished one of the three projects. The other two are optional."
+    tasks: ["watch:zX3pMXmRaPE", "read:ai-automation", "do:ai-automation", "quiz:ai-automation"]
+    done: "Your program validates the model's answer, and has a test that runs without an API key."
+  - id: rag
+    title: "RAG"
+    phase: 7
+    hours: "9 to 11 hours"
+    topics: ["Chunks", "Embeddings", "Hybrid search", "Citations", "Evaluation"]
+    objectives: ["Answer from your own documents, with sources", "Measure the search before you change it"]
+    chapters: [rag]
+    tasks: ["watch:sVcwVQRHIc8", "watch:DWP_-jMTNH0", "read:rag", "do:rag", "quiz:rag"]
+    done: "You have a table that shows how each change affected the hit rate."
+  - id: project-week-ai-assistant
+    title: "Project week: AI assistant"
+    phase: 7
+    hours: "15 hours"
+    topics: ["Document import", "Evaluation", "MCP server", "Permissions"]
+    objectives: ["Build an AI feature that you can trust", "Limit what it can do"]
+    chapters: [rag, ai-automation]
+    tasks: ["project:ai-assistant", "project:mcp-server", "Tally: answer questions in plain language, with a prepared query behind each", "project:tally"]
+    done: "The assistant names its sources, and says so when it doesn't know. The MCP server is optional."
+  - id: capstone
+    title: "Capstone"
+    phase: 7
+    hours: "15 hours a week, for two to four weeks"
+    topics: ["Talking to users", "Scope", "Deployment", "Feedback"]
+    objectives: ["Find out what's really needed, and leave the rest out", "Bring your own product online"]
+    chapters: [system-design, career]
+    tasks: ["project:capstone", "Start with three conversations, and put a tiny version online in the first days"]
+    done: "Three people have used it without your help. Take as many calendar weeks as you need."
+  - id: career-and-next-steps
+    title: "Career and next steps"
+    phase: 7
+    hours: "8 to 10 hours"
+    topics: ["Portfolio", "CV", "Interviews", "Open source", "Certificates"]
+    objectives: ["Show your work so that it's understood in two minutes", "Prepare for each kind of interview"]
+    chapters: [career]
+    tasks: ["watch:BeqlRl5dV_8", "read:career", "do:career", "quiz:career", "Go through the interview questions, and explain 20 of the answers aloud", "Choose your direction for the next year, and write down the first step"]
+    done: "Your three best projects are easy to find and easy to start, and the first five applications are out."

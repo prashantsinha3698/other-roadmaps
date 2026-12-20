@@ -3,13 +3,14 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { parse } from "yaml";
 import { getGlossary, getRoadmaps } from "../src/lib/content.ts";
-import { renderMarkdown } from "../src/lib/markdown.ts";
+import { llmsFullTxt } from "../src/lib/llms.ts";
+import { inline, renderCode, renderMarkdown } from "../src/lib/markdown.ts";
 import { briefsSchema } from "../src/lib/schema.ts";
 
 const roadmaps = getRoadmaps();                       // throws on a schema error or a broken internal link
 
 test("the three roadmaps are there, with the chapters that were planned", () => {
-  assert.deepEqual(roadmaps.map((r) => [r.slug, r.chapters.length]), [["claude-developer", 13], ["agentic-ai", 12], ["python-developer", 10]]);
+  assert.deepEqual(roadmaps.map((r) => [r.slug, r.chapters.length]), [["claude-developer", 13], ["agentic-ai", 12], ["python-developer", 37]]);
   assert.ok(getGlossary().length > 40);
 });
 
@@ -45,6 +46,17 @@ for (const r of roadmaps) {
       assert.doesNotMatch(c.body, /\bPLACEHOLDER\b|\bTODO:|lorem ipsum/, c.slug);
     }
   });
+
+  test(`${r.slug}: quizzes and interview questions render`, async () => {
+    for (const q of r.chapters.flatMap((c) => c.quiz)) {
+      for (const s of [q.q, ...q.options.flat()]) inline(s, r.slug);
+      if (q.code) await renderCode(q.code, q.lang);
+    }
+    for (const q of r.interview) {
+      for (const s of [q.q, q.answer, q.why, q.follow]) inline(s, r.slug);
+      if (q.code) await renderCode(q.code, q.lang);
+    }
+  });
 }
 
 test("raw HTML and script links in content are made harmless", async () => {
@@ -53,7 +65,24 @@ test("raw HTML and script links in content are made harmless", async () => {
 });
 
 test("the certification weights add up, and each exam names its official guide", () => {
-  const { certifications: c } = roadmaps[0];
-  assert.equal(c?.exams.length, 5);
-  for (const e of c!.exams) assert.equal(e.domains.reduce((n, d) => n + d.weight, 0), 100, e.code);
+  assert.deepEqual(roadmaps.map((r) => [r.slug, r.certifications?.exams.length ?? 0]), [["claude-developer", 5], ["agentic-ai", 0], ["python-developer", 7]]);
+  for (const e of roadmaps.flatMap((r) => r.certifications?.exams ?? [])) {
+    assert.equal(e.domains.reduce((n, d) => n + d.weight, 0), 100, e.code);
+    assert.match(e.guide, /^https:/);
+  }
+});
+
+test("weeks with an id keep it in the progress key, so a new plan can't tick the wrong task", () => {
+  const python = roadmaps.find((r) => r.slug === "python-developer")!;
+  const free = python.weeks.flatMap((w) => w.tasks.filter((t) => t.kind === "task"));
+  assert.ok(free.length > 0);
+  for (const t of free) assert.match(t.key, /^wk:[a-z][a-z0-9-]*:\d+$/);
+});
+
+test("the full text for AI assistants has every chapter, project and exam", () => {
+  for (const r of roadmaps) {
+    const text = llmsFullTxt(r);
+    for (const x of [...r.chapters.map((c) => `/chapters/${c.slug}`), ...r.projects.map((p) => `/projects/${p.slug}`)]) assert.ok(text.includes(`URL: https://prashantsinha.dev${r.path.startsWith("/roadmaps") ? "" : "/roadmaps"}${r.path}${x}\n`), x);
+    for (const e of r.certifications?.exams ?? []) assert.ok(text.includes(`## ${e.name} (${e.code})`), e.code);
+  }
 });

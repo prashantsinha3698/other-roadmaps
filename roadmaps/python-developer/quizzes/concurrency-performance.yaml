@@ -1,0 +1,39 @@
+- q: "A script downloads 500 small files, one at a time, and the processor is nearly idle. What helps?"
+  kind: scenario
+  options:
+    - ["A process pool with one process per core", "It would help a little, but the work isn't calculation. Processes are the heavy tool for a light problem."]
+    - ["Rewriting the loop in C", "The time goes into waiting for the network. A faster language waits just as long."]
+    - ["A thread pool, or asyncio", "Right. It's all waiting, and the lock is released while a thread waits."]
+  answer: 2
+- q: "Why don't threads speed up pure-Python calculations on standard Python?"
+  kind: concept
+  options:
+    - ["Only one thread can run Python code at a time", "Right. That's the global interpreter lock. Use processes, or a library that does the work outside it."]
+    - ["Threads always run on the same core", "The operating system can move them between cores. They still take turns."]
+    - ["Python doesn't have real threads", "They're real operating-system threads."]
+  answer: 0
+- q: "Two threads run this at the same moment, with one item in stock. What can go wrong?"
+  kind: code
+  code: |
+    if stock["pen"] > 0:
+        stock["pen"] -= 1
+        ship("pen")
+  options:
+    - ["Nothing. The GIL makes it safe", "The lock protects the interpreter, not your logic. A switch can happen between the check and the change."]
+    - ["Both see 1, and both ship", "Right. The check and the change need to be one step, under a lock."]
+    - ["Python raises a `RuntimeError`", "There's no warning. You find out from the customer."]
+  answer: 1
+- q: "What's the first thing to do about a slow report?"
+  kind: scenario
+  options:
+    - ["Add a cache", "Maybe later. If you don't know what's slow, you don't know what to cache."]
+    - ["Run it under a profiler", "Right. One query or one line usually takes most of the time."]
+    - ["Move it to a bigger server", "That costs money every month, and a nested loop stays a nested loop."]
+  answer: 1
+- q: "Why does multiprocessing code need `if __name__ == \"__main__\":`?"
+  kind: concept
+  options:
+    - ["Because a new process imports the file, and would start processes of its own", "Right. The guard keeps the start-up code in the original process."]
+    - ["Because it makes the pool faster", "It's about correctness."]
+    - ["It's only a naming convention", "Leave it out, and on macOS and Windows you get an error or an endless chain of processes."]
+  answer: 0

@@ -6,7 +6,7 @@ Three free learning paths, served at `prashantsinha.dev/roadmaps/`:
 |---|---|---|
 | Claude Developer & AI Engineering | `/roadmaps/claude-developer` | 14 weeks, 13 chapters, 8 projects, preparation for 5 exams |
 | Agentic AI & MCP Developer | `/roadmaps/agentic-ai` | 12 weeks, 12 chapters, 6 projects, an architecture guide |
-| Python Developer | `/roadmaps/python-developer` | 9 weeks, 10 chapters, 5 projects |
+| Python Developer | `/roadmaps/python-developer` | 52 weeks, 37 chapters, 10 projects, preparation for 7 exams |
 
 **Live:** [prashantsinha.dev/roadmaps](https://prashantsinha.dev/roadmaps)
 
@@ -91,4 +91,4 @@ All but the image are made from the content on each build. There's no `robots.tx
 
 [MIT](LICENSE) © 2026 Prashant Sinha. It covers the code and the written content in this repository: use, change and share them, and keep the copyright notice. It doesn't cover the videos, documentation and courses the roadmaps link to, which belong to their creators, or product names and trademarks.
 
-Independent study material. Not affiliated with, or endorsed by, Anthropic, OpenAI, LangChain, Salesforce or the Python Software Foundation.
+Independent study material. Not affiliated with, or endorsed by, Anthropic, OpenAI, LangChain, Salesforce, AWS, Microsoft, Google, HashiCorp, the Linux Foundation, the Python Institute or the Python Software Foundation.

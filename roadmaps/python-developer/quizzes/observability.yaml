@@ -1,0 +1,37 @@
+- q: "The average response time is 200 ms, and users still complain. What do you look at?"
+  kind: scenario
+  options:
+    - ["The median", "It tells you about a typical request, and those are fine."]
+    - ["The 95th and 99th percentiles, by route", "Right. A small share of very slow requests disappears in the average."]
+    - ["The processor load", "It may be a cause. First find out which requests are slow."]
+  answer: 1
+- q: "Why is this a bad idea?"
+  kind: code
+  code: |
+    REQUESTS.labels(user_id=user.id, path=request.url.path).inc()
+  options:
+    - ["Counters can't have labels", "They can, and often should."]
+    - ["`inc()` is too slow for each request", "It takes about a microsecond."]
+    - ["Each user and each address creates a new time series", "Right. There will be millions. Use the route's pattern as a label, and put the user into the log."]
+  answer: 2
+- q: "Which alarm should wake someone at night?"
+  kind: scenario
+  options:
+    - ["For five minutes, 8% of payments have been failing", "Right. Customers are affected, and somebody can do something now."]
+    - ["The processor is at 85%", "That may be normal. Look at it in the morning if it stays that way."]
+    - ["A single request took 12 seconds", "One isn't a pattern. Let the trace tell you tomorrow."]
+  answer: 0
+- q: "Your new version causes errors. What comes first?"
+  kind: scenario
+  options:
+    - ["Read the logs until the cause is clear", "Users keep seeing errors while you read."]
+    - ["Go back to the previous version", "Right. First stop the damage. The logs and traces will still be there."]
+    - ["Write a fix and deploy it quickly", "A hurried fix without a known cause is often the second incident."]
+  answer: 1
+- q: "Your goal is 99.9% in 30 days, and 40 of the 43 minutes are used up. What follows?"
+  kind: concept
+  options:
+    - ["Nothing, the goal has been met", "So far. One more small outage and it isn't."]
+    - ["The goal has to be lowered", "First ask whether users would be happy with less."]
+    - ["Stability goes before new features for now", "Right. That's the purpose of the error budget: the decision was made in advance, with a number."]
+  answer: 2

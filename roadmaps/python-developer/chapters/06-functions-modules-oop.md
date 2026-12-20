@@ -2,7 +2,7 @@
 title: Functions, modules and object-oriented programming
 article: Organising Python code so it stays readable
 description: Arguments, scope, comprehensions, modules, classes, dataclasses and type hints, and how to decide between a plain function and a class.
-phase: 2
+phase: 1
 level: intermediate
 minutes: 300
 requires: [fundamentals, data-structures]

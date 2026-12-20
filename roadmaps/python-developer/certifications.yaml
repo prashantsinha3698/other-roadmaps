@@ -1,0 +1,277 @@
+intro: "A certificate is optional, and it never replaces a project. It's useful when you're changing careers, when job ads near you ask for one, or when a fixed date helps you learn. These seven fit the chapters of this roadmap. Most people need one or two of them, not all."
+by: "the Python Institute, AWS, the Linux Foundation or any other exam provider"
+description: "Which Python, AWS and Kubernetes certifications are worth it, with official topics mapped to chapters, hands-on practice, knowledge checks and revision lists."
+eligibility:
+  - "Anyone can register for these exams. None of them has a formal prerequisite."
+  - "A sensible order: PCEP or PCAP after phase 2 if you want an early goal, AWS Cloud Practitioner in week 46, then one associate exam that fits your direction."
+  - "Book the exam when you pass two complete practice tests in a row, not when you've finished the videos."
+  - "AWS gives you a 50% discount on your next exam after each one you pass. Students and people looking for work should also ask about vouchers."
+  - "Stay away from “dumps”, which are leaked exam questions. They break the rules, and you can lose the certificate."
+  - "Each exam keeps its own rules on identity documents, retakes and extra time. Read them on the official page before you pay."
+sources:
+  - { title: Python Institute, url: "https://pythoninstitute.org/certification-tracks" }
+  - { title: AWS Certification, url: "https://aws.amazon.com/certification/exams/" }
+  - { title: Linux Foundation, url: "https://training.linuxfoundation.org/certification-catalog/" }
+checked: 2026-12-20
+exams:
+  - id: pcep
+    name: "PCEP: Certified Entry-Level Python Programmer"
+    code: PCEP-30-03
+    role: Beginners who want a first goal
+    status: "Available to everyone"
+    price: "See the official shop. We couldn't confirm the current price"
+    format: "35 questions in 50 minutes. Pass mark 70%. Valid for five years"
+    guide: "https://pythoninstitute.org/pcep-exam-syllabus"
+    register: "https://pythoninstitute.org/pcep"
+    who: "People in the first months of learning who are helped by a date in the calendar. Employers know it little, so if you already have a project to show, go straight to PCAP or skip both."
+    prerequisites: "None. Phase 1 of this roadmap covers the topics."
+    objectives:
+      - "Read short programs and say exactly what they print"
+      - "Use conditions, loops, lists, tuples, dictionaries and strings"
+      - "Write functions, and handle exceptions"
+      - "Work with files and modules"
+    domains:
+      - { name: Fundamentals, weight: 17, chapters: [getting-started, fundamentals], note: "Types, operators, input and output. Number formats such as 0x1F as well." }
+      - { name: Control flow, weight: 23, chapters: [fundamentals], note: "Conditions and loops, including `else` after a loop." }
+      - { name: Data collections, weight: 26, chapters: [data-structures], note: "Lists, tuples, dictionaries and strings. The largest part." }
+      - { name: Functions and exceptions, weight: 20, chapters: [fundamentals, functions-modules-oop], note: "Arguments, scope, and the order of `except` blocks." }
+      - { name: File handling and modules, weight: 14, chapters: [functions-modules-oop, files-apis-automation], note: "Opening, reading and writing files, and importing." }
+    videos: [K5KVEU3aaeQ]
+    practice:
+      - "Predict the output of ten short programs on paper, then run them."
+      - "Write FizzBuzz, a word counter and a guessing game without looking anything up."
+      - "Rewrite one `for` loop with `while`, with `enumerate`, and as a comprehension."
+    checks:
+      - { q: "When does the `else` after a `for` loop run?", a: "When the loop ended without `break`. It's useful for searches: the `else` part means “not found”." }
+      - { q: "What's the result of `10 // 3`, `-10 // 3` and `10 % 3`?", a: "3, -4 and 1. Floor division always rounds down, also for negative numbers." }
+      - { q: "Two variables point to the same list, and you append through one. What does the other show?", a: "The new item as well, because there's only one list. `b = a` copies the name, not the content." }
+    revision:
+      - "I can say what `and` and `or` return, which isn't always True or False"
+      - "I know slicing, including negative steps"
+      - "I know which collections can be changed"
+      - "I've timed myself on a full practice test"
+  - id: pcap
+    name: "PCAP: Certified Associate Python Programmer"
+    code: PCAP-31-04
+    role: Developers at the end of phase 2
+    status: "Available to everyone"
+    price: "See the official shop. We couldn't confirm the current price"
+    format: "42 questions in 65 minutes. Pass mark 72%. Valid for five years"
+    guide: "https://pythoninstitute.org/pcap-exam-syllabus"
+    register: "https://pythoninstitute.org/pcap"
+    who: "People without professional experience who want something official about their Python. It goes into details of the language that you rarely need at work, and that makes you read more precisely."
+    prerequisites: "None. You don't need PCEP first."
+    objectives:
+      - "Build and import your own modules and packages"
+      - "Explain classes, inheritance and the order in which methods are found"
+      - "Use generators, closures and comprehensions"
+      - "Test and debug code, and judge code suggested by an AI assistant"
+    domains:
+      - { name: Modules and packages, weight: 12, chapters: [functions-modules-oop, packaging-deployment], note: "Import forms, `__name__`, and parts of the standard library." }
+      - { name: Exceptions, weight: 12, chapters: [fundamentals, functions-modules-oop], note: "The hierarchy, your own exceptions, `raise … from`." }
+      - { name: Strings, weight: 9.5, chapters: [fundamentals, data-structures], note: "Methods, slicing and encodings." }
+      - { name: Object-oriented programming, weight: 28.5, chapters: [functions-modules-oop, software-design], note: "The largest part: inheritance, special methods, introspection." }
+      - { name: Advanced constructs and I/O, weight: 24, chapters: [advanced-python, files-apis-automation], note: "Comprehensions, lambdas, closures, generators, files." }
+      - { name: "Testing, debugging, collaboration and AI assistance", weight: 14, chapters: [testing-quality, git-github], note: "New in this version of the exam." }
+    videos: [RwH2UzC2rIo, FsAPt_9Bf3U, bD05uGo_sVI]
+    practice:
+      - "Write a class hierarchy with three levels, and predict the order of the methods before you print `__mro__`."
+      - "Write a generator, a closure and a context manager from memory."
+      - "Turn a script into a package with two modules, and import it in four different ways."
+    checks:
+      - { q: "What's the difference between a class variable and an instance variable?", a: "A class variable is shared by all objects until one of them gets its own under the same name. A list as a class variable is a classic trap." }
+      - { q: "In which order do you put the `except` blocks?", a: "From the most specific to the most general. If `Exception` comes first, the others are never reached." }
+      - { q: "What happens when you go through a generator a second time?", a: "Nothing comes out. It's used up after the first time." }
+    revision:
+      - "I know what `__init__`, `__str__`, `__repr__` and `__eq__` are for"
+      - "I can explain `super()` with two parent classes"
+      - "I know the common string methods and what they return"
+      - "I can read nested comprehensions"
+      - "I've passed two timed practice tests"
+  - id: aws-cloud-practitioner
+    name: AWS Certified Cloud Practitioner
+    code: CLF-C02
+    role: Everyone who works with the cloud
+    status: "Available to everyone"
+    price: "100 USD"
+    format: "65 questions, of which 50 count, in 90 minutes. Pass mark 700 on a scale of 100 to 1,000. Valid for three years"
+    guide: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html"
+    register: "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+    who: "A good first cloud exam, and widely known. It asks what services are for, not how to configure them. If you've worked through phase 6, you need two to three weeks of revision. Experienced people can skip it."
+    prerequisites: "None. AWS suggests up to six months of contact with the AWS Cloud."
+    objectives:
+      - "Explain the benefits of the cloud, and what it costs"
+      - "Say who's responsible for what in the shared responsibility model"
+      - "Choose the right service for a simple need"
+      - "Know the support plans and the tools for keeping an eye on costs"
+    domains:
+      - { name: Cloud Concepts, weight: 24, chapters: [aws-core], note: "Benefits, Well-Architected Framework, moving to the cloud." }
+      - { name: Security and Compliance, weight: 30, chapters: [aws-core, web-security], note: "Shared responsibility, IAM, and which security service does what." }
+      - { name: Cloud Technology and Services, weight: 34, chapters: [aws-core, aws-python, nosql-redis], note: "Regions, computing, storage, databases, networks, AI services." }
+      - { name: "Billing, Pricing, and Support", weight: 12, chapters: [aws-core], note: "Pricing models, Budgets, Cost Explorer, support plans. Hardly covered in the chapter, so read the guide." }
+    videos: [7HKot-brXFE]
+    practice:
+      - "Make one card per service from the exam guide: what it's for, in one sentence."
+      - "Calculate the monthly cost of your own app with the AWS Pricing Calculator."
+      - "Take ten news reports about cloud data leaks, and say who was responsible under the shared model."
+    checks:
+      - { q: "Which pricing model suits a job that can be interrupted and repeated at any time?", a: "Spot instances. They're much cheaper, and AWS can take them back at short notice." }
+      - { q: "Who patches the database engine in RDS?", a: "AWS, in the maintenance window that you choose. On EC2, you'd do it yourself." }
+      - { q: "You want to know who deleted a bucket yesterday. Where do you look?", a: "In CloudTrail. It records calls to the AWS API. CloudWatch is for metrics and logs." }
+    revision:
+      - "I can explain region, Availability Zone and edge location"
+      - "I know the difference between Budgets, Cost Explorer and the Pricing Calculator"
+      - "I can match about 60 services to their purpose"
+      - "I know the support plans and what distinguishes them"
+      - "I've read the official exam guide"
+  - id: aws-developer
+    name: AWS Certified Developer – Associate
+    code: DVA-C03
+    role: Backend developers on AWS
+    status: "Available to everyone. DVA-C03 replaced DVA-C02, whose last day was 30 November 2026"
+    price: "150 USD"
+    format: "65 questions, of which 50 count, in 130 minutes. Pass mark 720 on a scale of 100 to 1,000. Valid for three years"
+    guide: "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+    register: "https://aws.amazon.com/certification/certified-developer-associate/"
+    who: "The best match for a Python backend developer. Much of it is about Lambda, DynamoDB, SQS, permissions and deployment. Check that your course and practice tests are for C03, because most of the material online is still for C02."
+    prerequisites: "None. AWS recommends a year or more of practical work."
+    objectives:
+      - "Write code that uses AWS services and copes with their failures"
+      - "Give an application exactly the permissions it needs, and encrypt data"
+      - "Package and deploy with SAM, CloudFormation and pipelines"
+      - "Find the cause of errors with logs, metrics and traces"
+    domains:
+      - { name: Development with AWS Services, weight: 30, chapters: [aws-python, nosql-redis, integrations-messaging], note: "Lambda, API Gateway, DynamoDB, queues and events." }
+      - { name: Security, weight: 26, chapters: [web-security, aws-core], note: "IAM roles, Cognito, KMS and Secrets Manager. Read about KMS in addition." }
+      - { name: Testing and Deployment, weight: 22, chapters: [aws-python, ci-cd], note: "SAM, CodePipeline, and deployment types such as canary." }
+      - { name: Troubleshooting and Optimization, weight: 22, chapters: [observability, aws-python], note: "CloudWatch, X-Ray, caching and concurrency." }
+    videos: [4AgWKVBOjVc, lKPnz27rCPQ]
+    practice:
+      - "Build the receipt pipeline from [the AWS with Python chapter](chapter:aws-python), and deploy it with SAM."
+      - "Design a DynamoDB table for three given access patterns, and calculate the capacity units."
+      - "Cause five errors in a Lambda function on purpose, and find each one only with CloudWatch and X-Ray."
+    checks:
+      - { q: "A Lambda function reads from SQS, and some messages are processed twice at the same time. What's the likely cause?", a: "The visibility timeout is shorter than the function's run time. Make it longer, and make the work idempotent." }
+      - { q: "Why is a query in DynamoDB cheaper than a scan with a filter?", a: "A query reads only one partition. A scan reads the whole table, and you pay for everything it read, also for what the filter then removes." }
+      - { q: "How do you release a new version of a function to 10% of the calls?", a: "With an alias that divides the traffic between two versions, or a canary deployment in SAM." }
+    revision:
+      - "I can calculate read and write capacity units"
+      - "I know Lambda's limits, versions, aliases, layers and kinds of concurrency"
+      - "I know when to use SQS, SNS, EventBridge or Step Functions"
+      - "I can explain envelope encryption with KMS"
+      - "I've used practice tests that were made for C03"
+  - id: aws-architect
+    name: AWS Certified Solutions Architect – Associate
+    code: SAA-C03
+    role: DevOps, platform and senior backend
+    status: "Available to everyone"
+    price: "150 USD"
+    format: "65 questions, of which 50 count, in 130 minutes. Pass mark 720 on a scale of 100 to 1,000. Valid for three years"
+    guide: "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+    register: "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+    who: "Often the AWS certificate that job ads name. It's broader than the developer exam and contains hardly any code: which design meets these requirements at the lowest cost? Plan two to three months."
+    prerequisites: "None. AWS recommends a year of practical experience."
+    objectives:
+      - "Design networks and access so that only what's needed is possible"
+      - "Plan for the failure of a server, a zone or a region"
+      - "Choose storage, databases and computing power by need"
+      - "Find the cheapest solution that still meets the requirements"
+    domains:
+      - { name: Design Secure Architectures, weight: 30, chapters: [aws-core, web-security], note: "IAM, VPC, encryption." }
+      - { name: Design Resilient Architectures, weight: 26, chapters: [system-design, integrations-messaging, aws-core], note: "Several zones, loose coupling, recovery." }
+      - { name: Design High-Performing Architectures, weight: 24, chapters: [system-design, nosql-redis, aws-core], note: "Scaling, caches, the right storage." }
+      - { name: Design Cost-Optimized Architectures, weight: 20, chapters: [aws-core, terraform-clouds], note: "Pricing models, storage classes, the price of data transfer." }
+    videos: [c3Cn4xYfxJY]
+    practice:
+      - "Build the [cloud platform project](project:cloud-platform), and explain every security-group rule."
+      - "Switch off one zone, at least on paper, for each of your designs. What happens?"
+      - "Take one architecture and cut its cost by a third. Write down what you lose."
+    checks:
+      - { q: "Private instances have to reach S3 without using the internet. What's the cheapest way?", a: "A gateway endpoint for S3. It's free, unlike a NAT gateway." }
+      - { q: "What's the difference between a security group and a network ACL?", a: "A security group belongs to a resource, only has allow rules, and remembers connections. A network ACL belongs to a subnet, can also deny, and has to allow the answers separately." }
+      - { q: "The database must survive the loss of a zone, without data loss. Read replica or Multi-AZ?", a: "Multi-AZ. The second copy is written to at the same time, and takes over automatically. A read replica lags behind." }
+    revision:
+      - "I can draw a VPC with public and private subnets from memory"
+      - "I know the S3 storage classes and when each pays off"
+      - "I know the ways of recovering from a disaster, from backup to active-active"
+      - "In a question, I underline the decisive words, such as “most cost-effective” or “least effort”"
+      - "I've passed two full practice tests under time pressure"
+  - id: kcna
+    name: "KCNA: Kubernetes and Cloud Native Associate"
+    code: KCNA
+    role: Getting to know Kubernetes
+    status: "Available to everyone"
+    price: "250 USD, with one retake. The Linux Foundation often has discounts"
+    format: "Multiple choice in 90 minutes, online with a proctor. Valid for two years"
+    guide: "https://github.com/cncf/curriculum"
+    register: "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/"
+    who: "People who want an overview and proof of it, without a practical exam. If you can already deploy an app to a cluster, go straight to CKAD, which counts for more."
+    prerequisites: "None."
+    objectives:
+      - "Name the parts of a cluster and what they do"
+      - "Explain the most important objects, and how they're connected"
+      - "Understand how applications are delivered, for example with GitOps"
+      - "Know how systems are observed, and what “cloud native” means"
+    domains:
+      - { name: Kubernetes Fundamentals, weight: 44, chapters: [kubernetes], note: "Objects, architecture, API, containers, scheduling." }
+      - { name: Container Orchestration, weight: 28, chapters: [docker-in-depth, kubernetes], note: "Runtime, security, network, storage." }
+      - { name: Cloud Native Application Delivery, weight: 16, chapters: [ci-cd, kubernetes], note: "CI/CD, GitOps, Helm." }
+      - { name: Cloud Native Architecture, weight: 12, chapters: [observability, system-design], note: "Scaling, observability, and how the CNCF works." }
+    videos: [_4uQI4ihGVU]
+    practice:
+      - "Draw the way from `kubectl apply` to a running container, with every part that's involved."
+      - "Install Argo CD in a local cluster, and let it deploy a small app."
+      - "Look up ten CNCF projects, and say in one sentence what each is for."
+    checks:
+      - { q: "Where does Kubernetes store its state?", a: "In etcd. Only the API server talks to it directly." }
+      - { q: "What does the scheduler do, and what doesn't it do?", a: "It decides on which node a pod runs. The kubelet on that node starts it." }
+      - { q: "When do you use a DaemonSet?", a: "When one pod should run on every node, for example to collect logs or metrics." }
+    revision:
+      - "I can explain the control plane and its parts"
+      - "I know Deployment, StatefulSet, DaemonSet, Job and CronJob"
+      - "I know the kinds of Services, and the Gateway API"
+      - "I know the difference between metrics, logs and traces"
+  - id: ckad
+    name: "CKAD: Certified Kubernetes Application Developer"
+    code: CKAD
+    role: Developers who deploy to Kubernetes
+    status: "Available to everyone. It uses Kubernetes 1.37 at the moment"
+    price: "445 USD, with one retake and two attempts in a simulator"
+    format: "Two hours of practical tasks on real clusters, online with a proctor. Valid for two years"
+    guide: "https://github.com/cncf/curriculum"
+    register: "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/"
+    who: "Developers who work with Kubernetes every day, or want to. There's nothing to tick: you solve tasks in a terminal, and that's why it's respected. It's expensive, so wait until you're quick."
+    prerequisites: "None formally. In practice, you should know Linux, YAML and `kubectl` very well."
+    objectives:
+      - "Create and change workloads quickly on the command line"
+      - "Set up configuration, secrets, permissions and limits"
+      - "Carry out updates, roll back, and use Helm"
+      - "Connect services, and find out why something isn't reachable"
+    domains:
+      - { name: Application Design and Build, weight: 20, chapters: [docker-in-depth, kubernetes], note: "Images, Jobs, pods with several containers, volumes." }
+      - { name: Application Deployment, weight: 20, chapters: [kubernetes, ci-cd], note: "Rolling updates, blue-green, Helm and Kustomize." }
+      - { name: Application Observability and Maintenance, weight: 15, chapters: [kubernetes, observability], note: "Probes, logs, debugging, outdated API versions." }
+      - { name: "Application Environment, Configuration and Security", weight: 25, chapters: [kubernetes, web-security], note: "ConfigMaps, Secrets, limits, ServiceAccounts. The largest part." }
+      - { name: Services and Networking, weight: 20, chapters: [kubernetes, servers-networking], note: "Services, Ingress, network policies." }
+    videos: [_4uQI4ihGVU, X48VuDVv0do]
+    practice:
+      - "Create a Deployment, a Service and a CronJob in under five minutes, starting with `kubectl create … --dry-run=client -o yaml`."
+      - "Solve the five faults from [the Kubernetes chapter](chapter:kubernetes) against the clock."
+      - "Find three things in the official documentation in under a minute each. You may use it in the exam."
+    checks:
+      - { q: "How do you quickly get a YAML template for a pod?", a: "`kubectl run web --image=nginx --dry-run=client -o yaml > pod.yaml`, then edit the file." }
+      - { q: "A pod should only accept traffic from pods with the label `role=api`. What do you need?", a: "A NetworkPolicy that selects the pod and allows ingress from that label. The cluster's network plugin has to support it." }
+      - { q: "You have 15 tasks and are stuck on the third. What do you do?", a: "Mark it and go on. The easy points come first, and you can return." }
+    revision:
+      - "I always set the right context and namespace first"
+      - "I'm quick with my editor in the terminal"
+      - "I know `kubectl explain` and use it"
+      - "I've used both simulator attempts and worked through the mistakes"
+others:
+  - { name: "PCPP1: Certified Professional Python Programmer 1", who: "The step after PCAP, with advanced classes, file formats and network programming.", facts: "The current version is PCPP1-32-102.", url: "https://pythoninstitute.org/pcpp1" }
+  - { name: Terraform Associate (004), who: "A good addition for DevOps roles. [The Terraform chapter](chapter:terraform-clouds) is a solid basis.", facts: "One hour, multiple choice, tests Terraform 1.12. HashiCorp doesn't publish weights.", url: "https://developer.hashicorp.com/certifications/infrastructure-automation" }
+  - { name: AWS Machine Learning Engineer – Associate (MLA-C02), who: "For those who go on towards ML engineering after phase 7.", facts: "Builds on AWS knowledge, so do one of the other AWS exams first.", url: "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/" }
+  - { name: Microsoft Azure Fundamentals (AZ-900), who: "Azure's counterpart to Cloud Practitioner, useful if employers near you use Microsoft.", facts: "45 minutes, pass mark 700.", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" }
+  - { name: Google Associate Cloud Engineer, who: "The practical entry to Google Cloud, popular with data teams.", facts: "Two hours, 125 USD, valid for three years.", url: "https://cloud.google.com/learn/certification/cloud-engineer" }
+  - { name: GitHub Actions, who: "Small and closely tied to [the CI/CD chapter](chapter:ci-cd).", facts: "See the official page for price and format.", url: "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/" }
+  - { name: Claude certifications, who: "For AI work with Claude. The [Claude Developer roadmap](chapter:claude-developer/llms-and-claude) prepares for them.", facts: "Only for people at partner organisations at the moment.", url: "https://claude.com/partners" }

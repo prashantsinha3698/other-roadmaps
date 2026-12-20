@@ -16,7 +16,7 @@ requirements:
   - "Secrets come from the environment, and never appear in logs"
 steps:
   - { title: Write down the job, text: "One sentence for the source, one for the destination, and one for what makes a record “the same” on both sides. Choose that key carefully, because everything else depends on it." }
-  - { title: Build the client, text: "Start from the `ApiClient` in [chapter 5](chapter:files-apis-automation). Add a `pages()` generator that follows the next-page link, with a limit." }
+  - { title: Build the client, text: "Start from the `ApiClient` in [the files and APIs chapter](chapter:files-apis-automation). Add a `pages()` generator that follows the next-page link, with a limit." }
   - { title: Define the interface, text: "A `Source` gives you records, and a `Destination` accepts one. Use `Protocol`. Write a CSV version of each first, so you can finish the rest offline." }
   - { title: Remember what's done, text: "Keep the copied keys in a small SQLite file. Save after each record, not at the end." }
   - { title: Add the command line, text: "`toolkit sync --dry-run --limit 50 --verbose`. Use exit code 0 for success and 1 when anything was skipped because of an error." }

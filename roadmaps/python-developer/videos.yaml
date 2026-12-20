@@ -218,3 +218,507 @@
   why: Explains how a computer can tell that notebook and laptop are related.
   checked: 2026-12-15
   uses: [{ chapter: ai-automation, role: deeper, note: "Turning words into numbers that can be compared." }]
+- id: "t8ImptcC0zk"
+  title: "Learn Linux on the Command Line (Full 8-Hour Hands-On Course)"
+  creator: "Mischa van den Burg"
+  seconds: 27410
+  published: 2026-11-24
+  level: beginner
+  why: "A patient, recent course in which you type along on a real Linux machine."
+  checked: 2026-12-20
+  uses:
+    - { chapter: linux-bash, role: primary, start: "1:12:15", end: "5:59:43", note: "The shell, files, permissions, pipes and processes. Take it in parts over the week." }
+    - { chapter: servers-networking, role: deeper, start: "5:59:43", end: "6:41:57", note: "Networking and SSH from the command line." }
+- id: "PNhq_4d-5ek"
+  title: "Bash Scripting Tutorial for Beginners"
+  creator: "TechWorld with Nana"
+  seconds: 3933
+  published: 2025-07-15
+  level: beginner
+  why: "Builds one useful script step by step, with variables, conditions and loops."
+  checked: 2026-12-20
+  uses:
+    - { chapter: linux-bash, role: deeper, note: "Bash scripting, once the basic commands feel familiar." }
+- id: "mAFoROnOfHs"
+  title: "Git & GitHub Crash Course for Beginners [2026]"
+  creator: "freeCodeCamp.org"
+  seconds: 4879
+  published: 2025-12-04
+  level: beginner
+  why: "Covers everything you need daily, including how to undo things."
+  checked: 2026-12-20
+  uses:
+    - { chapter: git-github, role: primary, note: "From the first commit to merge conflicts, stash, rebase and pull requests." }
+- id: "FsAPt_9Bf3U"
+  title: "Python Tutorial: Decorators - Dynamically Alter The Functionality Of Your Functions"
+  creator: "Corey Schafer"
+  seconds: 1827
+  published: 2016-04-04
+  level: intermediate
+  why: "Still one of the clearest explanations of decorators."
+  caution: "Recorded in 2016. The idea is the same today, but add `functools.wraps` and type hints as in the article."
+  checked: 2026-12-20
+  uses:
+    - { chapter: advanced-python, role: primary, note: "Functions that return functions, and what the @ sign does." }
+- id: "bD05uGo_sVI"
+  title: "Python Tutorial: Generators - How to use them and the benefits you receive"
+  creator: "Corey Schafer"
+  seconds: 674
+  published: 2015-08-17
+  level: intermediate
+  why: "Shows with measurements why a generator needs so little memory."
+  caution: "Recorded in 2015. Ignore the parts about Python 2."
+  checked: 2026-12-20
+  uses:
+    - { chapter: advanced-python, role: deeper, note: "Generators, and what `yield` does." }
+- id: "-aKFBoZpiqA"
+  title: "Python Tutorial: Context Managers - Efficiently Managing Resources"
+  creator: "Corey Schafer"
+  seconds: 1237
+  published: 2017-12-20
+  level: intermediate
+  why: "Context managers from both sides: using them and writing your own."
+  caution: "Recorded in 2017. Everything shown still works."
+  checked: 2026-12-20
+  uses:
+    - { chapter: advanced-python, role: deeper, note: "`with`, as a class and as a function." }
+- id: "yBX89xUmnyk"
+  title: "Python's Global Interpreter Lock (GIL): Concurrency, Threading, & Multitasking"
+  creator: "Real Python"
+  seconds: 784
+  published: 2024-10-24
+  level: intermediate
+  why: "Explains the GIL calmly, and when it matters to you."
+  caution: "It's from 2024. Free-threaded Python has come a long way since then, as the article explains."
+  checked: 2026-12-20
+  uses:
+    - { chapter: concurrency-performance, role: primary, note: "The GIL, threads, processes and async." }
+- id: "0vFgKr5bjWI"
+  title: "Asynchronous vs Multithreading and Multiprocessing Programming (The Main Difference)"
+  creator: "Hussein Nasser"
+  seconds: 932
+  published: 2020-04-17
+  level: intermediate
+  why: "Separates three terms that are constantly mixed up."
+  checked: 2026-12-20
+  uses:
+    - { chapter: concurrency-performance, role: deeper, note: "Async, threads and processes compared, independent of the language." }
+- id: "0K_eZGS5NsU"
+  title: "Python for Coding Interviews - Everything you need to Know"
+  creator: "NeetCode"
+  seconds: 1578
+  published: 2022-10-02
+  level: intermediate
+  why: "All the Python tools for coding problems in 26 minutes."
+  checked: 2026-12-20
+  uses:
+    - { chapter: algorithm-patterns, role: primary, note: "Lists, heaps, hash maps, deques and custom sorting, as you need them for problems." }
+- id: "pkYVOmU3MgA"
+  title: "Data Structures and Algorithms in Python - Full Course for Beginners"
+  creator: "freeCodeCamp.org"
+  seconds: 45050
+  published: 2021-09-08
+  level: intermediate
+  why: "A complete university-style course with a method for solving problems."
+  caution: "It's twelve hours long. Pick the topics you need."
+  checked: 2026-12-20
+  uses:
+    - { chapter: algorithm-patterns, role: deeper, start: "1:43", end: "1:44:30", note: "Binary search, and how to approach a problem." }
+    - { chapter: trees-graphs-dp, role: deeper, start: "2:33:29", end: "4:26:27", note: "Binary search trees, built from nothing." }
+- id: "tWVWeAqZ0WU"
+  title: "Graph Algorithms for Technical Interviews - Full Course"
+  creator: "freeCodeCamp.org"
+  seconds: 7938
+  published: 2021-08-04
+  level: advanced
+  why: "Draws every step before writing code, which makes graphs easy to follow."
+  caution: "The code is in JavaScript. The logic is the same, so write each solution in Python yourself."
+  checked: 2026-12-20
+  uses:
+    - { chapter: trees-graphs-dp, role: primary, start: "2:23", note: "Depth-first and breadth-first search, with six typical problems." }
+- id: "_i4Yxeh5ceQ"
+  title: "Dynamic Programming 1D - Full Course - Python"
+  creator: "NeetCode"
+  seconds: 10759
+  published: 2022-09-13
+  level: advanced
+  why: "Goes from the slow recursive version to the fast one for each problem."
+  checked: 2026-12-20
+  uses:
+    - { chapter: trees-graphs-dp, role: deeper, start: "1:05", end: "48:45", note: "The first three problems are enough to understand the pattern." }
+- id: "pTB30aXS77U"
+  title: "Uncle Bob’s SOLID Principles Made Easy 🍀 - In Python!"
+  creator: "ArjanCodes"
+  seconds: 1149
+  published: 2021-04-23
+  level: advanced
+  why: "One small program, improved principle by principle."
+  checked: 2026-12-20
+  uses:
+    - { chapter: software-design, role: primary, note: "SOLID in Python, with code before and after." }
+- id: "g7EGMWvJ1fI"
+  title: "I Hate Long If-Elif Chains: This Design Pattern Solved It Once and For All"
+  creator: "ArjanCodes"
+  seconds: 924
+  published: 2025-10-17
+  level: advanced
+  why: "A long if-elif chain becomes a registry, for reasons you can follow."
+  checked: 2026-12-20
+  uses:
+    - { chapter: software-design, role: deeper, note: "The registry pattern, and when it's worth it." }
+- id: "l1X9_4NsnyI"
+  title: "PostgreSQL Tutorial for Beginners - Full Course (1.5 Hours!)"
+  creator: "Caleb Curry"
+  seconds: 4957
+  published: 2026-12-04
+  level: intermediate
+  why: "New, compact and practical. It covers joins, grouping, indexes and query plans."
+  checked: 2026-12-20
+  uses:
+    - { chapter: sql-postgresql, role: primary, note: "The whole of daily PostgreSQL in 80 minutes." }
+- id: "qw--VYLpxG4"
+  title: "Learn PostgreSQL Tutorial - Full Course for Beginners"
+  creator: "freeCodeCamp.org"
+  seconds: 15574
+  published: 2019-04-04
+  level: beginner
+  why: "Slower and more detailed, with many small exercises."
+  caution: "Recorded in 2019, so some screens and versions have changed. The ideas haven't."
+  checked: 2026-12-20
+  uses:
+    - { chapter: sql-postgresql, role: deeper, start: "49:12", end: "1:59:48", note: "Good if the first video goes too fast for you." }
+- id: "6nY-kci1rlo"
+  title: "Redis Tutorial In 16 Minutes | Learn What, Basics and How to Implement FastAPI Redis"
+  creator: "Eric Roby"
+  seconds: 975
+  published: 2023-08-22
+  level: intermediate
+  why: "Goes from nothing to a cached FastAPI route in 16 minutes."
+  caution: "It uses an older Redis client and leaves out expiry and failure. The article covers both."
+  checked: 2026-12-20
+  uses:
+    - { chapter: nosql-redis, role: primary, note: "What Redis is, its basic commands, and using it with FastAPI." }
+- id: "UpsZDGutpZc"
+  title: "MongoDB + Python #1 - CRUD, Relationships and More"
+  creator: "Tech With Tim"
+  seconds: 3291
+  published: 2022-05-02
+  level: intermediate
+  why: "A good introduction to documents and how to relate them."
+  caution: "Recorded in 2022, so some screens and versions have changed. The ideas haven't."
+  checked: 2026-12-20
+  uses:
+    - { chapter: nosql-redis, role: deeper, note: "MongoDB with PyMongo: documents, queries and relationships." }
+- id: "V8utm_77TEs"
+  title: "Authentication Explained: Sessions, JWT & OAuth"
+  creator: "Anton Putra"
+  seconds: 1832
+  published: 2026-11-18
+  level: intermediate
+  why: "Explains seven ways of signing in, with diagrams, in half an hour."
+  checked: 2026-12-20
+  uses:
+    - { chapter: web-security, role: primary, note: "Sessions, tokens, OAuth 2.0 with PKCE and OpenID Connect." }
+- id: "u1GnZfDw5LU"
+  title: "Django Full Crash Course - The Professional Python Web Framework"
+  creator: "NeuralNine"
+  seconds: 5859
+  published: 2025-11-28
+  level: intermediate
+  why: "A recent, compact course that goes up to PostgreSQL and Docker."
+  checked: 2026-12-20
+  uses:
+    - { chapter: django, role: primary, note: "Views, templates, models, migrations and the admin." }
+- id: "Rp5vd34d-z4"
+  title: "Python Django Full Course for Beginners | Complete All-in-One Tutorial | 3 Hours"
+  creator: "Dave Gray"
+  seconds: 11988
+  published: 2024-04-05
+  level: beginner
+  why: "Builds one project, with more time for each step."
+  caution: "Recorded in 2024, so some screens and versions have changed. The ideas haven't."
+  checked: 2026-12-20
+  uses:
+    - { chapter: django, role: deeper, start: "50:17", end: "1:19:08", note: "Models, the ORM and the admin at a slower pace." }
+- id: "0gtdUkEzzn4"
+  title: "Professional Task Queues in Python with Celery, RabbitMQ & Redis"
+  creator: "NeuralNine"
+  seconds: 1608
+  published: 2025-10-03
+  level: advanced
+  why: "Shows workers, a schedule and chained tasks in real code."
+  checked: 2026-12-20
+  uses:
+    - { chapter: integrations-messaging, role: primary, note: "Celery with RabbitMQ and Redis, including Beat." }
+- id: "1HOVtQ-_fcE"
+  title: "Kafka vs RabbitMQ"
+  creator: "Hello Interview"
+  seconds: 655
+  published: 2026-03-22
+  level: advanced
+  why: "Eleven minutes that clear up a very common confusion."
+  checked: 2026-12-20
+  uses:
+    - { chapter: integrations-messaging, role: deeper, note: "A queue and a log, and which one you need." }
+- id: "2uvysYbKdjM"
+  title: "Complete Python Pandas Data Science Tutorial! (2025 Updated Edition)"
+  creator: "Keith Galli"
+  seconds: 5651
+  published: 2024-06-29
+  level: intermediate
+  why: "Covers all of pandas' daily work on one data set."
+  caution: "It was made with pandas 2. In version 3, text columns have their own type, and chained assignment no longer works."
+  checked: 2026-12-20
+  uses:
+    - { chapter: numpy-pandas, role: primary, start: "1:11", end: "1:22:10", note: "Loading, filtering, merging, missing values, grouping and pivot tables." }
+- id: "QUT1VHiLmmI"
+  title: "Python NumPy Tutorial for Beginners"
+  creator: "freeCodeCamp.org"
+  seconds: 3489
+  published: 2019-08-07
+  level: intermediate
+  why: "A short, clear introduction to arrays."
+  caution: "Recorded in 2019, so some screens and versions have changed. The ideas haven't."
+  checked: 2026-12-20
+  uses:
+    - { chapter: numpy-pandas, role: deeper, note: "Shapes, indexing and calculations without loops." }
+- id: "oXlwWbU8l2o"
+  title: "OpenCV Course - Full Tutorial with Python"
+  creator: "freeCodeCamp.org"
+  seconds: 13302
+  published: 2020-11-03
+  level: intermediate
+  why: "From reading an image to finding shapes, with every step visible."
+  caution: "Recorded in 2020. Skip `caer` and the last project, since you don't need them here."
+  checked: 2026-12-20
+  uses:
+    - { chapter: documents-images, role: primary, start: "4:12", end: "2:35:25", note: "Reading, resizing, contours, colours, blurring, thresholds and edges." }
+- id: "TMqH2fYhxh0"
+  title: "OpenCV Python Course — Learn Computer Vision (Beginner to Advanced)"
+  creator: "Kevin Wood | Robotics & AI"
+  seconds: 12388
+  published: 2025-01-18
+  level: intermediate
+  why: "A newer course that goes further into how things work."
+  checked: 2026-12-20
+  uses:
+    - { chapter: documents-images, role: deeper, start: "1:25:19", end: "2:28:02", note: "Filters, thresholds and edge detection in more depth." }
+- id: "5peQThvQmQk"
+  title: "Learn Apache Airflow in 10 Minutes | High-Paying Skills for Data Engineers"
+  creator: "Darshil Parmar"
+  seconds: 757
+  published: 2023-10-07
+  level: advanced
+  why: "Explains quickly what a scheduler gives you that cron doesn't."
+  caution: "It shows Airflow 2. In version 3, you import from `airflow.sdk`, as in the article."
+  checked: 2026-12-20
+  uses:
+    - { chapter: data-engineering, role: primary, note: "DAGs, tasks and a first pipeline in Airflow." }
+- id: "q8OleYuqntY"
+  title: "Full NGINX Tutorial - Demo Project with Node.js, Docker"
+  creator: "TechWorld with Nana"
+  seconds: 4300
+  published: 2024-11-14
+  level: intermediate
+  why: "One project from a single process to load balancing with HTTPS."
+  caution: "The app behind it is written in Node.js. Nginx doesn't care, so put your FastAPI app in its place."
+  checked: 2026-12-20
+  uses:
+    - { chapter: servers-networking, role: primary, note: "Reverse proxy, load balancing and certificates with Nginx." }
+- id: "rjjES5IsPdg"
+  title: "Learn Docker – Full DevOps Course for Deploying Containerized Apps"
+  creator: "freeCodeCamp.org"
+  seconds: 26988
+  published: 2026-06-03
+  level: intermediate
+  why: "Recent and thorough, with many exercises."
+  checked: 2026-12-20
+  uses:
+    - { chapter: docker-in-depth, role: primary, start: "1:42:24", end: "4:36:56", note: "Commands, networks, volumes, Compose and layers. You can skip the beginning." }
+- id: "3c-iBn73dDE"
+  title: "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]"
+  creator: "TechWorld with Nana"
+  seconds: 9975
+  published: 2020-10-21
+  level: beginner
+  why: "The course that many people learned Docker with. Very clear."
+  caution: "Recorded in 2020, so some screens and versions have changed. The ideas haven't. Write `docker compose` without a hyphen today."
+  checked: 2026-12-20
+  uses:
+    - { chapter: docker-in-depth, role: deeper, start: "57:15", end: "2:04:36", note: "Debugging a container, Compose and Dockerfiles." }
+- id: "Xwpi0ITkL3U"
+  title: "Complete GitHub Actions Course - From BEGINNER to PRO"
+  creator: "DevOps Directive"
+  seconds: 13355
+  published: 2025-09-24
+  level: advanced
+  why: "Goes far beyond the first workflow, with a realistic project at the end."
+  checked: 2026-12-20
+  uses:
+    - { chapter: ci-cd, role: primary, start: "23:59", end: "3:08:39", note: "Core features, reusable parts, good practice, and building images." }
+- id: "moLWjeXoVso"
+  title: "Monitor Your Python Applications with Prometheus & Grafana"
+  creator: "NeuralNine"
+  seconds: 1917
+  published: 2025-06-20
+  level: advanced
+  why: "Adds metrics to a Python app and shows them in a dashboard."
+  checked: 2026-12-20
+  uses:
+    - { chapter: observability, role: primary, note: "Counters, histograms, Prometheus and Grafana." }
+- id: "7HKot-brXFE"
+  title: "AWS Certified Cloud Practitioner Certification Course 2026 (CLF-C02) - Pass the Exam!"
+  creator: "freeCodeCamp.org"
+  seconds: 49587
+  published: 2026-05-14
+  level: intermediate
+  why: "A full, recent course for the Cloud Practitioner exam. Use it as a reference here."
+  caution: "It's almost 14 hours long. For this chapter, the parts on infrastructure, compute, storage and identity are enough."
+  checked: 2026-12-20
+  uses:
+    - { chapter: aws-core, role: primary, start: "1:26:54", end: "8:46:02", note: "Choose the sections that match the article. Watch the rest if you take the exam." }
+- id: "c3Cn4xYfxJY"
+  title: "AWS Solutions Architect Associate Certification (SAA-C03) – Full Course to PASS the Exam"
+  creator: "freeCodeCamp.org"
+  seconds: 181758
+  published: 2024-05-23
+  level: advanced
+  why: "The complete course for the Solutions Architect exam."
+  caution: "Fifty hours, and from 2024. Pick single services, and check new features in the documentation."
+  checked: 2026-12-20
+  uses:
+    - { chapter: aws-core, role: deeper, start: "12:19:52", end: "19:14:03", note: "Networking and permissions in real depth." }
+- id: "4AgWKVBOjVc"
+  title: "AWS Lambda For Absolute Beginners: Python Tutorial in 25 Minutes"
+  creator: "NeuralNine"
+  seconds: 1581
+  published: 2025-03-14
+  level: advanced
+  why: "Starts with an empty function and ends with one that S3 triggers."
+  caution: "Choose the newest Python runtime in place of the one shown."
+  checked: 2026-12-20
+  uses:
+    - { chapter: aws-python, role: primary, note: "Your first function, calling it with `boto3`, and reacting to an upload." }
+- id: "lKPnz27rCPQ"
+  title: "Amazon S3 For Absolute Beginners: Python Tutorial in 30 Minutes"
+  creator: "NeuralNine"
+  seconds: 1970
+  published: 2025-03-07
+  level: intermediate
+  why: "Buckets, uploads and permissions, all from Python."
+  checked: 2026-12-20
+  uses:
+    - { chapter: aws-python, role: deeper, note: "S3 with `boto3`, at a relaxed pace." }
+- id: "7xngnjfIlK4"
+  title: "Complete Terraform Course - From BEGINNER to PRO! (Learn Infrastructure as Code)"
+  creator: "DevOps Directive"
+  seconds: 9484
+  published: 2022-02-14
+  level: advanced
+  why: "Goes from the first resource to modules, environments and tests."
+  caution: "Recorded in 2022. Use a current provider version and S3's own lock file in place of a DynamoDB table."
+  checked: 2026-12-20
+  uses:
+    - { chapter: terraform-clouds, role: primary, start: "4:11", end: "1:56:05", note: "Parts 1 to 7. Leave out testing for now." }
+- id: "wFsOjHgvUfM"
+  title: "The Basics You Need to Know about AWS, Azure, and Google Cloud"
+  creator: "ArjanCodes"
+  seconds: 410
+  published: 2024-04-09
+  level: intermediate
+  why: "Seven minutes for an overview of the three large clouds."
+  checked: 2026-12-20
+  uses:
+    - { chapter: terraform-clouds, role: deeper, note: "What AWS, Azure and Google Cloud have in common." }
+- id: "_4uQI4ihGVU"
+  title: "Learn Kubernetes in 6 Hours – Full Course with Real-World Project"
+  creator: "freeCodeCamp.org"
+  seconds: 21205
+  published: 2026-02-26
+  level: advanced
+  why: "A recent course with one application from start to finish, including the Gateway API."
+  checked: 2026-12-20
+  uses:
+    - { chapter: kubernetes, role: primary, start: "1:24:23", end: "5:41:26", note: "Skip the parts on CRI, CNI and CSI the first time." }
+- id: "X48VuDVv0do"
+  title: "Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]"
+  creator: "TechWorld with Nana"
+  seconds: 13015
+  published: 2020-11-06
+  level: intermediate
+  why: "The classic introduction, with very good pictures."
+  caution: "Recorded in 2020, so some screens and versions have changed. The ideas haven't."
+  checked: 2026-12-20
+  uses:
+    - { chapter: kubernetes, role: deeper, start: "2:18", end: "1:16:16", note: "The main parts and how they work together." }
+- id: "C842vFY5kRo"
+  title: "System Design Course – APIs, Databases, Caching, CDNs, Load Balancing & Production Infra"
+  creator: "freeCodeCamp.org"
+  seconds: 7522
+  published: 2026-04-16
+  level: advanced
+  why: "Recent, and goes through the parts in a sensible order."
+  checked: 2026-12-20
+  uses:
+    - { chapter: system-design, role: primary, end: "59:10", note: "Scaling, load balancing, caches and APIs." }
+- id: "m8Icp_Cid5o"
+  title: "System Design for Beginners Course"
+  creator: "freeCodeCamp.org"
+  seconds: 5106
+  published: 2023-01-12
+  level: advanced
+  why: "Shows how one design develops, from requirements to code."
+  checked: 2026-12-20
+  uses:
+    - { chapter: system-design, role: deeper, start: "4:07", end: "42:27", note: "Designing a live-streaming service." }
+- id: "SIEaLBXr0rk"
+  title: "Scikit-Learn Full Crash Course - Python Machine Learning"
+  creator: "NeuralNine"
+  seconds: 5636
+  published: 2025-08-03
+  level: advanced
+  why: "Every step of a scikit-learn project in 90 minutes."
+  checked: 2026-12-20
+  uses:
+    - { chapter: machine-learning, role: primary, note: "Splitting, preparation, models, metrics, cross-validation and pipelines." }
+- id: "r1bquDz5GGA"
+  title: "PyTorch in 1 Hour"
+  creator: "Zachary Huang"
+  seconds: 3769
+  published: 2025-09-08
+  level: advanced
+  why: "Tensors, gradients and the training loop, without detours."
+  checked: 2026-12-20
+  uses:
+    - { chapter: machine-learning, role: deeper, note: "PyTorch from the beginning." }
+- id: "sVcwVQRHIc8"
+  title: "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer"
+  creator: "freeCodeCamp.org"
+  seconds: 9191
+  published: 2024-04-17
+  level: advanced
+  why: "Explains the ideas behind RAG in small steps, from someone who works on it."
+  caution: "Recorded in 2024 with LangChain. Watch it for the ideas, not for the exact code."
+  checked: 2026-12-20
+  uses:
+    - { chapter: rag, role: primary, end: "52:07", note: "Indexing, retrieval, generation, and several ways to improve a question." }
+- id: "DWP_-jMTNH0"
+  title: "Qdrant: Perfect Vector Store For RAG in Python"
+  creator: "NeuralNine"
+  seconds: 1883
+  published: 2026-04-06
+  level: advanced
+  why: "A short, recent example with a dedicated vector database."
+  checked: 2026-12-20
+  uses:
+    - { chapter: rag, role: deeper, note: "Qdrant from Python, to compare with pgvector." }
+- id: "BeqlRl5dV_8"
+  title: "How to Prepare for a Python Interview: A Complete Guide"
+  creator: "Tech With Tim"
+  seconds: 1437
+  published: 2025-03-29
+  level: intermediate
+  why: "Covers both kinds of questions, and how to prepare for each."
+  checked: 2026-12-20
+  uses:
+    - { chapter: career, role: primary, note: "Python interviews: what's asked, common mistakes and a plan." }

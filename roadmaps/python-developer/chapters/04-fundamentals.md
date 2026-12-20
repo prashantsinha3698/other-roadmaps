@@ -277,7 +277,7 @@ How you get there is more useful than the code. Say the problem in plain words. 
 
 ## Trade-offs
 
-Python lets a name hold a number now and a string later. That's quick for a 20-line script and painful in a 2,000-line program. Type hints are how Python projects deal with it, and [chapter 6](chapter:testing-quality) shows how to have them checked automatically.
+Python lets a name hold a number now and a string later. That's quick for a 20-line script and painful in a 2,000-line program. Type hints are how Python projects deal with it, and [the testing chapter](chapter:testing-quality) shows how to have them checked automatically.
 
 It's also slower than compiled languages for heavy number work in plain loops. For most programs, the time goes on networks and disks, so you won't notice. When you do, libraries such as NumPy do the heavy part in C.
 

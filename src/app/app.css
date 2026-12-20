@@ -122,8 +122,9 @@ ul.plain, ol.plain { list-style: none; }
 @media (max-width: 640px) { .trail > li { grid-template-columns: 1fr; } .stop { width: 42px; height: 42px; } }
 
 /* ---------- Chips and filters ---------- */
-.filters { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.filter-row .select { max-width: 100%; text-overflow: ellipsis; }
 .filter-row > span { min-width: 6rem; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-3); }
 .chip {
   min-height: 34px; padding: 0.3rem 0.75rem; border: 1px solid var(--line); background: var(--bg-surface); font-family: var(--font-mono); font-size: 0.78rem;

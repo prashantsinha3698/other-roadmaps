@@ -2,24 +2,24 @@
 title: Python for AI, automation and modern development
 article: Where to take your Python next
 description: Call an LLM, search your own documents, process data, run scheduled jobs and write a small MCP server. One working taste of each, and where to go deeper.
-phase: 4
+phase: 7
 level: advanced
 minutes: 360
 requires: [files-apis-automation, testing-quality, databases-async]
-why: You now have the general skills. This chapter shows what each specialisation feels like, so you can choose the next one on purpose.
+why: You can now build, ship and run software. This chapter adds language models to it, and shows how much of the work around them is ordinary engineering that you already know.
 objectives:
   - "Call a language model from Python, and treat its reply as untrusted input"
   - "Explain retrieval, and build the simplest version"
   - "Process a file that's larger than memory"
   - "Run a job on a schedule without overlapping or losing work"
-outcome: You've built a small version of each kind of program, and you know which roadmap to open next.
+outcome: You've built a small version of each kind of program, and you know which one to take further.
 topics: [LLM APIs, Claude API, AI applications, RAG, MCP servers, Workflow automation, Data processing, Scheduled jobs, Integrations, Quantitative development, Paper trading]
 related:
   - { to: "chapter:claude-developer/first-api-call", why: "The full version of the LLM section: streaming, tools, errors and cost." }
   - { to: "chapter:agentic-ai/building-mcp-servers", why: "From the ten-line server here to one you could give to other people." }
   - { to: "chapter:claude-developer/rag", why: "Retrieval with embeddings, re-ranking and citations." }
 versions: anthropic 2.21 and mcp 2.3
-checked: 2026-12-15
+checked: 2026-12-20
 exercise:
   title: Pick one and finish it
   goal: "Choose the section that interested you most, and turn its example into something you'd use."
@@ -236,7 +236,7 @@ When questions get more complicated than sums and groups, look at **Polars** or 
 A schedule is the easy part. These questions decide whether you can trust it:
 
 - **What if the last run is still going?** Take a lock, or skip this turn.
-- **What if it fails halfway?** Make it safe to run again, as in [chapter 5](chapter:files-apis-automation).
+- **What if it fails halfway?** Make it safe to run again, as in [the files and APIs chapter](chapter:files-apis-automation).
 - **Who finds out?** Send an alert on failure, and also when a run that should have happened didn't.
 - **Which time zone?** Schedule in UTC. Clocks change, and 2:30 a.m. can happen twice or not at all.
 
@@ -254,11 +254,11 @@ Many brokers offer an API and a **paper trading** account that simulates orders 
 |---|---|---|
 | The assistant or the search | [Claude Developer roadmap](chapter:claude-developer/llms-and-claude) | An assistant that cites its sources |
 | The MCP server | [Agentic AI roadmap](chapter:agentic-ai/llms-and-agents) | A server for a tool you use daily |
-| The data job | pandas or Polars, SQL, statistics | A report that updates itself |
+| The data job | [NumPy and pandas](chapter:numpy-pandas), [data engineering](chapter:data-engineering) | A report that updates itself |
 | The price data | Statistics, NumPy, market structure | A backtester with realistic costs |
-| The API chapters | PostgreSQL, caching, queues | A service with real users |
+| The search in documents | [RAG](chapter:rag), next in this roadmap | A search with a measured hit rate |
 
-Data science and quantitative development deserve roadmaps of their own. This site doesn't have them yet.
+You'll find more about directions, and how to show your work, in [the career chapter](chapter:career).
 
 ## Common mistakes
 

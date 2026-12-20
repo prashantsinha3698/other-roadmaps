@@ -1,6 +1,6 @@
 # Research sources
 
-What the content is based on, checked on **15 December 2026**. Single links and videos are in `RESOURCE_AUDIT.md`. Sources for one article are listed at its end.
+What the content is based on, checked on **15 December 2026**, and for the larger Python roadmap on **20 December 2026**. Single links and videos are in `RESOURCE_AUDIT.md`. Sources for one article are listed at its end.
 
 Order of trust: vendor documentation, official training, official repositories, changelogs, established educators, community.
 
@@ -31,6 +31,20 @@ From PyPI, npm and the projects' release pages. Code samples were run or type-ch
 | LangGraph | 1.3.3 | 2026-12-12 | Agentic |
 | LangChain | 1.7.0 | 2026-12-15 | Agentic |
 | OpenAI Agents SDK | 0.27.0 | 2026-12-09 | Agentic |
+| pandas | 3.1.2 | | Python |
+| Polars | 2.2.0 | | Python |
+| DuckDB | 2.0.1 | | Python |
+| OpenCV (headless) | 5.1.0.95 | | Python |
+| scikit-learn | 1.10.0 | | Python |
+| PyTorch | 2.16.0 | | Python |
+| Django | 6.1.4 | | Python |
+| Django REST framework | 3.18.3 | | Python |
+| Celery | 5.7.0 | | Python |
+| redis-py, with fakeredis | 8.2.1 | | Python |
+| PyMongo, with mongomock | 4.20.3 | | Python |
+| OpenTelemetry SDK | 1.46.2 | | Python |
+| boto3, with moto | 1.45.5 | | Python |
+| Terraform | 1.17.3 | | Python. The configuration wasn't run here |
 
 ## Main sources
 
@@ -45,6 +59,8 @@ From PyPI, npm and the projects' release pages. Code samples were run or type-ch
 | OpenAI Agents SDK | openai.github.io/openai-agents-python |
 | Python, packaging | docs.python.org, docs.astral.sh, packaging.python.org |
 | FastAPI, SQLAlchemy, pytest | Each project's own documentation |
+| AWS, Terraform, Docker, Kubernetes | docs.aws.amazon.com, developer.hashicorp.com, docs.docker.com, kubernetes.io/docs |
+| pandas, Django, Celery, PostgreSQL, Redis | Each project's own documentation |
 | Salesforce REST API | developer.salesforce.com/docs/platform/api-rest |
 | Security | OWASP's lists for LLM applications and agents |
 
@@ -63,6 +79,13 @@ Five exams, taken from the official exam guides (PDF). Domains and weights in `c
 - **Access is restricted.** On the day of checking, only people at organisations in the Claude Partner Network could register, with a company email address. The site says so at the top of the page.
 - The guides' addresses contain version numbers, so they'll change with the next edition. `npm run check:links` will notice.
 - Price, length and pass mark can change. The site sends readers to the official page before they book.
+
+## Certifications in the Python roadmap
+
+Seven exams in detail: PCEP-30-03, PCAP-31-04, AWS CLF-C02, DVA-C03 and SAA-C03, KCNA and CKAD. Domains and weights come from each official guide. Others are only listed, with a link.
+
+- Prices of the Python Institute's exams couldn't be confirmed, and the page says so.
+- AWS replaces exam versions every few years. Check the code before you update the page.
 
 ## Where sources disagreed, or were unclear
 

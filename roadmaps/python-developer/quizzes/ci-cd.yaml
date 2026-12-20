@@ -1,0 +1,38 @@
+- q: "Why build the image only once, and not again for production?"
+  kind: concept
+  options:
+    - ["It saves money for build minutes", "A welcome side effect, but not the reason."]
+    - ["Registries allow each tag only once", "Most allow you to overwrite a tag, which is a risk of its own."]
+    - ["A second build may contain different packages from those you tested", "Right. The digest proves that production gets exactly what passed."]
+  answer: 2
+- q: "What's the advantage of OIDC over an AWS key in the repository's secrets?"
+  kind: concept
+  options:
+    - ["There's no lasting key that could be stolen", "Right. GitHub proves who it is, and AWS gives access for a short time, for one role."]
+    - ["It's faster", "It's one more request, so it's a moment slower."]
+    - ["It works without an AWS account", "You still need an account and a role."]
+  answer: 0
+- q: "You want to rename a column, and the app is deployed copy by copy. What's the safe way?"
+  kind: scenario
+  options:
+    - ["Rename it in a migration right before the deployment", "The old copies that are still running look for the old name and fail."]
+    - ["Add the new column, write to both, move the data, then remove the old one in a later deployment", "Right. Expand, then contract. Old and new code work at each point."]
+    - ["Rename it after the deployment", "Then the new copies fail until the migration is finished."]
+  answer: 1
+- q: "What's dangerous about this step?"
+  kind: code
+  lang: yaml
+  code: |
+    - run: echo "Checking ${{ github.event.pull_request.title }}"
+  options:
+    - ["A title can contain shell commands, which are then executed", "Right. Anyone can open a pull request. Pass the value in through `env`."]
+    - ["`echo` can't print Unicode", "It can."]
+    - ["The title could be empty", "Then it prints an empty title, which does no harm."]
+  answer: 0
+- q: "One test fails in about every tenth run. What do you do?"
+  kind: scenario
+  options:
+    - ["Run the pipeline again automatically until it passes", "That hides the cause, which could be a real race condition in your code."]
+    - ["Find the cause or take the test out, and soon", "Right. Otherwise people get used to ignoring red."]
+    - ["Nothing, 90% is good", "With ten tests like it, nearly every run is red."]
+  answer: 1

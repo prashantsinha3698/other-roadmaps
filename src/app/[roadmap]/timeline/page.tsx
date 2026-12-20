@@ -20,6 +20,7 @@ export default async function Timeline({ params }: RoadmapParams) {
         <p className="lead">A week is an amount of work, not a deadline. If one takes you two calendar weeks, nothing breaks.</p>
         <p className="meta"><OverallLine /><span>{r.hours}</span></p>
       </header>
+      {r.phases.length > 4 && <nav className="btn-row" aria-label="Phases">{r.phases.map((ph, i) => <a key={ph.title} className="chip" href={`#phase-${i + 1}`}>{i + 1}. {ph.title}</a>)}</nav>}
       {r.phases.map((ph, i) => (
         <section key={ph.title} className="phase" id={`phase-${i + 1}`}>
           <div className="phase-head">

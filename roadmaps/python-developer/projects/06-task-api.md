@@ -5,7 +5,7 @@ problem: "Tutorial APIs keep data in memory and trust every caller. A real one h
 usecase: "The backend for a web or mobile app, or an internal tool that several people use."
 level: advanced
 hours: 20 to 30 hours
-requires: [fastapi, databases-async, packaging-deployment]
+requires: [fastapi, databases-async, servers-networking, packaging-deployment]
 stack: [FastAPI, Pydantic, SQLAlchemy 2.1, Alembic, PostgreSQL, pytest, Docker, GitHub Actions]
 requirements:
   - "Register, sign in, and get a token that expires"
@@ -16,11 +16,11 @@ requirements:
   - "A container image, and CI that runs lint, types and tests on each pull request"
 steps:
   - { title: Design before code, text: "Write the list of routes with their methods and status codes, and draw the tables. Check it against what a screen would need." }
-  - { title: Finish the in-memory version, text: "Complete the exercise in [chapter 7](chapter:fastapi). Keep its tests, since they'll tell you if the database version behaves differently." }
+  - { title: Finish the in-memory version, text: "Complete the exercise in [the FastAPI chapter](chapter:fastapi). Keep its tests, since they'll tell you if the database version behaves differently." }
   - { title: Add the database, text: "Models, a session for each request, and the first Alembic migration. Run PostgreSQL in Docker from the start." }
   - { title: Real sign-in, text: "Hash passwords with `pwdlib`, and issue short-lived JWTs as FastAPI's security tutorial shows. Don't invent your own scheme." }
   - { title: Add sharing, text: "A task belongs to a project, and a project has members. Put the membership check in one dependency." }
-  - { title: Package and check it, text: "The Dockerfile and workflow from [chapter 9](chapter:packaging-deployment), with PostgreSQL as a service in CI." }
+  - { title: Package and check it, text: "The Dockerfile and workflow from [the packaging chapter](chapter:packaging-deployment), with PostgreSQL as a service in CI." }
   - { title: Deploy it, text: "Optional. If you do, use a managed database, set the secrets in the host's settings, and try a rollback once." }
 result: "`docker compose up` starts the API and its database. `/docs` shows every route. Two test users can share one project and still can't see each other's private tasks."
 tests:

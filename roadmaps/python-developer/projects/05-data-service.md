@@ -5,7 +5,7 @@ problem: "Files from other people arrive with missing columns, three date format
 usecase: "Importing supplier price lists, bank exports, survey results or event signups."
 level: advanced
 hours: 15 to 20 hours
-requires: [testing-quality, databases-async, ai-automation]
+requires: [testing-quality, databases-async, data-engineering]
 stack: [FastAPI, Pydantic, SQLite or PostgreSQL, Polars (optional), pytest]
 requirements:
   - "Upload a file and get a job id back straight away"
@@ -17,7 +17,7 @@ requirements:
 steps:
   - { title: Collect ugly data, text: "Make five small files, each broken in one way: a wrong header, mixed dates, an odd encoding, a missing value, a duplicate row. These become your tests." }
   - { title: Write the row rules, text: "A Pydantic model for one clean row, and one function that turns a raw row into it or gives a reason. No files or web code yet." }
-  - { title: Stream the file, text: "Use a generator, as in [chapter 10](chapter:ai-automation). Check memory use on a million generated rows." }
+  - { title: Stream the file, text: "Use a generator, as in [the advanced Python chapter](chapter:advanced-python). Check memory use on a million generated rows." }
   - { title: Add jobs, text: "A `job` table with a status and counts. A separate worker process picks up waiting jobs." }
   - { title: Add the API, text: "Upload, status, download, and the list of rejected rows. Work out a hash of the file to spot repeats." }
   - { title: Test recovery, text: "Stop the worker halfway through and start it again. Decide whether the job resumes or starts over, and make sure nothing is counted twice." }

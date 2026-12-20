@@ -1,4 +1,6 @@
 intro: "Anthropic runs five proctored exams. They're separate credentials for different jobs, and not a ladder that you have to climb. This page is independent study help. It isn't made or approved by Anthropic, its questions aren't from any exam, and finishing it doesn't give you a certificate."
+by: Anthropic
+description: "Independent preparation for the Claude certifications: official exam domains mapped to chapters, with exercises, knowledge checks and revision lists."
 eligibility:
   - "At the time of checking, only people who work for an organisation in the Claude Partner Network can register. If you don't, you can't book an exam yet."
   - "You sign up with a company email address on your organisation's partner domain. Personal addresses don't work."

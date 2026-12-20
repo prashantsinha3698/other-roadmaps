@@ -5,7 +5,7 @@ problem: "The answer is in one of forty documents, and nobody remembers which. A
 usecase: "Team handbooks, product manuals, course notes or meeting minutes."
 level: advanced
 hours: 12 to 18 hours
-requires: [files-apis-automation, testing-quality, ai-automation]
+requires: [files-apis-automation, testing-quality, ai-automation, rag]
 stack: [Python 3.15, Anthropic SDK, SQLite full-text search, pytest]
 requirements:
   - "Index a folder of Markdown or text files, split into passages"
@@ -18,7 +18,7 @@ steps:
   - { title: Write the questions first, text: "Choose a folder, and write 15 questions with the right file for each. Include three that the documents can't answer." }
   - { title: Index the folder, text: "Split each file at its headings. Store the passages in SQLite with full-text search (`FTS5`), so there's no extra service to run." }
   - { title: Measure the search alone, text: "For each question, is the right file in the top three? Improve this before you involve a model. No prompt can fix a passage that was never found." }
-  - { title: Add the model, text: "Send the passages with their file names. Ask for an answer and a list of sources, using structured output as in [chapter 10](chapter:ai-automation)." }
+  - { title: Add the model, text: "Send the passages with their file names. Ask for an answer and a list of sources, using structured output as in [the AI and automation chapter](chapter:ai-automation)." }
   - { title: Check the sources, text: "Reject any source that wasn't among the passages you sent." }
   - { title: Handle the rest, text: "Rate limits, network errors, the daily limit, and an empty folder." }
 result: "`ask \"How many leave days do I get?\"` prints a short answer, the file name and the cost. A question outside the documents gets “not found”."

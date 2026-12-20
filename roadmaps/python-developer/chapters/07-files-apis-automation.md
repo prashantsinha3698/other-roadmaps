@@ -273,7 +273,7 @@ Use `logging` rather than `print` in anything that runs unattended. You get leve
 
 ## Common mistakes
 
-- **Trusting the response shape.** `data["user"]["email"]` fails the day a user has no email. Use `.get()`, or validate with Pydantic as in [chapter 7](chapter:fastapi).
+- **Trusting the response shape.** `data["user"]["email"]` fails the day a user has no email. Use `.get()`, or validate with Pydantic as in [the FastAPI chapter](chapter:fastapi).
 - **Forgetting pagination.** Many APIs return 20 or 100 records and a pointer to the next page. Your test account has 12, so it looks fine until it isn't.
 - **Building URLs by joining strings.** A space or `&` in a value breaks them. Pass `params=` instead.
 - **Turning off certificate checks** with `verify=False` to make an error go away. Anyone on the path can then read and change the traffic.

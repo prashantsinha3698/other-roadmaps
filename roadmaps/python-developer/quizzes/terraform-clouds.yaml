@@ -1,0 +1,40 @@
+- q: "You changed one setting of your production database. The plan shows `-/+` and “forces replacement”. What now?"
+  kind: scenario
+  options:
+    - ["Stop. This would delete the database and create an empty one", "Right. Find another way, or plan a move with a backup and a copy of the data."]
+    - ["Apply it. Terraform copies the data", "Terraform knows nothing about your data."]
+    - ["Apply it at night", "The data would be gone at night too."]
+  answer: 0
+- q: "Why doesn't the state file belong in Git?"
+  kind: concept
+  options:
+    - ["It's too large", "It's usually small."]
+    - ["It can contain secrets in plain text, and two people could overwrite each other's version", "Right. Use a remote backend with encryption and locking."]
+    - ["Terraform creates it again at any time", "It can't. Without it, Terraform doesn't know what it has created."]
+  answer: 1
+- q: "A colleague opened a port by hand in the console. What does the next `terraform plan` show?"
+  kind: scenario
+  options:
+    - ["Nothing, because the files haven't changed", "Terraform also compares with reality."]
+    - ["An error", "The difference is normal for Terraform."]
+    - ["A change that closes the port again", "Right. That's drift. Either add the port to the code, or let Terraform remove it."]
+  answer: 2
+- q: "You rename `aws_s3_bucket.files` to `aws_s3_bucket.receipts` in the code. What happens without further steps?"
+  kind: code
+  lang: hcl
+  code: |
+    resource "aws_s3_bucket" "receipts" { # was "files"
+      bucket = "tally-receipts"
+    }
+  options:
+    - ["Terraform only renames it in the state", "It does so only if you add a `moved` block."]
+    - ["Terraform wants to delete the old bucket and create a new one", "Right. The name is how it recognises the resource."]
+    - ["Nothing, the bucket's name is the same", "The address in the state counts, not the name in AWS."]
+  answer: 1
+- q: "You know ECS, S3 and SQS, and start at a company that uses Google Cloud. What do you look up?"
+  kind: concept
+  options:
+    - ["Cloud Run, Cloud Storage and Pub/Sub", "Right. The ideas are the same. Permissions and details differ."]
+    - ["Container Apps, Blob Storage and Service Bus", "That's Azure."]
+    - ["GKE, BigQuery and Cloud Functions", "Those are Kubernetes, a warehouse and functions."]
+  answer: 0

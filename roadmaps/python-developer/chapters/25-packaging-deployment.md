@@ -2,7 +2,7 @@
 title: Packaging, deployment and DevOps
 article: Taking a Python application from local development to production
 description: Structure a project, put it in a small Docker image, check every push with GitHub Actions, and find out quickly when something breaks.
-phase: 3
+phase: 5
 level: advanced
 minutes: 360
 requires: [testing-quality, fastapi, databases-async]

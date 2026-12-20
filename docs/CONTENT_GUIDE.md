@@ -49,6 +49,11 @@ app --> log~[Log|append-only]
 
 Plain English, concrete examples, clear limits. No invented experience, results or endorsements. Say what's documented, and mark what's a recommendation.
 
+## Weeks and certifications
+
+- Give each week in `roadmap.yaml` an `id`. Progress for free-text tasks is saved under `wk:<id>:<position>`. Without an `id` it's the week's number, so a new week in the middle would move readers' ticks. Never change an `id`, and add new free-text tasks at the end of the list.
+- `certifications.yaml` is optional. `by` names the providers in the disclaimer, `description` is for search engines, `exams` are covered in detail, and `others` are only listed.
+
 ## Videos
 
 Only add a video after opening it. `title`, `creator`, `seconds` and `published` come from YouTube. Start and end times come from the creator's own chapter list or from watching, never from a guess. `npm run check:links` confirms each one still exists.

@@ -1,0 +1,37 @@
+- q: "After a merge, your table has 1,200 rows. Before it, there were 1,000. What happened?"
+  kind: scenario
+  options:
+    - ["pandas added rows for missing values", "A left join keeps rows without a match, but never adds more than one for each."]
+    - ["Some keys appear more than once in the second table", "Right. Each match makes a row, and sums get too large. `validate=\"many_to_one\"` would have raised an error."]
+    - ["The index was reset", "That changes the labels, not the number of rows."]
+  answer: 1
+- q: "What shape does `np.ones((4, 3)) * np.array([1, 2, 3])` have?"
+  kind: output
+  options:
+    - ["`(4, 3)`", "Right. The three numbers line up with the three columns, and are repeated for each of the four rows."]
+    - ["`(3, 3)`", "Broadcasting repeats the smaller array. It never shrinks the larger one."]
+    - ["An error, because the shapes differ", "It would be one with four numbers in place of three."]
+  answer: 0
+- q: "`pd.to_numeric(column, errors=\"coerce\")` ran without an error. What do you do next?"
+  kind: scenario
+  options:
+    - ["Continue, since everything could be converted", "`coerce` never complains. Anything it couldn't read is now missing."]
+    - ["Replace missing values with 0", "Then “unknown” becomes “nothing”, and your averages are wrong."]
+    - ["Count the missing values before and after, and look at the rows that were lost", "Right. Otherwise the problem is hidden, not solved."]
+  answer: 2
+- q: "You have 40 GB of Parquet files, a laptop, and a question that needs two columns. What's a good choice?"
+  kind: scenario
+  options:
+    - ["`pd.read_parquet` on all files, then filter", "This loads everything into memory first. The laptop won't like it."]
+    - ["DuckDB, or Polars in lazy mode", "Right. Both read only the two columns and the matching rows."]
+    - ["A Spark cluster", "It works, and it's a lot of machinery for one question."]
+  answer: 1
+- q: "Why does this leave `orders` unchanged?"
+  kind: code
+  code: |
+    orders[orders["city"] == "pune"]["city"] = "Pune"
+  options:
+    - ["The comparison should use `is`", "`==` compares element by element, which is right."]
+    - ["Strings can't be changed in pandas", "You replace the value in the column, and that's allowed."]
+    - ["The first brackets make a copy, and the copy gets the new value", "Right. Do it in one step: `orders.loc[orders[\"city\"] == \"pune\", \"city\"] = \"Pune\"`."]
+  answer: 2
