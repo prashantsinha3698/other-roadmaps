@@ -21,7 +21,7 @@ Neither existing app uses Tailwind. Neither has a database. The Salesforce roadm
 | **Content in Markdown + YAML, validated with Zod at build time** | No CMS. A typo in a prerequisite, a video id or an internal link fails the build instead of reaching a reader. |
 | **Real pages instead of hash routes** | The Salesforce app is one page with `#ch-2` routes. Separate URLs let each chapter be indexed, shared and linked across roadmaps. |
 | **`basePath: "/roadmaps"`** | Pages, scripts, fonts and images all live under `/roadmaps/…`, so they cannot collide with the main site's `/_next/…`. See `ROUTING_PLAN.md`. |
-| **Progress in `localStorage`, one key per roadmap** | Same model as Salesforce: no account, no server, no tracking. |
+| **Progress in `localStorage`, one key per roadmap** | Same model as Salesforce: no account, no server. |
 | **Diagrams from a small text format, laid out at build time** | Readable in Git, follows light/dark, and ships no diagram library to the browser. |
 | **Highlighting at build time (Shiki)** | Zero client JavaScript for code blocks. |
 

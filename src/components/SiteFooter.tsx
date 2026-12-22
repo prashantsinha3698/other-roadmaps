@@ -16,9 +16,11 @@ export default function SiteFooter() {
           <div className="footer-left">
             <div className="footer-title"><span>PRASHANT SINHA</span><span className="spinner" aria-hidden="true">/</span></div>
             <div className="footer-role">Salesforce Developer · Learner · Independent Builder</div>
-            <div className="footer-built">Free roadmaps. No account and no tracking: progress stays in your browser.</div>
+            <div className="footer-built">Free roadmaps. No account and no ads: progress stays in your browser.</div>
             <div className="bracket-links">
               {links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">[ {l.label} ]</a>)}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- the main site's page, not this app's */}
+              <a href="/privacy">[ PRIVACY ]</a>
             </div>
           </div>
           <div className="footer-right">

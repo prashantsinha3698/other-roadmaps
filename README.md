@@ -27,7 +27,7 @@ No environment variables, accounts or keys. `NEXT_PUBLIC_SITE_URL` is optional, 
 
 - Next.js (App Router), TypeScript and plain CSS. Every page is static.
 - Content is Markdown and YAML in `roadmaps/<slug>/`, checked against `src/lib/schema.ts` during the build. A wrong field or a broken internal link fails the build, and the message names the file.
-- Progress, quiz answers and bookmarks stay in the reader's browser, under one key per roadmap. There's no server and no tracking.
+- Progress, quiz answers and bookmarks stay in the reader's browser, under one key per roadmap. There's no server. Visits are counted with Google Analytics, only on prashantsinha.dev, by the main site's `analytics.js`.
 - Diagrams are written as text, and drawn as SVG during the build.
 
 ```text

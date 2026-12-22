@@ -38,7 +38,11 @@ const bootScript = `(function(){var d=document.documentElement,t='dark';try{t=lo
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${plexSans.variable} ${plexMono.variable} ${jersey.variable}`}>
-      <head><script dangerouslySetInnerHTML={{ __html: bootScript }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        {/* Google Analytics and the cookie choice. One file for all the sites, kept in prashantsinha-dev/public. */}
+        <script async src="https://www.prashantsinha.dev/analytics.js" />
+      </head>
       <body suppressHydrationWarning>
         <a className="skip-link" href="#main">Skip to content</a>
         <ScrollProgress />
