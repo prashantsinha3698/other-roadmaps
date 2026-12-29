@@ -2,7 +2,7 @@ order: 2
 title: Agentic AI & MCP Developer Roadmap
 short: Agentic AI & MCP
 heading: Build agents you can rely on
-description: "Learn to design, build, connect, evaluate and deploy AI agents that can use tools, access external information, manage context, execute workflows and collaborate with other agents."
+description: "Learn to design, build, evaluate and deploy AI agents that use tools, find information, manage context, run workflows and work with other agents."
 lead: "It doesn't belong to one provider. You'll build the basic parts yourself first, and then you can judge every framework. There are six projects, and two or three of them are enough if your time is short."
 storageKey: roadmap_agentic_ai_progress
 difficulty: Beginner to advanced
