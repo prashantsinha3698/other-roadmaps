@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 /** Identity and links. Copied from the main site's src/lib/site.ts; keep the two in step. */
 export const site = {
   /** The public origin. Canonicals, sitemaps and share images use it, never the Vercel URL. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://prashantsinha.dev").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.prashantsinha.dev").replace(/\/$/, ""),
   base: "/roadmaps",
   name: "Prashant Sinha",
   portfolioUrl: "https://portfolio.prashantsinha.dev",

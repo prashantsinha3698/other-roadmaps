@@ -82,7 +82,7 @@ test("weeks with an id keep it in the progress key, so a new plan can't tick the
 test("the full text for AI assistants has every chapter, project and exam", () => {
   for (const r of roadmaps) {
     const text = llmsFullTxt(r);
-    for (const x of [...r.chapters.map((c) => `/chapters/${c.slug}`), ...r.projects.map((p) => `/projects/${p.slug}`)]) assert.ok(text.includes(`URL: https://prashantsinha.dev${r.path.startsWith("/roadmaps") ? "" : "/roadmaps"}${r.path}${x}\n`), x);
+    for (const x of [...r.chapters.map((c) => `/chapters/${c.slug}`), ...r.projects.map((p) => `/projects/${p.slug}`)]) assert.ok(text.includes(`URL: https://www.prashantsinha.dev${r.path.startsWith("/roadmaps") ? "" : "/roadmaps"}${r.path}${x}\n`), x);
     for (const e of r.certifications?.exams ?? []) assert.ok(text.includes(`## ${e.name} (${e.code})`), e.code);
   }
 });
